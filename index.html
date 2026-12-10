@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Quản Lý Công Việc & Công Trình — v2.0.2</title>
+  <title>Quản Lý Công Việc & Công Trình — v2.0.3</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -29,14 +29,14 @@
       <div class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0">CV</div>
       <div class="flex items-center gap-1.5 min-w-0">
         <h1 id="header-title" class="font-bold text-sm sm:text-base tracking-tight truncate">CHAT THÊM VIỆC</h1>
-        <span class="text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200 px-1.5 py-0.5 rounded-md shrink-0">v2.0.2</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200 px-1.5 py-0.5 rounded-md shrink-0">v2.0.3</span>
       </div>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
       <button onclick="switchTab('reminders')" id="header-alert-btn" class="hidden text-[11px] font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-1 rounded-full">
         🔔 <span id="header-alert-count">0</span>
       </button>
-      <span id="sync-status" class="text-[10px] sm:text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-1 rounded-full">Đang khởi tạo...</span>
+      <span id="sync-status" class="text-[10px] sm:text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-1 rounded-full">Đang kết nối...</span>
     </div>
   </header>
 
@@ -48,14 +48,13 @@
       <div id="chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-3 min-h-0">
         <div class="bg-white border border-gray-200 rounded-2xl rounded-tl-sm p-3.5 text-sm shadow-2xs max-w-[92%]">
           <div class="flex items-center justify-between gap-2 mb-1">
-            <p class="font-semibold text-gray-900">Phiên bản 2.0.2 — Tự động đồng bộ Cloud</p>
-            <span class="text-[10px] font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">🎙️ Voice + Sync</span>
+            <p class="font-semibold text-gray-900">Phiên bản 2.0.3 — Bảo vệ dữ liệu Cloud & Sửa nhanh</p>
+            <span class="text-[10px] font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">🛡️ Safe Sync</span>
           </div>
           <ul class="text-xs text-gray-600 space-y-1 list-disc pl-4">
-            <li><strong>Giọng nói:</strong> bấm nút <strong>🎙️</strong> rồi nói tiếng Việt tự nhiên để điền nội dung nhanh.</li>
-            <li><strong>Ngày làm:</strong> tự nhận <em>hôm nay, sáng mai, trưa mai, chiều mai, tối mai, mốt, thứ 2..CN</em> hoặc ngày <em>15/12</em>.</li>
-            <li><strong>Hạn hoàn thành:</strong> nhận <em>"2 ngày nữa bàn giao"</em>, <em>"3 ngày nữa xong"</em> hoặc <em>"hạn 20/12"</em>.</li>
-            <li><strong>Mức độ & Công trình:</strong> nhận <em>"gấp"</em>, <em>"làm sau"</em>, tên công trình, và tách nhiều việc bằng dấu <strong>";"</strong>.</li>
+            <li><strong>An toàn đa thiết bị:</strong> mở link trên máy mới sẽ tự tải dữ liệu từ Cloud về, không ghi đè mất việc cũ.</li>
+            <li><strong>Sửa ngay trên khung Chat:</strong> bấm nút <strong>✏️ Sửa</strong> ngay dưới tin nhắn vừa gửi nếu chọn nhầm công trình hoặc mức độ gấp.</li>
+            <li><strong>Giọng nói & Tách việc:</strong> bấm <strong>🎙️</strong> để nói tiếng Việt tự nhiên, tách nhiều việc bằng dấu <strong>";"</strong>.</li>
           </ul>
           <p class="text-[11px] text-gray-400 mt-2">Ví dụ: <em>"Hôm nay bắt đầu vẽ file Công trình 1, 2 ngày nữa bàn giao; tối mai đi công viên"</em></p>
         </div>
@@ -204,9 +203,9 @@
       <div class="bg-white border border-gray-200 rounded-2xl p-4 space-y-2 text-xs text-gray-600">
         <div class="flex items-center justify-between">
           <h3 class="font-semibold text-sm text-gray-900">Thông tin phiên bản</h3>
-          <span class="font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">v2.0.2</span>
+          <span class="font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">v2.0.3</span>
         </div>
-        <p><strong>v2.0.2:</strong> Tự động đồng bộ dữ liệu giữa điện thoại và máy tính qua Firebase Realtime Database.</p>
+        <p><strong>v2.0.3:</strong> Sửa triệt để lỗi thiết bị mới ghi đè dữ liệu rỗng lên Cloud; bổ sung nút <strong>Sửa</strong> trực tiếp trên khung Chat để chỉnh công trình hoặc mức độ gấp ngay lập tức.</p>
       </div>
     </div>
 
@@ -299,8 +298,8 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
-    const APP_VERSION = '2.0.2';
-    const STORAGE_KEY = 'congtrinh_chat_tasks_v202';
+    const APP_VERSION = '2.0.3';
+    const STORAGE_KEY = 'congtrinh_chat_tasks_v203';
 
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyA8CQWGpaUq2H1jVv1XYu6hjCUekfQb8Q0",
@@ -314,9 +313,10 @@
 
     const SYNC_ROOM_ID = "my_tag_96771_room";
 
+    // Mặc định updatedAt = 0 và hasLocalData = false để máy/trình duyệt mới KHÔNG BAO GIỜ ghi đè dữ liệu rỗng lên Cloud
     let state = {
       version: APP_VERSION,
-      updatedAt: Date.now(),
+      updatedAt: 0,
       projects: [
         { id: 'p_chung', name: 'Việc chung / Văn phòng', color: '#475569' },
         { id: 'p_ct1', name: 'Công trình 1', color: '#2563EB' },
@@ -326,6 +326,7 @@
       chatLogs: []
     };
 
+    let hasLocalData = false;
     let chatSelectedUrgency = 'auto';
     let filterProjectId = 'ALL';
     let filterUrgency = 'ALL';
@@ -349,13 +350,19 @@
         onValue(dbRef, (snap) => {
           const remote = snap.val();
           if (!remote || !Array.isArray(remote.projects)) {
-            updateSyncBadge('Sẵn sàng');
+            // Cloud chưa có dữ liệu: chỉ đẩy lên nếu máy hiện tại thực sự có dữ liệu cũ/mới
+            if (hasLocalData && state.updatedAt > 0) {
+              pushToCloud();
+            } else {
+              updateSyncBadge('Sẵn sàng');
+            }
             return;
           }
+
           const remoteTime = Number(remote.updatedAt || 0);
           const localTime = Number(state.updatedAt || 0);
 
-          if (remoteTime > localTime) {
+          if (!hasLocalData || remoteTime > localTime) {
             isRemoteUpdating = true;
             state = {
               ...state,
@@ -365,11 +372,12 @@
               chatLogs: Array.isArray(remote.chatLogs) ? remote.chatLogs : [],
               updatedAt: remoteTime
             };
+            hasLocalData = true;
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             updateReminderBadge();
             refreshAllViews();
             isRemoteUpdating = false;
-          } else if (localTime > remoteTime) {
+          } else if (hasLocalData && localTime > remoteTime) {
             pushToCloud();
           }
           updateSyncBadge('Đã đồng bộ');
@@ -383,7 +391,7 @@
     }
 
     function pushToCloud() {
-      if (!dbRef || isRemoteUpdating) return;
+      if (!dbRef || isRemoteUpdating || !hasLocalData || state.updatedAt <= 0) return;
       set(dbRef, state).then(() => {
         updateSyncBadge('Đã đồng bộ');
       }).catch(() => {
@@ -422,27 +430,39 @@
     function loadData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem('congtrinh_chat_tasks_v202')
           || localStorage.getItem('congtrinh_chat_tasks_v201')
           || localStorage.getItem('congtrinh_chat_tasks_v2')
           || localStorage.getItem('congtrinh_chat_tasks_v1');
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed.projects) && parsed.projects.length > 0) state.projects = parsed.projects;
-          if (Array.isArray(parsed.tasks)) state.tasks = parsed.tasks;
-          if (Array.isArray(parsed.chatLogs)) state.chatLogs = parsed.chatLogs;
-          if (parsed.updatedAt) state.updatedAt = Number(parsed.updatedAt);
+          const parsedUpdated = Number(parsed.updatedAt || 0);
+          const hasAnyTasks = Array.isArray(parsed.tasks) && parsed.tasks.length > 0;
+          const hasAnyLogs = Array.isArray(parsed.chatLogs) && parsed.chatLogs.length > 0;
+          if (parsedUpdated > 0 || hasAnyTasks || hasAnyLogs) {
+            if (Array.isArray(parsed.projects) && parsed.projects.length > 0) state.projects = parsed.projects;
+            if (Array.isArray(parsed.tasks)) state.tasks = parsed.tasks;
+            if (Array.isArray(parsed.chatLogs)) state.chatLogs = parsed.chatLogs;
+            state.updatedAt = parsedUpdated > 0 ? parsedUpdated : Date.now();
+            hasLocalData = true;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          }
         }
       } catch (e) {
         console.error(e);
       }
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       updateReminderBadge();
     }
 
     function saveData(markModified = true) {
       state.version = APP_VERSION;
-      if (markModified) state.updatedAt = Date.now();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (markModified) {
+        state.updatedAt = Date.now();
+        hasLocalData = true;
+      }
+      if (hasLocalData) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
       updateReminderBadge();
       updateSyncBadge(dbRef ? 'Đang đồng bộ...' : 'Local only');
       if (markModified) pushToCloud();
@@ -666,10 +686,33 @@
       const box = document.getElementById('chat-messages');
       const intro = box.firstElementChild ? box.firstElementChild.outerHTML : '';
       const html = state.chatLogs.map(log => {
-        const items = Array.isArray(log.items) ? log.items : [];
-        const badges = items.map(it => {
-          const proj = getProject(it.projectId);
-          return `<div class="text-[11px] text-gray-700">• <strong>${escapeHTML(it.title)}</strong> <span class="text-blue-700">[${escapeHTML(proj.name)}]</span> — Làm: ${formatVNDate(it.scheduledDate)}${it.deadlineDate ? `, Hạn: ${formatVNDate(it.deadlineDate)}` : ''}</div>`;
+        const rawItems = Array.isArray(log.items) ? log.items : [];
+        const badges = rawItems.map(it => {
+          // Lấy bản mới nhất từ state.tasks nếu đã được chỉnh sửa
+          const liveTask = it.id ? (state.tasks.find(t => t.id === it.id) || it) : it;
+          const proj = getProject(liveTask.projectId);
+          const urgTag = liveTask.urgency === 'urgent'
+            ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">🔥 Gấp</span>`
+            : liveTask.urgency === 'later'
+              ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">⏳ Làm sau</span>`
+              : `<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-gray-100 text-gray-600">Bình thường</span>`;
+          const editBtn = liveTask.id && state.tasks.some(t => t.id === liveTask.id)
+            ? `<button type="button" onclick="openEditTaskModal('${liveTask.id}')" class="shrink-0 text-[11px] font-semibold text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2 py-0.5 rounded-lg transition">✏️ Sửa</button>`
+            : '';
+
+          return `
+            <div class="flex items-start justify-between gap-2 pt-1.5 mt-1.5 border-t border-gray-100 first:border-0 first:pt-0 first:mt-0">
+              <div class="text-[11px] text-gray-700 space-y-1 min-w-0">
+                <div class="font-medium text-gray-900 break-words">• ${escapeHTML(liveTask.title)}</div>
+                <div class="flex flex-wrap items-center gap-1">
+                  <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded text-white" style="background:${proj.color}">${escapeHTML(proj.name)}</span>
+                  ${urgTag}
+                  <span class="text-[10px] text-gray-500">📅 ${formatVNDate(liveTask.scheduledDate)}${liveTask.deadlineDate ? ` • ⏰ ${formatVNDate(liveTask.deadlineDate)}` : ''}</span>
+                </div>
+              </div>
+              ${editBtn}
+            </div>
+          `;
         }).join('');
         return `
           <div class="flex justify-end">
@@ -678,8 +721,8 @@
               <div class="text-[10px] text-blue-100 mt-1 text-right">${escapeHTML(log.time || '')}</div>
             </div>
           </div>
-          <div class="bg-white border border-gray-200 rounded-2xl rounded-bl-sm p-3 text-xs space-y-1 max-w-[92%]">
-            <div class="font-semibold text-emerald-700">Đã thêm ${items.length || 1} việc</div>
+          <div class="bg-white border border-gray-200 rounded-2xl rounded-bl-sm p-3 text-xs space-y-1.5 max-w-[94%] shadow-2xs">
+            <div class="font-semibold text-emerald-700">✓ Đã lưu ${rawItems.length || 1} việc</div>
             ${badges}
           </div>
         `;
@@ -755,6 +798,7 @@
       state.tasks = state.tasks.filter(x => x.id !== id);
       saveData(true);
       renderTasksList();
+      renderChatHistory();
     };
 
     window.openEditTaskModal = function (id) {
@@ -790,7 +834,7 @@
       t.deadlineDate = document.getElementById('edit-task-deadline').value || null;
       saveData(true);
       closeEditTaskModal();
-      renderTasksList();
+      refreshAllViews();
     };
 
     window.renderTasksList = function () {
@@ -905,8 +949,7 @@
       p.color = document.getElementById('edit-proj-color').value;
       saveData(true);
       closeEditProjectModal();
-      renderProjectsList();
-      syncChatProjectSelect();
+      refreshAllViews();
     };
 
     window.deleteProject = function (id) {
@@ -915,8 +958,7 @@
       state.tasks.forEach(t => { if (t.projectId === id) t.projectId = fallbackId; });
       state.projects = state.projects.filter(p => p.id !== id);
       saveData(true);
-      renderProjectsList();
-      syncChatProjectSelect();
+      refreshAllViews();
     };
 
     function renderProjectsList() {
