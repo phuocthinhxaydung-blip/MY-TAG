@@ -3,7 +3,71 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Quản Lý Công Việc & Công Trình — v2.0.3</title>
+  <meta name="theme-color" content="#2563EB" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="MY-TAG" />
+  <title>Quản Lý Công Việc & Công Trình — v2.0.5</title>
+
+  <link id="dynamic-icon" rel="icon" type="image/svg+xml" />
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" />
+  <link id="dynamic-manifest" rel="manifest" />
+
+  <script>
+    (function setupAppIconAndPWA() {
+      const svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2563EB"/>
+            <stop offset="100%" stop-color="#1D4ED8"/>
+          </linearGradient>
+        </defs>
+        <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+        <circle cx="412" cy="104" r="34" fill="#34D399"/>
+        <text x="256" y="302" text-anchor="middle" fill="#FFFFFF"
+          font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif"
+          font-size="188" font-weight="800" letter-spacing="-8">CV</text>
+      </svg>`;
+
+      const svgDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup);
+      const iconEl = document.getElementById('dynamic-icon');
+      if (iconEl) iconEl.href = svgDataUrl;
+
+      const img = new Image();
+      img.onload = function () {
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, 512, 512);
+        const pngUrl = canvas.toDataURL('image/png');
+
+        const appleIconEl = document.getElementById('dynamic-apple-icon');
+        if (appleIconEl) appleIconEl.href = pngUrl;
+
+        const manifestObj = {
+          name: 'MY-TAG — Quản Lý Công Việc & Công Trình',
+          short_name: 'MY-TAG',
+          start_url: './',
+          scope: './',
+          display: 'standalone',
+          background_color: '#F4F5F7',
+          theme_color: '#2563EB',
+          icons: [
+            { src: pngUrl, sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: pngUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
+        };
+
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestEl = document.getElementById('dynamic-manifest');
+        if (manifestEl) manifestEl.href = URL.createObjectURL(blob);
+      };
+      img.src = svgDataUrl;
+    })();
+  </script>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -29,7 +93,7 @@
       <div class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0">CV</div>
       <div class="flex items-center gap-1.5 min-w-0">
         <h1 id="header-title" class="font-bold text-sm sm:text-base tracking-tight truncate">CHAT THÊM VIỆC</h1>
-        <span class="text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200 px-1.5 py-0.5 rounded-md shrink-0">v2.0.3</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200 px-1.5 py-0.5 rounded-md shrink-0">v2.0.5</span>
       </div>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
@@ -48,13 +112,13 @@
       <div id="chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-3 min-h-0">
         <div class="bg-white border border-gray-200 rounded-2xl rounded-tl-sm p-3.5 text-sm shadow-2xs max-w-[92%]">
           <div class="flex items-center justify-between gap-2 mb-1">
-            <p class="font-semibold text-gray-900">Phiên bản 2.0.3 — Bảo vệ dữ liệu Cloud & Sửa nhanh</p>
-            <span class="text-[10px] font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">🛡️ Safe Sync</span>
+            <p class="font-semibold text-gray-900">Phiên bản 2.0.5 — Top 3 Ưu Tiên & Lọc Tag Chuẩn</p>
+            <span class="text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">⭐ Top 3</span>
           </div>
           <ul class="text-xs text-gray-600 space-y-1 list-disc pl-4">
-            <li><strong>An toàn đa thiết bị:</strong> mở link trên máy mới sẽ tự tải dữ liệu từ Cloud về, không ghi đè mất việc cũ.</li>
-            <li><strong>Sửa ngay trên khung Chat:</strong> bấm nút <strong>✏️ Sửa</strong> ngay dưới tin nhắn vừa gửi nếu chọn nhầm công trình hoặc mức độ gấp.</li>
-            <li><strong>Giọng nói & Tách việc:</strong> bấm <strong>🎙️</strong> để nói tiếng Việt tự nhiên, tách nhiều việc bằng dấu <strong>";"</strong>.</li>
+            <li><strong>Ưu tiên làm ngay (tối đa 3 việc):</strong> bấm <strong>⭐</strong> trên công việc để ghim lên đầu; tối đa chỉ 3 việc ưu tiên cùng lúc.</li>
+            <li><strong>Giọng nói thông minh hơn:</strong> tự chọn phương án nghe sát nhất với tên công trình và từ khóa tiếng Việt.</li>
+            <li><strong>Sửa nhanh ngay tại Chat:</strong> bấm <strong>✏️ Sửa</strong> để chỉnh công trình hoặc mức độ gấp ngay lập tức.</li>
           </ul>
           <p class="text-[11px] text-gray-400 mt-2">Ví dụ: <em>"Hôm nay bắt đầu vẽ file Công trình 1, 2 ngày nữa bàn giao; tối mai đi công viên"</em></p>
         </div>
@@ -102,8 +166,9 @@
         <input id="filter-specific-date" type="date" onchange="setDayFilter('DATE')" class="shrink-0 text-xs bg-white border border-gray-200 rounded-lg px-2 py-1 text-gray-700" />
       </div>
 
-      <div class="grid grid-cols-4 gap-1.5 bg-gray-200/70 p-1 rounded-xl text-xs font-medium">
+      <div class="grid grid-cols-5 gap-1 bg-gray-200/70 p-1 rounded-xl text-[11px] font-medium">
         <button onclick="setTaskUrgencyFilter('ALL')" data-ufilter="ALL" class="ufilter-btn bg-white text-gray-900 py-1.5 rounded-lg shadow-2xs font-semibold">Tất cả</button>
+        <button onclick="setTaskUrgencyFilter('priority')" data-ufilter="priority" class="ufilter-btn text-amber-700 py-1.5 rounded-lg font-semibold">⭐ Ưu tiên</button>
         <button onclick="setTaskUrgencyFilter('urgent')" data-ufilter="urgent" class="ufilter-btn text-gray-600 py-1.5 rounded-lg">🔥 Gấp</button>
         <button onclick="setTaskUrgencyFilter('normal')" data-ufilter="normal" class="ufilter-btn text-gray-600 py-1.5 rounded-lg">Bình thường</button>
         <button onclick="setTaskUrgencyFilter('later')" data-ufilter="later" class="ufilter-btn text-gray-600 py-1.5 rounded-lg">⏳ Làm sau</button>
@@ -122,19 +187,28 @@
 
     <!-- TAB 3: LỊCH NHẮC NHỞ -->
     <div id="view-reminders" class="hidden max-w-2xl mx-auto p-3.5 space-y-4 pb-8">
+      <div class="bg-white border border-amber-300 rounded-2xl p-4 space-y-2.5 shadow-2xs">
+        <div class="flex items-center justify-between">
+          <h2 class="font-bold text-sm text-amber-700">⭐ ƯU TIÊN LÀM NGAY (TỐI ĐA 3 VIỆC)</h2>
+          <span id="rem-pri-count" class="text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full">0/3 việc</span>
+        </div>
+        <p class="text-[11px] text-gray-500">Top 3 việc quan trọng nhất bạn chọn làm ngay lúc này.</p>
+        <div id="rem-pri-list" class="space-y-2 pt-1"></div>
+      </div>
+
       <div class="bg-white border border-rose-200 rounded-2xl p-4 space-y-2.5 shadow-2xs">
         <div class="flex items-center justify-between">
-          <h2 class="font-bold text-sm text-rose-700">🔥 CẦN LÀM NGAY</h2>
+          <h2 class="font-bold text-sm text-rose-700">🔥 VIỆC GẤP / LỊCH HÔM NAY</h2>
           <span id="rem-now-count" class="text-xs font-semibold bg-rose-50 text-rose-700 px-2 py-0.5 rounded-full">0 việc</span>
         </div>
         <p class="text-[11px] text-gray-500">Việc gắn cờ Gấp chưa xong hoặc việc có lịch thực hiện hôm nay.</p>
         <div id="rem-now-list" class="space-y-2 pt-1"></div>
       </div>
 
-      <div class="bg-white border border-amber-200 rounded-2xl p-4 space-y-2.5 shadow-2xs">
+      <div class="bg-white border border-orange-200 rounded-2xl p-4 space-y-2.5 shadow-2xs">
         <div class="flex items-center justify-between">
-          <h2 class="font-bold text-sm text-amber-700">⏰ GẦN HẾT HẠN / QUÁ HẠN</h2>
-          <span id="rem-due-count" class="text-xs font-semibold bg-amber-50 text-amber-700 px-2 py-0.5 rounded-full">0 việc</span>
+          <h2 class="font-bold text-sm text-orange-700">⏰ GẦN HẾT HẠN / QUÁ HẠN</h2>
+          <span id="rem-due-count" class="text-xs font-semibold bg-orange-50 text-orange-700 px-2 py-0.5 rounded-full">0 việc</span>
         </div>
         <p class="text-[11px] text-gray-500">Các việc có hạn bàn giao trong vòng 48 giờ tới hoặc đã trễ hạn.</p>
         <div id="rem-due-list" class="space-y-2 pt-1"></div>
@@ -170,7 +244,7 @@
     <div id="view-summary" class="hidden max-w-2xl mx-auto p-3.5 space-y-4 pb-8">
       <div class="grid grid-cols-3 gap-2.5">
         <div class="bg-white border border-gray-200 rounded-2xl p-3 text-center">
-          <div class="text-[11px] text-gray-500">Việc gấp tồn</div>
+          <div class="text-[11px] text-gray-500">Ưu tiên / Gấp</div>
           <div id="sum-urgent" class="text-xl font-bold text-rose-600 mt-1">0</div>
         </div>
         <div class="bg-white border border-gray-200 rounded-2xl p-3 text-center">
@@ -189,9 +263,9 @@
       </div>
 
       <div class="bg-white border border-gray-200 rounded-2xl p-4 space-y-3">
-        <h3 class="font-semibold text-sm">Sao lưu & Xuất Excel (CSV)</h3>
+        <h3 class="font-semibold text-sm">Sao lưu & Xuất Excel</h3>
         <div class="flex flex-wrap gap-2">
-          <button onclick="exportCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium px-4 py-2.5 rounded-xl">Tải file Excel (CSV)</button>
+          <button onclick="exportExcel()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium px-4 py-2.5 rounded-xl">Tải file Excel (.xls)</button>
           <button onclick="exportJSON()" class="bg-gray-800 hover:bg-gray-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl">Sao lưu dữ liệu</button>
           <label class="bg-white border border-gray-300 hover:bg-gray-50 text-xs font-medium px-4 py-2.5 rounded-xl cursor-pointer">
             Khôi phục dữ liệu
@@ -203,9 +277,9 @@
       <div class="bg-white border border-gray-200 rounded-2xl p-4 space-y-2 text-xs text-gray-600">
         <div class="flex items-center justify-between">
           <h3 class="font-semibold text-sm text-gray-900">Thông tin phiên bản</h3>
-          <span class="font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">v2.0.3</span>
+          <span class="font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">v2.0.5</span>
         </div>
-        <p><strong>v2.0.3:</strong> Sửa triệt để lỗi thiết bị mới ghi đè dữ liệu rỗng lên Cloud; bổ sung nút <strong>Sửa</strong> trực tiếp trên khung Chat để chỉnh công trình hoặc mức độ gấp ngay lập tức.</p>
+        <p><strong>v2.0.5:</strong> Bổ sung trạng thái <strong>⭐ Ưu tiên làm ngay</strong> (tối đa 3 việc), sửa lọc tag công trình, tối ưu nhận diện giọng nói vùng miền và nâng cấp giao diện file Excel xuất ra.</p>
       </div>
     </div>
 
@@ -286,6 +360,10 @@
             <input id="edit-task-deadline" type="date" class="w-full text-xs border border-gray-300 rounded-xl px-2.5 py-2" />
           </div>
         </div>
+        <label class="flex items-center gap-2 text-xs font-medium text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 cursor-pointer">
+          <input id="edit-task-priority" type="checkbox" class="rounded accent-amber-600" />
+          <span>⭐ Đưa vào Top 3 ưu tiên làm ngay</span>
+        </label>
       </div>
       <div class="flex justify-end gap-2 pt-1">
         <button onclick="closeEditTaskModal()" class="text-xs px-4 py-2 rounded-xl border border-gray-300">Hủy</button>
@@ -298,8 +376,9 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
-    const APP_VERSION = '2.0.3';
-    const STORAGE_KEY = 'congtrinh_chat_tasks_v203';
+    const APP_VERSION = '2.0.5';
+    const STORAGE_KEY = 'congtrinh_chat_tasks_v205';
+    const MAX_PRIORITY_TASKS = 3;
 
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyA8CQWGpaUq2H1jVv1XYu6hjCUekfQb8Q0",
@@ -313,7 +392,6 @@
 
     const SYNC_ROOM_ID = "my_tag_96771_room";
 
-    // Mặc định updatedAt = 0 và hasLocalData = false để máy/trình duyệt mới KHÔNG BAO GIỜ ghi đè dữ liệu rỗng lên Cloud
     let state = {
       version: APP_VERSION,
       updatedAt: 0,
@@ -350,7 +428,6 @@
         onValue(dbRef, (snap) => {
           const remote = snap.val();
           if (!remote || !Array.isArray(remote.projects)) {
-            // Cloud chưa có dữ liệu: chỉ đẩy lên nếu máy hiện tại thực sự có dữ liệu cũ/mới
             if (hasLocalData && state.updatedAt > 0) {
               pushToCloud();
             } else {
@@ -430,6 +507,8 @@
     function loadData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem('congtrinh_chat_tasks_v204')
+          || localStorage.getItem('congtrinh_chat_tasks_v203')
           || localStorage.getItem('congtrinh_chat_tasks_v202')
           || localStorage.getItem('congtrinh_chat_tasks_v201')
           || localStorage.getItem('congtrinh_chat_tasks_v2')
@@ -468,8 +547,13 @@
       if (markModified) pushToCloud();
     }
 
+    function getPriorityTasks() {
+      return state.tasks.filter(t => !t.done && Boolean(t.priorityNow)).slice(0, MAX_PRIORITY_TASKS);
+    }
+
     function getReminderLists() {
       const activeTasks = state.tasks.filter(t => !t.done);
+      const priorityNow = getPriorityTasks();
       const nowISO = todayISO();
       const doNow = activeTasks.filter(t => t.urgency === 'urgent' || t.scheduledDate === nowISO);
       const dueSoon = activeTasks.filter(t => {
@@ -477,8 +561,8 @@
         const diff = diffDaysFromToday(t.deadlineDate);
         return diff !== null && diff <= 2;
       });
-      const uniqueIds = new Set([...doNow.map(t => t.id), ...dueSoon.map(t => t.id)]);
-      return { doNow, dueSoon, alertCount: uniqueIds.size };
+      const uniqueIds = new Set([...priorityNow.map(t => t.id), ...doNow.map(t => t.id), ...dueSoon.map(t => t.id)]);
+      return { priorityNow, doNow, dueSoon, alertCount: uniqueIds.size };
     }
 
     function updateReminderBadge() {
@@ -498,7 +582,7 @@
     }
 
     function getProject(id) {
-      return state.projects.find(p => p.id === id) || state.projects[0];
+      return state.projects.find(p => String(p.id) === String(id)) || state.projects[0];
     }
 
     function refreshAllViews() {
@@ -535,8 +619,54 @@
       if (tabName === 'chat') scrollChatBottom();
     };
 
+    // ==================== VOICE INPUT (TỐI ƯU PHÁT ÂM VÙNG MIỀN) ====================
     let recognition = null;
     let isListening = false;
+    let baseVoiceText = '';
+
+    function stripToneAndNormalize(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function pickBestTranscript(resultsList) {
+      if (!resultsList || !resultsList.length) return '';
+      const alts = [];
+      for (let i = 0; i < resultsList.length; i++) {
+        const t = (resultsList[i].transcript || '').trim();
+        if (t) alts.push(t);
+      }
+      if (!alts.length) return '';
+      if (alts.length === 1) return alts[0];
+
+      const knownHints = [
+        ...state.projects.map(p => stripToneAndNormalize(p.name)),
+        'cong trinh', 'gap', 'lam sau', 'hom nay', 'ngay mai', 'ban giao', 'han chot'
+      ];
+
+      let best = alts[0];
+      let bestScore = -1;
+      for (const cand of alts) {
+        const norm = stripToneAndNormalize(cand);
+        let score = 0;
+        for (const kw of knownHints) {
+          if (kw && norm.includes(kw)) score += 3;
+        }
+        if (/[àáảãạăắằẳẵặâấầẩẫậèéẻẽẹêếềểễệìíỉĩịòóỏõọôốồổỗộơớờởỡợùúủũụưứừửữựỳýỷỹỵđ]/i.test(cand)) {
+          score += 1;
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          best = cand;
+        }
+      }
+      return best;
+    }
 
     window.toggleVoiceInput = function () {
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -550,12 +680,13 @@
       }
       recognition = new SpeechRec();
       recognition.lang = 'vi-VN';
-      recognition.interimResults = false;
-      recognition.maxAlternatives = 1;
+      recognition.interimResults = true;
+      recognition.maxAlternatives = 5;
 
       const btn = document.getElementById('btn-voice');
       const statusEl = document.getElementById('voice-status');
       const inputEl = document.getElementById('chat-input');
+      baseVoiceText = inputEl.value.trim();
 
       recognition.onstart = () => {
         isListening = true;
@@ -563,9 +694,25 @@
         statusEl.classList.remove('hidden');
       };
       recognition.onresult = (event) => {
-        const transcript = event.results[0][0].transcript || '';
-        if (transcript.trim()) {
-          inputEl.value = inputEl.value.trim() ? `${inputEl.value.trim()}; ${transcript.trim()}` : transcript.trim();
+        let finalChunk = '';
+        let interimChunk = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const res = event.results[i];
+          const chosen = pickBestTranscript(res);
+          if (res.isFinal) {
+            finalChunk += (finalChunk ? ' ' : '') + chosen;
+          } else {
+            interimChunk += (interimChunk ? ' ' : '') + chosen;
+          }
+        }
+        if (finalChunk) {
+          baseVoiceText = baseVoiceText ? `${baseVoiceText}; ${finalChunk}` : finalChunk;
+        }
+        const combined = interimChunk
+          ? (baseVoiceText ? `${baseVoiceText} ${interimChunk}` : interimChunk)
+          : baseVoiceText;
+        if (combined) {
+          inputEl.value = combined;
           inputEl.focus();
         }
       };
@@ -593,12 +740,13 @@
 
     function parseSingleTask(rawText) {
       const lower = rawText.toLowerCase();
+      const normLower = stripToneAndNormalize(rawText);
       const baseToday = todayISO();
 
       let urgency = 'normal';
       if (chatSelectedUrgency !== 'auto') urgency = chatSelectedUrgency;
-      else if (/(gấp|khẩn|làm ngay|ưu tiên|urgent|hôm nay phải xong)/i.test(lower)) urgency = 'urgent';
-      else if (/(làm sau|từ từ|để sau|chưa gấp|khi nào rảnh|backlog|chờ)/i.test(lower)) urgency = 'later';
+      else if (/(gấp|khẩn|làm ngay|ưu tiên|urgent|hôm nay phải xong)/i.test(lower) || /\bgap\b|\bkhan\b|\blam ngay\b/.test(normLower)) urgency = 'urgent';
+      else if (/(làm sau|từ từ|để sau|chưa gấp|khi nào rảnh|backlog|chờ)/i.test(lower) || /\blam sau\b|\btu tu\b|\bde sau\b/.test(normLower)) urgency = 'later';
 
       const manualProj = document.getElementById('chat-project-select').value;
       let projectId = state.projects[0].id;
@@ -606,7 +754,10 @@
         projectId = manualProj;
       } else {
         const sortedProjs = [...state.projects].sort((a, b) => b.name.length - a.name.length);
-        const matched = sortedProjs.find(p => lower.includes(p.name.toLowerCase()));
+        const matched = sortedProjs.find(p =>
+          lower.includes(p.name.toLowerCase()) ||
+          (p.name.length >= 3 && normLower.includes(stripToneAndNormalize(p.name)))
+        );
         if (matched) projectId = matched.id;
       }
 
@@ -661,8 +812,8 @@
       const sel = document.getElementById('chat-project-select');
       const cur = sel.value;
       sel.innerHTML = `<option value="AUTO">🤖 Tự nhận công trình</option>` +
-        state.projects.map(p => `<option value="${p.id}">🏗️ ${escapeHTML(p.name)}</option>`).join('');
-      if (cur && (cur === 'AUTO' || state.projects.some(p => p.id === cur))) sel.value = cur;
+        state.projects.map(p => `<option value="${escapeHTML(p.id)}">🏗️ ${escapeHTML(p.name)}</option>`).join('');
+      if (cur && (cur === 'AUTO' || state.projects.some(p => String(p.id) === String(cur)))) sel.value = cur;
     }
 
     window.toggleChatUrgency = function (mode) {
@@ -688,9 +839,11 @@
       const html = state.chatLogs.map(log => {
         const rawItems = Array.isArray(log.items) ? log.items : [];
         const badges = rawItems.map(it => {
-          // Lấy bản mới nhất từ state.tasks nếu đã được chỉnh sửa
           const liveTask = it.id ? (state.tasks.find(t => t.id === it.id) || it) : it;
           const proj = getProject(liveTask.projectId);
+          const priBadge = liveTask.priorityNow
+            ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300">⭐ Ưu tiên</span>`
+            : '';
           const urgTag = liveTask.urgency === 'urgent'
             ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">🔥 Gấp</span>`
             : liveTask.urgency === 'later'
@@ -706,6 +859,7 @@
                 <div class="font-medium text-gray-900 break-words">• ${escapeHTML(liveTask.title)}</div>
                 <div class="flex flex-wrap items-center gap-1">
                   <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded text-white" style="background:${proj.color}">${escapeHTML(proj.name)}</span>
+                  ${priBadge}
                   ${urgTag}
                   <span class="text-[10px] text-gray-500">📅 ${formatVNDate(liveTask.scheduledDate)}${liveTask.deadlineDate ? ` • ⏰ ${formatVNDate(liveTask.deadlineDate)}` : ''}</span>
                 </div>
@@ -746,6 +900,7 @@
           title: parsed.title,
           projectId: parsed.projectId,
           urgency: parsed.urgency,
+          priorityNow: false,
           scheduledDate: parsed.scheduledDate,
           deadlineDate: parsed.deadlineDate,
           timeHint: parsed.timeHint,
@@ -764,6 +919,31 @@
       scrollChatBottom();
     };
 
+    // ==================== PRIORITY (MAX 3) & FILTERS ====================
+    window.togglePriorityTask = function (id, silent = false) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return false;
+      if (!t.priorityNow) {
+        const activePriCount = state.tasks.filter(x => !x.done && Boolean(x.priorityNow)).length;
+        if (activePriCount >= MAX_PRIORITY_TASKS) {
+          alert(`Chỉ được chọn tối đa ${MAX_PRIORITY_TASKS} việc ưu tiên làm ngay. Hãy bỏ chọn ⭐ ở 1 việc khác trước.`);
+          return false;
+        }
+        t.priorityNow = true;
+        t.done = false;
+      } else {
+        t.priorityNow = false;
+      }
+      saveData(true);
+      if (!silent) refreshAllViews();
+      return true;
+    };
+
+    window.setProjectFilter = function (projId) {
+      filterProjectId = projId || 'ALL';
+      renderTasksList();
+    };
+
     window.setDayFilter = function (mode) {
       filterDay = mode;
       document.querySelectorAll('.dfilter-btn').forEach(b => {
@@ -779,9 +959,15 @@
       filterUrgency = u;
       document.querySelectorAll('.ufilter-btn').forEach(b => {
         const active = b.dataset.ufilter === u;
-        b.className = active
-          ? 'ufilter-btn bg-white text-gray-900 py-1.5 rounded-lg shadow-2xs font-semibold'
-          : 'ufilter-btn text-gray-600 py-1.5 rounded-lg';
+        if (u === 'priority') {
+          b.className = active
+            ? 'ufilter-btn bg-amber-500 text-white py-1.5 rounded-lg shadow-2xs font-semibold'
+            : 'ufilter-btn text-amber-700 py-1.5 rounded-lg font-semibold';
+        } else {
+          b.className = active
+            ? 'ufilter-btn bg-white text-gray-900 py-1.5 rounded-lg shadow-2xs font-semibold'
+            : 'ufilter-btn text-gray-600 py-1.5 rounded-lg';
+        }
       });
       renderTasksList();
     };
@@ -790,6 +976,7 @@
       const t = state.tasks.find(x => x.id === id);
       if (!t) return;
       t.done = !t.done;
+      if (t.done) t.priorityNow = false;
       saveData(true);
       renderTasksList();
     };
@@ -797,8 +984,7 @@
     window.deleteTask = function (id) {
       state.tasks = state.tasks.filter(x => x.id !== id);
       saveData(true);
-      renderTasksList();
-      renderChatHistory();
+      refreshAllViews();
     };
 
     window.openEditTaskModal = function (id) {
@@ -809,8 +995,9 @@
       document.getElementById('edit-task-urgency').value = t.urgency || 'normal';
       document.getElementById('edit-task-scheduled').value = t.scheduledDate || '';
       document.getElementById('edit-task-deadline').value = t.deadlineDate || '';
+      document.getElementById('edit-task-priority').checked = Boolean(t.priorityNow);
       const sel = document.getElementById('edit-task-project');
-      sel.innerHTML = state.projects.map(p => `<option value="${p.id}">${escapeHTML(p.name)}</option>`).join('');
+      sel.innerHTML = state.projects.map(p => `<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)}</option>`).join('');
       sel.value = t.projectId;
       const m = document.getElementById('edit-task-modal');
       m.classList.remove('hidden');
@@ -827,11 +1014,24 @@
       const id = document.getElementById('edit-task-id').value;
       const t = state.tasks.find(x => x.id === id);
       if (!t) return;
+
+      const wantPriority = document.getElementById('edit-task-priority').checked;
+      if (wantPriority && !t.priorityNow) {
+        const activePriCount = state.tasks.filter(x => x.id !== id && !x.done && Boolean(x.priorityNow)).length;
+        if (activePriCount >= MAX_PRIORITY_TASKS) {
+          alert(`Chỉ được chọn tối đa ${MAX_PRIORITY_TASKS} việc ưu tiên làm ngay.`);
+          return;
+        }
+      }
+
       t.title = document.getElementById('edit-task-title').value.trim() || t.title;
       t.projectId = document.getElementById('edit-task-project').value;
       t.urgency = document.getElementById('edit-task-urgency').value;
       t.scheduledDate = document.getElementById('edit-task-scheduled').value || todayISO();
       t.deadlineDate = document.getElementById('edit-task-deadline').value || null;
+      t.priorityNow = wantPriority;
+      if (t.priorityNow) t.done = false;
+
       saveData(true);
       closeEditTaskModal();
       refreshAllViews();
@@ -839,18 +1039,24 @@
 
     window.renderTasksList = function () {
       const pf = document.getElementById('tasks-project-filters');
-      pf.innerHTML = `<button onclick="filterProjectId='ALL';renderTasksList()" class="shrink-0 px-3 py-1 rounded-full text-xs font-medium ${filterProjectId==='ALL'?'bg-gray-900 text-white':'bg-white border border-gray-200 text-gray-700'}">Tất cả</button>` +
-        state.projects.map(p => `<button onclick="filterProjectId='${p.id}';renderTasksList()" class="shrink-0 px-3 py-1 rounded-full text-xs font-medium ${filterProjectId===p.id?'bg-blue-600 text-white':'bg-white border border-gray-200 text-gray-700'}">${escapeHTML(p.name)}</button>`).join('');
+      const allActive = filterProjectId === 'ALL';
+      pf.innerHTML =
+        `<button type="button" data-proj-id="ALL" onclick="setProjectFilter('ALL')" class="shrink-0 px-3 py-1 rounded-full text-xs font-medium transition ${allActive ? 'bg-gray-900 text-white' : 'bg-white border border-gray-200 text-gray-700'}">Tất cả</button>` +
+        state.projects.map(p => {
+          const isSelected = String(filterProjectId) === String(p.id);
+          return `<button type="button" data-proj-id="${escapeHTML(p.id)}" onclick="setProjectFilter('${escapeHTML(p.id)}')" class="shrink-0 px-3 py-1 rounded-full text-xs font-medium transition ${isSelected ? 'text-white shadow-2xs' : 'bg-white border border-gray-200 text-gray-700'}" style="${isSelected ? `background:${escapeHTML(p.color)}` : ''}">${escapeHTML(p.name)}</button>`;
+        }).join('');
 
       const showDone = document.getElementById('show-done-checkbox').checked;
       const nowISO = todayISO();
       const tomISO = addDaysISO(nowISO, 1);
       const specDate = document.getElementById('filter-specific-date').value;
 
-      const list = state.tasks.filter(t => {
+      const filtered = state.tasks.filter(t => {
         if (!showDone && t.done) return false;
-        if (filterProjectId !== 'ALL' && t.projectId !== filterProjectId) return false;
-        if (filterUrgency !== 'ALL' && t.urgency !== filterUrgency) return false;
+        if (filterProjectId !== 'ALL' && String(t.projectId) !== String(filterProjectId)) return false;
+        if (filterUrgency === 'priority' && !t.priorityNow) return false;
+        if (filterUrgency !== 'ALL' && filterUrgency !== 'priority' && t.urgency !== filterUrgency) return false;
         if (filterDay === 'TODAY' && t.scheduledDate !== nowISO) return false;
         if (filterDay === 'TOMORROW' && t.scheduledDate !== tomISO) return false;
         if (filterDay === 'DEADLINE' && !t.deadlineDate) return false;
@@ -858,7 +1064,17 @@
         return true;
       });
 
-      document.getElementById('tasks-summary-text').textContent = `${list.filter(x => !x.done).length} công việc chưa xong`;
+      // Đưa việc ⭐ Ưu tiên làm ngay lên đầu danh sách
+      const list = [...filtered].sort((a, b) => {
+        const pa = (!a.done && a.priorityNow) ? 1 : 0;
+        const pb = (!b.done && b.priorityNow) ? 1 : 0;
+        return pb - pa;
+      });
+
+      const priCount = state.tasks.filter(x => !x.done && x.priorityNow).length;
+      document.getElementById('tasks-summary-text').textContent =
+        `${list.filter(x => !x.done).length} việc chưa xong • ⭐ Ưu tiên: ${priCount}/${MAX_PRIORITY_TASKS}`;
+
       const container = document.getElementById('tasks-list-container');
       if (list.length === 0) {
         container.innerHTML = `<div class="bg-white border border-gray-200 rounded-2xl p-6 text-center text-xs text-gray-400">Không có công việc phù hợp.</div>`;
@@ -867,26 +1083,32 @@
 
       container.innerHTML = list.map(t => {
         const proj = getProject(t.projectId);
+        const isPri = !t.done && Boolean(t.priorityNow);
+        const priBadge = isPri
+          ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">⭐ Ưu tiên làm ngay</span>`
+          : '';
         const urgBadge = t.urgency === 'urgent'
           ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">🔥 Gấp</span>`
           : t.urgency === 'later'
             ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">⏳ Làm sau</span>`
             : '';
         return `
-          <div class="bg-white border border-gray-200 rounded-2xl p-3 flex items-start gap-2.5 shadow-2xs">
+          <div class="bg-white border ${isPri ? 'border-amber-300 ring-1 ring-amber-200' : 'border-gray-200'} rounded-2xl p-3 flex items-start gap-2.5 shadow-2xs">
             <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTaskDone('${t.id}')" class="mt-1 w-4 h-4 rounded accent-blue-600 cursor-pointer" />
             <div class="flex-1 min-w-0">
               <div class="text-sm font-medium ${t.done ? 'line-through text-gray-400' : 'text-gray-900'}">${escapeHTML(t.title)}</div>
               <div class="flex flex-wrap items-center gap-1.5 mt-1.5 text-[11px] text-gray-500">
-                <span class="font-medium text-gray-700" style="color:${proj.color}">${escapeHTML(proj.name)}</span>
+                <button type="button" onclick="setProjectFilter('${escapeHTML(proj.id)}')" class="font-semibold hover:underline" style="color:${escapeHTML(proj.color)}">#${escapeHTML(proj.name)}</button>
+                ${priBadge}
                 ${urgBadge}
                 <span>📅 ${formatVNDate(t.scheduledDate)}</span>
                 ${t.deadlineDate ? `<span class="text-rose-600 font-medium">⏰ Hạn ${formatVNDate(t.deadlineDate)}</span>` : ''}
               </div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
-              <button onclick="openEditTaskModal('${t.id}')" class="text-xs px-2 py-1 rounded-lg bg-gray-100 hover:bg-gray-200">Sửa</button>
-              <button onclick="deleteTask('${t.id}')" class="text-xs px-2 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100">Xóa</button>
+              <button type="button" onclick="togglePriorityTask('${t.id}')" title="Chọn ưu tiên làm ngay (tối đa 3 việc)" class="text-xs px-2 py-1 rounded-lg border transition ${isPri ? 'bg-amber-100 border-amber-300 text-amber-800 font-semibold' : 'bg-white border-gray-200 text-gray-500 hover:bg-amber-50'}">⭐</button>
+              <button type="button" onclick="openEditTaskModal('${t.id}')" class="text-xs px-2 py-1 rounded-lg bg-gray-100 hover:bg-gray-200">Sửa</button>
+              <button type="button" onclick="deleteTask('${t.id}')" class="text-xs px-2 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100">Xóa</button>
             </div>
           </div>
         `;
@@ -894,8 +1116,9 @@
     };
 
     function renderReminders() {
-      const { doNow, dueSoon } = getReminderLists();
+      const { priorityNow, doNow, dueSoon } = getReminderLists();
       const active = state.tasks.filter(t => !t.done);
+      document.getElementById('rem-pri-count').textContent = `${priorityNow.length}/${MAX_PRIORITY_TASKS} việc`;
       document.getElementById('rem-now-count').textContent = `${doNow.length} việc`;
       document.getElementById('rem-due-count').textContent = `${dueSoon.length} việc`;
 
@@ -907,7 +1130,8 @@
         </div>`;
       };
 
-      document.getElementById('rem-now-list').innerHTML = doNow.length ? doNow.map(fmtItem).join('') : `<div class="text-xs text-gray-400">Không có việc cần làm ngay.</div>`;
+      document.getElementById('rem-pri-list').innerHTML = priorityNow.length ? priorityNow.map(fmtItem).join('') : `<div class="text-xs text-gray-400">Chưa chọn việc ưu tiên làm ngay (bấm ⭐ ở Sổ việc).</div>`;
+      document.getElementById('rem-now-list').innerHTML = doNow.length ? doNow.map(fmtItem).join('') : `<div class="text-xs text-gray-400">Không có việc gấp hoặc lịch hôm nay.</div>`;
       document.getElementById('rem-due-list').innerHTML = dueSoon.length ? dueSoon.map(fmtItem).join('') : `<div class="text-xs text-gray-400">Không có việc sắp hết hạn.</div>`;
       document.getElementById('rem-upcoming-list').innerHTML = active.length ? active.slice(0, 10).map(fmtItem).join('') : `<div class="text-xs text-gray-400">Chưa có lịch việc.</div>`;
     }
@@ -920,12 +1144,11 @@
       state.projects.push({ id: 'p_' + Date.now(), name, color: col });
       inp.value = '';
       saveData(true);
-      renderProjectsList();
-      syncChatProjectSelect();
+      refreshAllViews();
     };
 
     window.openEditProjectModal = function (id) {
-      const p = state.projects.find(x => x.id === id);
+      const p = state.projects.find(x => String(x.id) === String(id));
       if (!p) return;
       document.getElementById('edit-proj-id').value = p.id;
       document.getElementById('edit-proj-name').value = p.name;
@@ -943,7 +1166,7 @@
 
     window.saveEditedProject = function () {
       const id = document.getElementById('edit-proj-id').value;
-      const p = state.projects.find(x => x.id === id);
+      const p = state.projects.find(x => String(x.id) === String(id));
       if (!p) return;
       p.name = document.getElementById('edit-proj-name').value.trim() || p.name;
       p.color = document.getElementById('edit-proj-color').value;
@@ -954,9 +1177,10 @@
 
     window.deleteProject = function (id) {
       if (state.projects.length <= 1) return alert('Cần giữ lại ít nhất 1 công trình.');
-      const fallbackId = state.projects.find(p => p.id !== id).id;
-      state.tasks.forEach(t => { if (t.projectId === id) t.projectId = fallbackId; });
-      state.projects = state.projects.filter(p => p.id !== id);
+      const fallbackId = state.projects.find(p => String(p.id) !== String(id)).id;
+      state.tasks.forEach(t => { if (String(t.projectId) === String(id)) t.projectId = fallbackId; });
+      state.projects = state.projects.filter(p => String(p.id) !== String(id));
+      if (String(filterProjectId) === String(id)) filterProjectId = 'ALL';
       saveData(true);
       refreshAllViews();
     };
@@ -964,19 +1188,19 @@
     function renderProjectsList() {
       const box = document.getElementById('projects-list-container');
       box.innerHTML = state.projects.map(p => {
-        const cnt = state.tasks.filter(t => t.projectId === p.id && !t.done).length;
+        const cnt = state.tasks.filter(t => String(t.projectId) === String(p.id) && !t.done).length;
         return `
           <div class="bg-white border border-gray-200 rounded-2xl p-3.5 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background:${p.color}"></span>
+              <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background:${escapeHTML(p.color)}"></span>
               <div class="truncate">
                 <div class="text-sm font-semibold text-gray-900 truncate">${escapeHTML(p.name)}</div>
                 <div class="text-[11px] text-gray-500">${cnt} việc đang làm</div>
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="openEditProjectModal('${p.id}')" class="text-xs px-2.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200">Sửa</button>
-              <button onclick="deleteProject('${p.id}')" class="text-xs px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100">Xóa</button>
+              <button onclick="openEditProjectModal('${escapeHTML(p.id)}')" class="text-xs px-2.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200">Sửa</button>
+              <button onclick="deleteProject('${escapeHTML(p.id)}')" class="text-xs px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100">Xóa</button>
             </div>
           </div>
         `;
@@ -984,7 +1208,7 @@
     }
 
     function renderSummary() {
-      const urgent = state.tasks.filter(t => !t.done && t.urgency === 'urgent').length;
+      const urgent = state.tasks.filter(t => !t.done && (t.urgency === 'urgent' || t.priorityNow)).length;
       const active = state.tasks.filter(t => !t.done).length;
       const done = state.tasks.filter(t => t.done).length;
       document.getElementById('sum-urgent').textContent = urgent;
@@ -992,8 +1216,8 @@
       document.getElementById('sum-done').textContent = done;
 
       document.getElementById('summary-by-project').innerHTML = state.projects.map(p => {
-        const total = state.tasks.filter(t => t.projectId === p.id).length;
-        const pDone = state.tasks.filter(t => t.projectId === p.id && t.done).length;
+        const total = state.tasks.filter(t => String(t.projectId) === String(p.id)).length;
+        const pDone = state.tasks.filter(t => String(t.projectId) === String(p.id) && t.done).length;
         return `<div class="flex items-center justify-between text-xs py-1.5 border-b border-gray-100 last:border-0">
           <span class="font-medium text-gray-800">${escapeHTML(p.name)}</span>
           <span class="text-gray-500">Xong ${pDone}/${total}</span>
@@ -1001,17 +1225,85 @@
       }).join('');
     }
 
-    window.exportCSV = function () {
-      const rows = [['Công việc', 'Công trình', 'Mức độ', 'Ngày làm', 'Hạn chót', 'Trạng thái']];
-      state.tasks.forEach(t => {
+    // ==================== EXPORT EXCEL ĐẸP (.XLS BẢNG HTML) ====================
+    window.exportExcel = function () {
+      const exportDate = todayISO();
+      const totalTasks = state.tasks.length;
+      const doneTasks = state.tasks.filter(t => t.done).length;
+      const openTasks = totalTasks - doneTasks;
+      const priTasks = state.tasks.filter(t => !t.done && t.priorityNow).length;
+
+      const urgLabel = (u) => u === 'urgent' ? 'Gấp' : (u === 'later' ? 'Làm sau' : 'Bình thường');
+      const urgStyle = (u) => u === 'urgent'
+        ? 'background:#FEE2E2;color:#991B1B;font-weight:bold;'
+        : (u === 'later' ? 'background:#FEF3C7;color:#92400E;' : 'background:#F1F5F9;color:#334155;');
+
+      const rowsHTML = state.tasks.map((t, idx) => {
         const p = getProject(t.projectId);
-        rows.push([t.title, p.name, t.urgency, t.scheduledDate || '', t.deadlineDate || '', t.done ? 'Đã xong' : 'Chưa xong']);
-      });
-      const csv = '\uFEFF' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const rowBg = idx % 2 === 0 ? '#FFFFFF' : '#F8FAFC';
+        const statusText = t.done ? 'Đã xong' : (t.priorityNow ? '⭐ Ưu tiên làm ngay' : 'Đang làm');
+        const statusStyle = t.done
+          ? 'background:#DCFCE7;color:#166534;font-weight:bold;'
+          : (t.priorityNow ? 'background:#FEF08A;color:#854D0E;font-weight:bold;' : 'background:#EFF6FF;color:#1D4ED8;');
+
+        return `
+          <tr style="background:${rowBg};">
+            <td style="border:1px solid #CBD5E1;padding:8px;text-align:center;">${idx + 1}</td>
+            <td style="border:1px solid #CBD5E1;padding:8px;font-weight:600;color:#0F172A;">${escapeHTML(p.name)}</td>
+            <td style="border:1px solid #CBD5E1;padding:8px;color:#1E293B;">${escapeHTML(t.title)}</td>
+            <td style="border:1px solid #CBD5E1;padding:8px;text-align:center;${urgStyle(t.urgency)}">${urgLabel(t.urgency)}</td>
+            <td style="border:1px solid #CBD5E1;padding:8px;text-align:center;">${escapeHTML(t.scheduledDate || '')}</td>
+            <td style="border:1px solid #CBD5E1;padding:8px;text-align:center;color:#B91C1C;font-weight:600;">${escapeHTML(t.deadlineDate || '-')}</td>
+            <td style="border:1px solid #CBD5E1;padding:8px;text-align:center;${statusStyle}">${statusText}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const htmlDoc = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:x="urn:schemas-microsoft-com:office:excel"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="UTF-8" />
+          <style>
+            body { font-family: Arial, sans-serif; color: #0F172A; }
+            table { border-collapse: collapse; width: 100%; }
+          </style>
+        </head>
+        <body>
+          <table>
+            <tr>
+              <td colspan="7" style="background:#1D4ED8;color:#FFFFFF;font-size:16px;font-weight:bold;padding:12px;text-align:center;">
+                BÁO CÁO CÔNG VIỆC &amp; CÔNG TRÌNH (NGÀY ${escapeHTML(exportDate)})
+              </td>
+            </tr>
+            <tr>
+              <td colspan="7" style="background:#EFF6FF;color:#1E3A8A;font-size:11px;padding:8px;border:1px solid #BFDBFE;">
+                <b>Tổng việc:</b> ${totalTasks} &nbsp;|&nbsp;
+                <b>Đang làm:</b> ${openTasks} &nbsp;|&nbsp;
+                <b>Đã xong:</b> ${doneTasks} &nbsp;|&nbsp;
+                <b>⭐ Ưu tiên làm ngay:</b> ${priTasks}/${MAX_PRIORITY_TASKS}
+              </td>
+            </tr>
+            <tr style="background:#0F172A;color:#FFFFFF;font-size:12px;">
+              <th style="border:1px solid #334155;padding:9px;width:48px;">STT</th>
+              <th style="border:1px solid #334155;padding:9px;width:180px;">Công trình</th>
+              <th style="border:1px solid #334155;padding:9px;width:340px;">Nội dung công việc</th>
+              <th style="border:1px solid #334155;padding:9px;width:110px;">Mức độ</th>
+              <th style="border:1px solid #334155;padding:9px;width:110px;">Ngày làm</th>
+              <th style="border:1px solid #334155;padding:9px;width:110px;">Hạn chót</th>
+              <th style="border:1px solid #334155;padding:9px;width:140px;">Trạng thái</th>
+            </tr>
+            ${rowsHTML || `<tr><td colspan="7" style="border:1px solid #CBD5E1;padding:14px;text-align:center;color:#64748B;">Chưa có dữ liệu công việc</td></tr>`}
+          </table>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(['\uFEFF' + htmlDoc], { type: 'application/vnd.ms-excel;charset=utf-8;' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `cong-viec-${todayISO()}.csv`;
+      a.download = `Bao-cao-cong-viec-${exportDate}.xls`;
       a.click();
     };
 
