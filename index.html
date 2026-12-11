@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="MY-TAG" />
-  <title>Quản Lý Công Việc & Công Trình — v2.0.6</title>
+  <title>Quản Lý Công Việc & Công Trình — v2.0.7</title>
 
   <link id="dynamic-icon" rel="icon" type="image/svg+xml" />
   <link id="dynamic-apple-icon" rel="apple-touch-icon" />
@@ -93,7 +93,7 @@
       <div class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0">CV</div>
       <div class="flex items-center gap-1.5 min-w-0">
         <h1 id="header-title" class="font-bold text-sm sm:text-base tracking-tight truncate">CHAT THÊM VIỆC</h1>
-        <span class="text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200 px-1.5 py-0.5 rounded-md shrink-0">v2.0.6</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200 px-1.5 py-0.5 rounded-md shrink-0">v2.0.7</span>
       </div>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
@@ -112,11 +112,11 @@
       <div id="chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-3 min-h-0">
         <div class="bg-white border border-gray-200 rounded-2xl rounded-tl-sm p-3.5 text-sm shadow-2xs max-w-[92%]">
           <div class="flex items-center justify-between gap-2 mb-1">
-            <p class="font-semibold text-gray-900">Phiên bản 2.0.6 — Chấm Điểm & Xếp Hạng Sao Tự Động</p>
-            <span class="text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">⭐ Auto Score</span>
+            <p class="font-semibold text-gray-900">Phiên bản 2.0.7 — Báo Cáo Ngày / Tuần / Tháng</p>
+            <span class="text-[10px] font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">📊 Period Report</span>
           </div>
           <ul class="text-xs text-gray-600 space-y-1 list-disc pl-4">
-            <li><strong>Đánh giá hiệu quả cá nhân:</strong> tự tính điểm (0–100) và số sao (1.0 – 5.0 ⭐) theo đúng hạn, số lần dời deadline và kỷ luật làm việc ngay tại tab <em>Tổng hợp</em>.</li>
+            <li><strong>Báo cáo theo kỳ:</strong> sang tab <em>Tổng hợp</em>, chọn <strong>Hôm nay / Tuần này / Tháng này</strong> để xem việc đã làm, việc tồn và điểm sao riêng từng kỳ.</li>
             <li><strong>Ưu tiên làm ngay (tối đa 3 việc):</strong> bấm <strong>⭐</strong> trên công việc để ghim lên đầu; tối đa chỉ 3 việc ưu tiên cùng lúc.</li>
             <li><strong>Sửa nhanh ngay tại Chat:</strong> bấm <strong>✏️ Sửa</strong> để chỉnh công trình hoặc mức độ gấp ngay lập tức.</li>
           </ul>
@@ -240,20 +240,36 @@
       <div class="space-y-2.5" id="projects-list-container"></div>
     </div>
 
-    <!-- TAB 5: TỔNG HỢP, ĐÁNH GIÁ HIỆU QUẢ & PHIÊN BẢN -->
+    <!-- TAB 5: TỔNG HỢP, BÁO CÁO KỲ & ĐÁNH GIÁ HIỆU QUẢ -->
     <div id="view-summary" class="hidden max-w-2xl mx-auto p-3.5 space-y-4 pb-8">
-      <!-- KHỐI ĐÁNH GIÁ HIỆU QUẢ CÁ NHÂN TỰ ĐỘNG -->
+
+      <!-- BỘ CHỌN KỲ BÁO CÁO: NGÀY / TUẦN / THÁNG -->
+      <div class="bg-white border border-gray-200 rounded-2xl p-3.5 space-y-2 shadow-2xs">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold text-gray-800">Kỳ báo cáo & đánh giá hiệu quả</span>
+          <span id="period-range-label" class="text-[11px] font-medium text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full">Hôm nay</span>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5 bg-gray-100 p-1 rounded-xl text-xs font-semibold">
+          <button type="button" onclick="setReportPeriod('DAY')" data-period="DAY" class="period-btn bg-white text-blue-700 py-1.5 rounded-lg shadow-2xs transition">Hôm nay</button>
+          <button type="button" onclick="setReportPeriod('WEEK')" data-period="WEEK" class="period-btn text-gray-600 py-1.5 rounded-lg transition">Tuần này</button>
+          <button type="button" onclick="setReportPeriod('MONTH')" data-period="MONTH" class="period-btn text-gray-600 py-1.5 rounded-lg transition">Tháng này</button>
+        </div>
+      </div>
+
+      <!-- KHỐI ĐÁNH GIÁ HIỆU QUẢ CÁ NHÂN TỰ ĐỘNG THEO KỲ -->
       <div class="bg-white border border-blue-200 rounded-2xl p-4 space-y-3.5 shadow-2xs">
         <div class="flex items-start justify-between gap-2">
           <div>
-            <div class="text-[11px] font-semibold uppercase tracking-wide text-blue-600">Đánh giá hiệu quả cá nhân tự động</div>
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-blue-600">
+              Hiệu quả thực hiện — <span id="eval-period-title">Hôm nay</span>
+            </div>
             <div class="flex items-center gap-2 mt-1">
               <span id="eval-stars-text" class="text-lg font-bold text-amber-500">5.0 ⭐</span>
               <span id="eval-rank-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Xuất sắc</span>
             </div>
           </div>
           <div class="text-right">
-            <div class="text-[11px] text-gray-500">Điểm tổng</div>
+            <div class="text-[11px] text-gray-500">Điểm kỳ này</div>
             <div id="eval-total-score" class="text-xl font-bold text-gray-900">100/100</div>
           </div>
         </div>
@@ -280,7 +296,7 @@
         <div id="eval-feedback-list" class="space-y-1 text-xs text-gray-700"></div>
 
         <div class="flex items-center justify-between pt-1 border-t border-gray-100">
-          <span class="text-[11px] text-gray-400">Chốt điểm vào nhật ký để theo dõi xu hướng</span>
+          <span class="text-[11px] text-gray-400">Chốt điểm kỳ này vào lịch sử</span>
           <button type="button" onclick="savePerformanceSnapshot()" class="text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-xl transition">
             Lưu kỳ đánh giá
           </button>
@@ -289,23 +305,34 @@
         <div id="eval-history-list" class="space-y-1.5 pt-1"></div>
       </div>
 
+      <!-- 3 Ô SỐ LIỆU CỦA KỲ ĐANG CHỌN -->
       <div class="grid grid-cols-3 gap-2.5">
         <div class="bg-white border border-gray-200 rounded-2xl p-3 text-center">
-          <div class="text-[11px] text-gray-500">Ưu tiên / Gấp</div>
-          <div id="sum-urgent" class="text-xl font-bold text-rose-600 mt-1">0</div>
+          <div class="text-[11px] text-gray-500">Việc trong kỳ</div>
+          <div id="sum-period-total" class="text-xl font-bold text-gray-900 mt-1">0</div>
         </div>
         <div class="bg-white border border-gray-200 rounded-2xl p-3 text-center">
-          <div class="text-[11px] text-gray-500">Đang làm</div>
-          <div id="sum-active" class="text-xl font-bold text-blue-600 mt-1">0</div>
-        </div>
-        <div class="bg-white border border-gray-200 rounded-2xl p-3 text-center">
-          <div class="text-[11px] text-gray-500">Đã xong</div>
+          <div class="text-[11px] text-gray-500">Đã thực hiện</div>
           <div id="sum-done" class="text-xl font-bold text-emerald-600 mt-1">0</div>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-2xl p-3 text-center">
+          <div class="text-[11px] text-gray-500">Chưa xong / Gấp</div>
+          <div id="sum-urgent" class="text-xl font-bold text-rose-600 mt-1">0</div>
         </div>
       </div>
 
+      <!-- DANH SÁCH CÔNG VIỆC ĐÃ THỰC HIỆN & ĐANG LÀM TRONG KỲ -->
+      <div class="bg-white border border-gray-200 rounded-2xl p-4 space-y-2.5 shadow-2xs">
+        <div class="flex items-center justify-between">
+          <h3 class="font-semibold text-sm">Công việc trong kỳ (<span id="period-tasks-count">0</span>)</h3>
+          <span class="text-[11px] text-gray-400">Ưu tiên việc đã hoàn thành</span>
+        </div>
+        <div id="period-tasks-list" class="space-y-2 max-h-72 overflow-y-auto pr-0.5"></div>
+      </div>
+
+      <!-- THỐNG KÊ THEO TỪNG CÔNG TRÌNH TRONG KỲ -->
       <div class="bg-white border border-gray-200 rounded-2xl p-4 space-y-3">
-        <h3 class="font-semibold text-sm">Thống kê theo từng công trình</h3>
+        <h3 class="font-semibold text-sm">Thống kê theo công trình (<span id="proj-stat-period-label">Hôm nay</span>)</h3>
         <div id="summary-by-project" class="space-y-2.5"></div>
       </div>
 
@@ -324,9 +351,9 @@
       <div class="bg-white border border-gray-200 rounded-2xl p-4 space-y-2 text-xs text-gray-600">
         <div class="flex items-center justify-between">
           <h3 class="font-semibold text-sm text-gray-900">Thông tin phiên bản</h3>
-          <span class="font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">v2.0.6</span>
+          <span class="font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">v2.0.7</span>
         </div>
-        <p><strong>v2.0.6:</strong> Thêm hệ thống đánh giá hiệu quả cá nhân tự động theo điểm và số sao (1.0 – 5.0 ⭐) dựa trên đúng hạn, dời deadline và kỷ luật thực hiện.</p>
+        <p><strong>v2.0.7:</strong> Bổ sung báo cáo chi tiết việc đã thực hiện, hiệu quả và xếp hạng sao theo <strong>Hôm nay / Tuần này / Tháng này</strong>.</p>
       </div>
     </div>
 
@@ -423,8 +450,8 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
-    const APP_VERSION = '2.0.6';
-    const STORAGE_KEY = 'congtrinh_chat_tasks_v206';
+    const APP_VERSION = '2.0.7';
+    const STORAGE_KEY = 'congtrinh_chat_tasks_v207';
     const MAX_PRIORITY_TASKS = 3;
 
     const FIREBASE_CONFIG = {
@@ -457,6 +484,7 @@
     let filterProjectId = 'ALL';
     let filterUrgency = 'ALL';
     let filterDay = 'ALL';
+    let reportPeriod = 'DAY'; // 'DAY' | 'WEEK' | 'MONTH'
     let dbRef = null;
     let isRemoteUpdating = false;
 
@@ -562,9 +590,74 @@
       return Math.round((ta - tb) / 86400000);
     }
 
+    function getPeriodRange(periodKey) {
+      const now = new Date();
+      const nowISO = toISODate(now);
+      if (periodKey === 'WEEK') {
+        const dayOfWeek = now.getDay(); // 0 = CN, 1 = T2...
+        const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+        const startISO = addDaysISO(nowISO, diffToMonday);
+        const endISO = addDaysISO(startISO, 6);
+        return {
+          key: 'WEEK',
+          name: 'Tuần này',
+          startISO,
+          endISO,
+          label: `Tuần này (${formatVNDate(startISO)} - ${formatVNDate(endISO)})`
+        };
+      }
+      if (periodKey === 'MONTH') {
+        const y = now.getFullYear();
+        const m = now.getMonth();
+        const startISO = toISODate(new Date(y, m, 1));
+        const endISO = toISODate(new Date(y, m + 1, 0));
+        return {
+          key: 'MONTH',
+          name: 'Tháng này',
+          startISO,
+          endISO,
+          label: `Tháng ${String(m + 1).padStart(2, '0')}/${y}`
+        };
+      }
+      return {
+        key: 'DAY',
+        name: 'Hôm nay',
+        startISO: nowISO,
+        endISO: nowISO,
+        label: `Hôm nay (${formatVNDate(nowISO)})`
+      };
+    }
+
+    function getTasksInPeriod(range) {
+      const nowISO = todayISO();
+      return (state.tasks || []).filter(t => {
+        const inRange = (d) => d && d >= range.startISO && d <= range.endISO;
+        if (inRange(t.completedAt)) return true;
+        if (inRange(t.scheduledDate)) return true;
+        if (inRange(t.deadlineDate)) return true;
+        // Việc chưa xong nhưng đã quá hạn/quá ngày lịch làm tính vào kỳ hiện tại để rà soát
+        if (!t.done && range.key === 'DAY' && ((t.deadlineDate && t.deadlineDate < nowISO) || (t.scheduledDate && t.scheduledDate < nowISO))) {
+          return true;
+        }
+        return false;
+      });
+    }
+
+    window.setReportPeriod = function (periodKey) {
+      reportPeriod = periodKey || 'DAY';
+      document.querySelectorAll('.period-btn').forEach(btn => {
+        const active = btn.dataset.period === reportPeriod;
+        btn.className = active
+          ? 'period-btn bg-white text-blue-700 py-1.5 rounded-lg shadow-2xs transition'
+          : 'period-btn text-gray-600 py-1.5 rounded-lg transition';
+      });
+      renderSummary();
+    };
+
     function loadData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem('congtrinh_chat_tasks_v206')
           || localStorage.getItem('congtrinh_chat_tasks_v205')
           || localStorage.getItem('congtrinh_chat_tasks_v204')
           || localStorage.getItem('congtrinh_chat_tasks_v203')
@@ -614,9 +707,9 @@
       if (markModified) pushToCloud();
     }
 
-    // ==================== HỆ THỐNG ĐÁNH GIÁ HIỆU QUẢ CÁ NHÂN ====================
-    function calculatePersonalEvaluation() {
-      const tasks = state.tasks || [];
+    // ==================== HỆ THỐNG ĐÁNH GIÁ HIỆU QUẢ CÁ NHÂN THEO KỲ ====================
+    function calculatePersonalEvaluation(subsetTasks = null) {
+      const tasks = Array.isArray(subsetTasks) ? subsetTasks : (state.tasks || []);
       if (tasks.length === 0) {
         return {
           totalScore: 100,
@@ -630,7 +723,7 @@
           lateOrOverdueCount: 0,
           doneCount: 0,
           totalCount: 0,
-          feedback: ['Chưa có công việc nào để chấm điểm — khởi điểm 5.0 ⭐.']
+          feedback: ['Chưa có công việc trong kỳ này — khởi điểm 5.0 ⭐.']
         };
       }
 
@@ -716,19 +809,19 @@
 
       const feedback = [];
       if (lateOrOverdueCount === 0) {
-        feedback.push('• Đúng hạn tốt: chưa có việc trễ hạn hoặc quá hạn tồn đọng.');
+        feedback.push('• Đúng hạn tốt: không có việc trễ hạn hoặc quá hạn trong kỳ.');
       } else {
-        feedback.push(`• Cần chú ý hạn chót: có ${lateOrOverdueCount} việc trễ hạn hoặc đã quá hạn.`);
+        feedback.push(`• Hạn chót: có ${lateOrOverdueCount} việc trễ hạn hoặc đã quá hạn.`);
       }
       if (postponeCountTotal === 0) {
-        feedback.push('• Giữ cam kết tốt: không xin dời deadline lần nào.');
+        feedback.push('• Giữ cam kết tốt: không dời deadline lần nào.');
       } else {
-        feedback.push(`• Dời hạn ${postponeCountTotal} lần: nên ước lượng thời gian sát hơn trước khi chốt hạn.`);
+        feedback.push(`• Dời hạn ${postponeCountTotal} lần: cần ước lượng sát thời gian hơn.`);
       }
       if (overdueScheduledOpen > 0) {
-        feedback.push(`• Kỷ luật lịch làm: còn ${overdueScheduledOpen} việc quá ngày thực hiện chưa xử lý hoặc dời lịch.`);
+        feedback.push(`• Kỷ luật lịch làm: còn ${overdueScheduledOpen} việc quá ngày làm chưa xử lý.`);
       } else {
-        feedback.push('• Kỷ luật thực hiện ổn định: lịch làm việc được bám sát.');
+        feedback.push('• Kỷ luật thực hiện tốt: bám sát lịch làm việc.');
       }
 
       return {
@@ -748,9 +841,13 @@
     }
 
     window.savePerformanceSnapshot = function () {
-      const ev = calculatePersonalEvaluation();
+      const range = getPeriodRange(reportPeriod);
+      const periodTasks = getTasksInPeriod(range);
+      const ev = calculatePersonalEvaluation(periodTasks);
       const snap = {
         id: 'rev_' + Date.now(),
+        periodName: range.name,
+        periodLabel: range.label,
         date: todayISO(),
         time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }),
         totalScore: ev.totalScore,
@@ -1450,7 +1547,14 @@
     }
 
     function renderSummary() {
-      const ev = calculatePersonalEvaluation();
+      const range = getPeriodRange(reportPeriod);
+      const periodTasks = getTasksInPeriod(range);
+      const ev = calculatePersonalEvaluation(periodTasks);
+
+      document.getElementById('period-range-label').textContent = range.label;
+      document.getElementById('eval-period-title').textContent = range.label;
+      document.getElementById('proj-stat-period-label').textContent = range.name;
+
       document.getElementById('eval-stars-text').textContent = `${ev.stars.toFixed(1)} ⭐`;
       const badge = document.getElementById('eval-rank-badge');
       badge.textContent = ev.rankLabel;
@@ -1461,7 +1565,7 @@
       document.getElementById('eval-discipline-score').textContent = `${ev.disciplineScore}/30`;
 
       document.getElementById('eval-metrics-line').textContent =
-        `Hoàn thành: ${ev.doneCount}/${ev.totalCount} việc • Trễ/quá hạn: ${ev.lateOrOverdueCount} • Lần dời hạn: ${ev.postponeCountTotal}`;
+        `Hoàn thành: ${ev.doneCount}/${ev.totalCount} việc • Trễ/quá hạn: ${ev.lateOrOverdueCount} • Dời hạn: ${ev.postponeCountTotal}x`;
 
       document.getElementById('eval-feedback-list').innerHTML = ev.feedback
         .map(line => `<div class="text-xs text-gray-700">${escapeHTML(line)}</div>`)
@@ -1473,22 +1577,45 @@
         ? `<div class="text-[11px] font-semibold text-gray-500 pt-1">Lịch sử chốt điểm gần đây:</div>` +
           logs.slice(0, 5).map(r => `
             <div class="flex items-center justify-between text-[11px] bg-gray-50 border border-gray-100 rounded-lg px-2.5 py-1.5">
-              <span class="text-gray-600">${escapeHTML(r.date)} (${escapeHTML(r.time || '')}) • Xong ${r.doneCount}/${r.totalCount}</span>
-              <span class="font-semibold text-amber-600">${Number(r.stars).toFixed(1)} ⭐ (${r.totalScore}đ — ${escapeHTML(r.rankLabel)})</span>
+              <span class="text-gray-600">${escapeHTML(r.periodName || 'Kỳ')} • ${escapeHTML(r.date)} (${escapeHTML(r.time || '')}) • Xong ${r.doneCount}/${r.totalCount}</span>
+              <span class="font-semibold text-amber-600">${Number(r.stars).toFixed(1)} ⭐ (${r.totalScore}đ)</span>
             </div>
           `).join('')
         : '';
 
-      const urgent = state.tasks.filter(t => !t.done && (t.urgency === 'urgent' || t.priorityNow)).length;
-      const active = state.tasks.filter(t => !t.done).length;
-      const done = state.tasks.filter(t => t.done).length;
-      document.getElementById('sum-urgent').textContent = urgent;
-      document.getElementById('sum-active').textContent = active;
-      document.getElementById('sum-done').textContent = done;
+      const urgentOrOpen = periodTasks.filter(t => !t.done && (t.urgency === 'urgent' || t.priorityNow || (t.deadlineDate && t.deadlineDate < todayISO()))).length;
+      document.getElementById('sum-period-total').textContent = periodTasks.length;
+      document.getElementById('sum-done').textContent = ev.doneCount;
+      document.getElementById('sum-urgent').textContent = urgentOrOpen;
+
+      // Danh sách việc trong kỳ (đã xong đưa lên trước để dễ nhìn kết quả thực hiện)
+      const sortedPeriodTasks = [...periodTasks].sort((a, b) => Number(b.done) - Number(a.done));
+      document.getElementById('period-tasks-count').textContent = `${sortedPeriodTasks.length} việc`;
+      const periodListEl = document.getElementById('period-tasks-list');
+      if (!sortedPeriodTasks.length) {
+        periodListEl.innerHTML = `<div class="text-xs text-gray-400 text-center py-4">Không có công việc nào trong ${escapeHTML(range.name.toLowerCase())}.</div>`;
+      } else {
+        periodListEl.innerHTML = sortedPeriodTasks.map(t => {
+          const p = getProject(t.projectId);
+          const statusChip = t.done
+            ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">✓ Đã xong${t.completedAt ? ` (${formatVNDate(t.completedAt)})` : ''}</span>`
+            : `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Đang làm</span>`;
+          return `
+            <div class="p-2.5 rounded-xl bg-gray-50 border border-gray-100 flex items-start justify-between gap-2 text-xs">
+              <div class="min-w-0">
+                <div class="font-medium ${t.done ? 'text-gray-800' : 'text-gray-900'} break-words">${escapeHTML(t.title)}</div>
+                <div class="text-[11px] text-gray-500 mt-0.5">${escapeHTML(p.name)}${t.deadlineDate ? ` • Hạn ${formatVNDate(t.deadlineDate)}` : ''}</div>
+              </div>
+              <div class="shrink-0">${statusChip}</div>
+            </div>
+          `;
+        }).join('');
+      }
 
       document.getElementById('summary-by-project').innerHTML = state.projects.map(p => {
-        const total = state.tasks.filter(t => String(t.projectId) === String(p.id)).length;
-        const pDone = state.tasks.filter(t => String(t.projectId) === String(p.id) && t.done).length;
+        const pTasks = periodTasks.filter(t => String(t.projectId) === String(p.id));
+        const total = pTasks.length;
+        const pDone = pTasks.filter(t => t.done).length;
         return `<div class="flex items-center justify-between text-xs py-1.5 border-b border-gray-100 last:border-0">
           <span class="font-medium text-gray-800">${escapeHTML(p.name)}</span>
           <span class="text-gray-500">Xong ${pDone}/${total}</span>
@@ -1496,21 +1623,23 @@
       }).join('');
     }
 
-    // ==================== EXPORT EXCEL ĐẸP (.XLS BẢNG HTML) ====================
+    // ==================== EXPORT EXCEL THEO KỲ (.XLS BẢNG HTML) ====================
     window.exportExcel = function () {
       const exportDate = todayISO();
-      const ev = calculatePersonalEvaluation();
-      const totalTasks = state.tasks.length;
-      const doneTasks = state.tasks.filter(t => t.done).length;
+      const range = getPeriodRange(reportPeriod);
+      const periodTasks = getTasksInPeriod(range);
+      const ev = calculatePersonalEvaluation(periodTasks);
+      const totalTasks = periodTasks.length;
+      const doneTasks = periodTasks.filter(t => t.done).length;
       const openTasks = totalTasks - doneTasks;
-      const priTasks = state.tasks.filter(t => !t.done && t.priorityNow).length;
+      const priTasks = periodTasks.filter(t => !t.done && t.priorityNow).length;
 
       const urgLabel = (u) => u === 'urgent' ? 'Gấp' : (u === 'later' ? 'Làm sau' : 'Bình thường');
       const urgStyle = (u) => u === 'urgent'
         ? 'background:#FEE2E2;color:#991B1B;font-weight:bold;'
         : (u === 'later' ? 'background:#FEF3C7;color:#92400E;' : 'background:#F1F5F9;color:#334155;');
 
-      const rowsHTML = state.tasks.map((t, idx) => {
+      const rowsHTML = periodTasks.map((t, idx) => {
         const p = getProject(t.projectId);
         const rowBg = idx % 2 === 0 ? '#FFFFFF' : '#F8FAFC';
         const statusText = t.done ? 'Đã xong' : (t.priorityNow ? '⭐ Ưu tiên làm ngay' : 'Đang làm');
@@ -1547,13 +1676,13 @@
           <table>
             <tr>
               <td colspan="8" style="background:#1D4ED8;color:#FFFFFF;font-size:16px;font-weight:bold;padding:12px;text-align:center;">
-                BÁO CÁO CÔNG VIỆC &amp; ĐÁNH GIÁ HIỆU QUẢ CÁ NHÂN (${escapeHTML(exportDate)})
+                BÁO CÁO HIỆU QUẢ CÔNG VIỆC — ${escapeHTML(range.label.toUpperCase())}
               </td>
             </tr>
             <tr>
               <td colspan="8" style="background:#EFF6FF;color:#1E3A8A;font-size:11px;padding:8px;border:1px solid #BFDBFE;">
                 <b>Xếp hạng:</b> ${ev.stars.toFixed(1)} Sao (${ev.totalScore}/100 điểm — ${escapeHTML(ev.rankLabel)}) &nbsp;|&nbsp;
-                <b>Tổng việc:</b> ${totalTasks} &nbsp;|&nbsp;
+                <b>Việc trong kỳ:</b> ${totalTasks} &nbsp;|&nbsp;
                 <b>Đang làm:</b> ${openTasks} &nbsp;|&nbsp;
                 <b>Đã xong:</b> ${doneTasks} &nbsp;|&nbsp;
                 <b>⭐ Ưu tiên:</b> ${priTasks}/${MAX_PRIORITY_TASKS}
@@ -1569,7 +1698,7 @@
               <th style="border:1px solid #334155;padding:9px;width:85px;">Dời hạn</th>
               <th style="border:1px solid #334155;padding:9px;width:140px;">Trạng thái</th>
             </tr>
-            ${rowsHTML || `<tr><td colspan="8" style="border:1px solid #CBD5E1;padding:14px;text-align:center;color:#64748B;">Chưa có dữ liệu công việc</td></tr>`}
+            ${rowsHTML || `<tr><td colspan="8" style="border:1px solid #CBD5E1;padding:14px;text-align:center;color:#64748B;">Không có dữ liệu công việc trong kỳ này</td></tr>`}
           </table>
         </body>
         </html>
@@ -1578,7 +1707,7 @@
       const blob = new Blob(['\uFEFF' + htmlDoc], { type: 'application/vnd.ms-excel;charset=utf-8;' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `Bao-cao-cong-viec-${exportDate}.xls`;
+      a.download = `Bao-cao-${range.key.toLowerCase()}-${exportDate}.xls`;
       a.click();
     };
 
