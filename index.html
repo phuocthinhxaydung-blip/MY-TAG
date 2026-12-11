@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="MY-TAG" />
-  <title>Quản Lý Công Việc & Công Trình — v2.0.5</title>
+  <title>Quản Lý Công Việc & Công Trình — v2.0.6</title>
 
   <link id="dynamic-icon" rel="icon" type="image/svg+xml" />
   <link id="dynamic-apple-icon" rel="apple-touch-icon" />
@@ -93,7 +93,7 @@
       <div class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0">CV</div>
       <div class="flex items-center gap-1.5 min-w-0">
         <h1 id="header-title" class="font-bold text-sm sm:text-base tracking-tight truncate">CHAT THÊM VIỆC</h1>
-        <span class="text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200 px-1.5 py-0.5 rounded-md shrink-0">v2.0.5</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200 px-1.5 py-0.5 rounded-md shrink-0">v2.0.6</span>
       </div>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
@@ -112,12 +112,12 @@
       <div id="chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-3 min-h-0">
         <div class="bg-white border border-gray-200 rounded-2xl rounded-tl-sm p-3.5 text-sm shadow-2xs max-w-[92%]">
           <div class="flex items-center justify-between gap-2 mb-1">
-            <p class="font-semibold text-gray-900">Phiên bản 2.0.5 — Top 3 Ưu Tiên & Lọc Tag Chuẩn</p>
-            <span class="text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">⭐ Top 3</span>
+            <p class="font-semibold text-gray-900">Phiên bản 2.0.6 — Chấm Điểm & Xếp Hạng Sao Tự Động</p>
+            <span class="text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">⭐ Auto Score</span>
           </div>
           <ul class="text-xs text-gray-600 space-y-1 list-disc pl-4">
+            <li><strong>Đánh giá hiệu quả cá nhân:</strong> tự tính điểm (0–100) và số sao (1.0 – 5.0 ⭐) theo đúng hạn, số lần dời deadline và kỷ luật làm việc ngay tại tab <em>Tổng hợp</em>.</li>
             <li><strong>Ưu tiên làm ngay (tối đa 3 việc):</strong> bấm <strong>⭐</strong> trên công việc để ghim lên đầu; tối đa chỉ 3 việc ưu tiên cùng lúc.</li>
-            <li><strong>Giọng nói thông minh hơn:</strong> tự chọn phương án nghe sát nhất với tên công trình và từ khóa tiếng Việt.</li>
             <li><strong>Sửa nhanh ngay tại Chat:</strong> bấm <strong>✏️ Sửa</strong> để chỉnh công trình hoặc mức độ gấp ngay lập tức.</li>
           </ul>
           <p class="text-[11px] text-gray-400 mt-2">Ví dụ: <em>"Hôm nay bắt đầu vẽ file Công trình 1, 2 ngày nữa bàn giao; tối mai đi công viên"</em></p>
@@ -240,8 +240,55 @@
       <div class="space-y-2.5" id="projects-list-container"></div>
     </div>
 
-    <!-- TAB 5: TỔNG HỢP & PHIÊN BẢN -->
+    <!-- TAB 5: TỔNG HỢP, ĐÁNH GIÁ HIỆU QUẢ & PHIÊN BẢN -->
     <div id="view-summary" class="hidden max-w-2xl mx-auto p-3.5 space-y-4 pb-8">
+      <!-- KHỐI ĐÁNH GIÁ HIỆU QUẢ CÁ NHÂN TỰ ĐỘNG -->
+      <div class="bg-white border border-blue-200 rounded-2xl p-4 space-y-3.5 shadow-2xs">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-blue-600">Đánh giá hiệu quả cá nhân tự động</div>
+            <div class="flex items-center gap-2 mt-1">
+              <span id="eval-stars-text" class="text-lg font-bold text-amber-500">5.0 ⭐</span>
+              <span id="eval-rank-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Xuất sắc</span>
+            </div>
+          </div>
+          <div class="text-right">
+            <div class="text-[11px] text-gray-500">Điểm tổng</div>
+            <div id="eval-total-score" class="text-xl font-bold text-gray-900">100/100</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+            <div class="text-[10px] font-medium text-slate-600">Đúng hạn (45đ)</div>
+            <div id="eval-ontime-score" class="text-sm font-bold text-slate-900 mt-0.5">45/45</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+            <div class="text-[10px] font-medium text-slate-600">Ít dời hạn (25đ)</div>
+            <div id="eval-postpone-score" class="text-sm font-bold text-slate-900 mt-0.5">25/25</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+            <div class="text-[10px] font-medium text-slate-600">Kỷ luật (30đ)</div>
+            <div id="eval-discipline-score" class="text-sm font-bold text-slate-900 mt-0.5">30/30</div>
+          </div>
+        </div>
+
+        <div id="eval-metrics-line" class="text-[11px] text-gray-600 bg-blue-50/60 border border-blue-100 rounded-xl px-3 py-2">
+          Đang tính chỉ số...
+        </div>
+
+        <div id="eval-feedback-list" class="space-y-1 text-xs text-gray-700"></div>
+
+        <div class="flex items-center justify-between pt-1 border-t border-gray-100">
+          <span class="text-[11px] text-gray-400">Chốt điểm vào nhật ký để theo dõi xu hướng</span>
+          <button type="button" onclick="savePerformanceSnapshot()" class="text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-xl transition">
+            Lưu kỳ đánh giá
+          </button>
+        </div>
+
+        <div id="eval-history-list" class="space-y-1.5 pt-1"></div>
+      </div>
+
       <div class="grid grid-cols-3 gap-2.5">
         <div class="bg-white border border-gray-200 rounded-2xl p-3 text-center">
           <div class="text-[11px] text-gray-500">Ưu tiên / Gấp</div>
@@ -277,9 +324,9 @@
       <div class="bg-white border border-gray-200 rounded-2xl p-4 space-y-2 text-xs text-gray-600">
         <div class="flex items-center justify-between">
           <h3 class="font-semibold text-sm text-gray-900">Thông tin phiên bản</h3>
-          <span class="font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">v2.0.5</span>
+          <span class="font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">v2.0.6</span>
         </div>
-        <p><strong>v2.0.5:</strong> Bổ sung trạng thái <strong>⭐ Ưu tiên làm ngay</strong> (tối đa 3 việc), sửa lọc tag công trình, tối ưu nhận diện giọng nói vùng miền và nâng cấp giao diện file Excel xuất ra.</p>
+        <p><strong>v2.0.6:</strong> Thêm hệ thống đánh giá hiệu quả cá nhân tự động theo điểm và số sao (1.0 – 5.0 ⭐) dựa trên đúng hạn, dời deadline và kỷ luật thực hiện.</p>
       </div>
     </div>
 
@@ -376,8 +423,8 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
-    const APP_VERSION = '2.0.5';
-    const STORAGE_KEY = 'congtrinh_chat_tasks_v205';
+    const APP_VERSION = '2.0.6';
+    const STORAGE_KEY = 'congtrinh_chat_tasks_v206';
     const MAX_PRIORITY_TASKS = 3;
 
     const FIREBASE_CONFIG = {
@@ -401,7 +448,8 @@
         { id: 'p_ct2', name: 'Công trình 2', color: '#059669' }
       ],
       tasks: [],
-      chatLogs: []
+      chatLogs: [],
+      reviewLogs: []
     };
 
     let hasLocalData = false;
@@ -447,6 +495,7 @@
               projects: remote.projects,
               tasks: Array.isArray(remote.tasks) ? remote.tasks : [],
               chatLogs: Array.isArray(remote.chatLogs) ? remote.chatLogs : [],
+              reviewLogs: Array.isArray(remote.reviewLogs) ? remote.reviewLogs : [],
               updatedAt: remoteTime
             };
             hasLocalData = true;
@@ -504,9 +553,19 @@
       return Math.round((target - todayStart) / 86400000);
     }
 
+    function daysBetweenISO(isoA, isoB) {
+      if (!isoA || !isoB) return 0;
+      const [ya, ma, da] = isoA.split('-').map(Number);
+      const [yb, mb, db] = isoB.split('-').map(Number);
+      const ta = new Date(ya, ma - 1, da).getTime();
+      const tb = new Date(yb, mb - 1, db).getTime();
+      return Math.round((ta - tb) / 86400000);
+    }
+
     function loadData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem('congtrinh_chat_tasks_v205')
           || localStorage.getItem('congtrinh_chat_tasks_v204')
           || localStorage.getItem('congtrinh_chat_tasks_v203')
           || localStorage.getItem('congtrinh_chat_tasks_v202')
@@ -520,8 +579,16 @@
           const hasAnyLogs = Array.isArray(parsed.chatLogs) && parsed.chatLogs.length > 0;
           if (parsedUpdated > 0 || hasAnyTasks || hasAnyLogs) {
             if (Array.isArray(parsed.projects) && parsed.projects.length > 0) state.projects = parsed.projects;
-            if (Array.isArray(parsed.tasks)) state.tasks = parsed.tasks;
+            if (Array.isArray(parsed.tasks)) {
+              state.tasks = parsed.tasks.map(t => ({
+                ...t,
+                originalDeadline: t.originalDeadline !== undefined ? t.originalDeadline : (t.deadlineDate || null),
+                postponeCount: Number(t.postponeCount || 0),
+                completedAt: t.completedAt || (t.done ? (t.scheduledDate || todayISO()) : null)
+              }));
+            }
             if (Array.isArray(parsed.chatLogs)) state.chatLogs = parsed.chatLogs;
+            if (Array.isArray(parsed.reviewLogs)) state.reviewLogs = parsed.reviewLogs;
             state.updatedAt = parsedUpdated > 0 ? parsedUpdated : Date.now();
             hasLocalData = true;
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -546,6 +613,157 @@
       updateSyncBadge(dbRef ? 'Đang đồng bộ...' : 'Local only');
       if (markModified) pushToCloud();
     }
+
+    // ==================== HỆ THỐNG ĐÁNH GIÁ HIỆU QUẢ CÁ NHÂN ====================
+    function calculatePersonalEvaluation() {
+      const tasks = state.tasks || [];
+      if (tasks.length === 0) {
+        return {
+          totalScore: 100,
+          stars: 5.0,
+          rankLabel: 'Xuất sắc',
+          rankClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+          ontimeScore: 45,
+          postponeScore: 25,
+          disciplineScore: 30,
+          postponeCountTotal: 0,
+          lateOrOverdueCount: 0,
+          doneCount: 0,
+          totalCount: 0,
+          feedback: ['Chưa có công việc nào để chấm điểm — khởi điểm 5.0 ⭐.']
+        };
+      }
+
+      const nowISO = todayISO();
+      let ontimePenalty = 0;
+      let postponeCountTotal = 0;
+      let lateOrOverdueCount = 0;
+      let overdueScheduledOpen = 0;
+
+      for (const t of tasks) {
+        const pCount = Number(t.postponeCount || 0);
+        if (pCount > 0) postponeCountTotal += pCount;
+
+        if (t.done) {
+          const doneDate = t.completedAt || nowISO;
+          if (t.deadlineDate) {
+            const lateDays = daysBetweenISO(doneDate, t.deadlineDate);
+            if (lateDays > 0) {
+              lateOrOverdueCount += 1;
+              ontimePenalty += Math.min(15, 5 + lateDays * 3);
+            }
+          }
+        } else {
+          if (t.deadlineDate && nowISO > t.deadlineDate) {
+            lateOrOverdueCount += 1;
+            const overdueDays = daysBetweenISO(nowISO, t.deadlineDate);
+            ontimePenalty += Math.min(18, 7 + overdueDays * 3);
+          }
+          if (t.scheduledDate && nowISO > t.scheduledDate) {
+            overdueScheduledOpen += 1;
+          }
+        }
+      }
+
+      const ontimeScore = Math.max(0, Math.round((45 - ontimePenalty) * 10) / 10);
+      const postponeScore = Math.max(0, Math.round((25 - postponeCountTotal * 5) * 10) / 10);
+
+      let disciplinePenalty = 0;
+      if (overdueScheduledOpen > 0) {
+        disciplinePenalty += Math.min(15, overdueScheduledOpen * 4);
+      }
+      const openUrgentCount = tasks.filter(t => !t.done && t.urgency === 'urgent').length;
+      if (openUrgentCount > 3) {
+        disciplinePenalty += Math.min(10, (openUrgentCount - 3) * 2);
+      }
+      const doneCount = tasks.filter(t => t.done).length;
+      if (tasks.length >= 4 && doneCount === 0) {
+        disciplinePenalty += 8;
+      }
+
+      const disciplineScore = Math.max(0, Math.round((30 - disciplinePenalty) * 10) / 10);
+      const totalScore = Math.max(0, Math.min(100, Math.round(ontimeScore + postponeScore + disciplineScore)));
+
+      let stars = 1.0;
+      let rankLabel = 'Tệ';
+      let rankClass = 'bg-rose-50 text-rose-700 border-rose-200';
+
+      if (totalScore >= 90) {
+        stars = 5.0;
+        rankLabel = 'Xuất sắc';
+        rankClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      } else if (totalScore >= 80) {
+        stars = 4.5;
+        rankLabel = 'Tốt';
+        rankClass = 'bg-blue-50 text-blue-700 border-blue-200';
+      } else if (totalScore >= 65) {
+        stars = 4.0;
+        rankLabel = 'Khá';
+        rankClass = 'bg-sky-50 text-sky-700 border-sky-200';
+      } else if (totalScore >= 50) {
+        stars = 3.0;
+        rankLabel = 'Trung bình';
+        rankClass = 'bg-amber-50 text-amber-700 border-amber-200';
+      } else if (totalScore >= 35) {
+        stars = 2.0;
+        rankLabel = 'Kém';
+        rankClass = 'bg-orange-50 text-orange-700 border-orange-200';
+      } else {
+        stars = 1.0;
+        rankLabel = 'Tệ';
+        rankClass = 'bg-rose-50 text-rose-700 border-rose-200';
+      }
+
+      const feedback = [];
+      if (lateOrOverdueCount === 0) {
+        feedback.push('• Đúng hạn tốt: chưa có việc trễ hạn hoặc quá hạn tồn đọng.');
+      } else {
+        feedback.push(`• Cần chú ý hạn chót: có ${lateOrOverdueCount} việc trễ hạn hoặc đã quá hạn.`);
+      }
+      if (postponeCountTotal === 0) {
+        feedback.push('• Giữ cam kết tốt: không xin dời deadline lần nào.');
+      } else {
+        feedback.push(`• Dời hạn ${postponeCountTotal} lần: nên ước lượng thời gian sát hơn trước khi chốt hạn.`);
+      }
+      if (overdueScheduledOpen > 0) {
+        feedback.push(`• Kỷ luật lịch làm: còn ${overdueScheduledOpen} việc quá ngày thực hiện chưa xử lý hoặc dời lịch.`);
+      } else {
+        feedback.push('• Kỷ luật thực hiện ổn định: lịch làm việc được bám sát.');
+      }
+
+      return {
+        totalScore,
+        stars,
+        rankLabel,
+        rankClass,
+        ontimeScore,
+        postponeScore,
+        disciplineScore,
+        postponeCountTotal,
+        lateOrOverdueCount,
+        doneCount,
+        totalCount: tasks.length,
+        feedback
+      };
+    }
+
+    window.savePerformanceSnapshot = function () {
+      const ev = calculatePersonalEvaluation();
+      const snap = {
+        id: 'rev_' + Date.now(),
+        date: todayISO(),
+        time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }),
+        totalScore: ev.totalScore,
+        stars: ev.stars,
+        rankLabel: ev.rankLabel,
+        doneCount: ev.doneCount,
+        totalCount: ev.totalCount,
+        postponeCountTotal: ev.postponeCountTotal
+      };
+      state.reviewLogs = [snap, ...(state.reviewLogs || [])].slice(0, 15);
+      saveData(true);
+      renderSummary();
+    };
 
     function getPriorityTasks() {
       return state.tasks.filter(t => !t.done && Boolean(t.priorityNow)).slice(0, MAX_PRIORITY_TASKS);
@@ -619,7 +837,7 @@
       if (tabName === 'chat') scrollChatBottom();
     };
 
-    // ==================== VOICE INPUT (TỐI ƯU PHÁT ÂM VÙNG MIỀN) ====================
+    // ==================== VOICE INPUT ====================
     let recognition = null;
     let isListening = false;
     let baseVoiceText = '';
@@ -903,6 +1121,9 @@
           priorityNow: false,
           scheduledDate: parsed.scheduledDate,
           deadlineDate: parsed.deadlineDate,
+          originalDeadline: parsed.deadlineDate,
+          postponeCount: 0,
+          completedAt: null,
           timeHint: parsed.timeHint,
           done: false,
           createdAt: Date.now()
@@ -931,6 +1152,7 @@
         }
         t.priorityNow = true;
         t.done = false;
+        t.completedAt = null;
       } else {
         t.priorityNow = false;
       }
@@ -976,7 +1198,12 @@
       const t = state.tasks.find(x => x.id === id);
       if (!t) return;
       t.done = !t.done;
-      if (t.done) t.priorityNow = false;
+      if (t.done) {
+        t.priorityNow = false;
+        t.completedAt = todayISO();
+      } else {
+        t.completedAt = null;
+      }
       saveData(true);
       renderTasksList();
     };
@@ -1024,13 +1251,25 @@
         }
       }
 
+      const prevDeadline = t.deadlineDate || null;
+      const nextDeadline = document.getElementById('edit-task-deadline').value || null;
+      if (prevDeadline && nextDeadline && nextDeadline > prevDeadline) {
+        t.postponeCount = Number(t.postponeCount || 0) + 1;
+      }
+      if (!t.originalDeadline && nextDeadline) {
+        t.originalDeadline = nextDeadline;
+      }
+
       t.title = document.getElementById('edit-task-title').value.trim() || t.title;
       t.projectId = document.getElementById('edit-task-project').value;
       t.urgency = document.getElementById('edit-task-urgency').value;
       t.scheduledDate = document.getElementById('edit-task-scheduled').value || todayISO();
-      t.deadlineDate = document.getElementById('edit-task-deadline').value || null;
+      t.deadlineDate = nextDeadline;
       t.priorityNow = wantPriority;
-      if (t.priorityNow) t.done = false;
+      if (t.priorityNow) {
+        t.done = false;
+        t.completedAt = null;
+      }
 
       saveData(true);
       closeEditTaskModal();
@@ -1064,7 +1303,6 @@
         return true;
       });
 
-      // Đưa việc ⭐ Ưu tiên làm ngay lên đầu danh sách
       const list = [...filtered].sort((a, b) => {
         const pa = (!a.done && a.priorityNow) ? 1 : 0;
         const pb = (!b.done && b.priorityNow) ? 1 : 0;
@@ -1092,6 +1330,9 @@
           : t.urgency === 'later'
             ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">⏳ Làm sau</span>`
             : '';
+        const postBadge = Number(t.postponeCount || 0) > 0
+          ? `<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-orange-50 text-orange-700 border border-orange-200">Dời hạn ${t.postponeCount}x</span>`
+          : '';
         return `
           <div class="bg-white border ${isPri ? 'border-amber-300 ring-1 ring-amber-200' : 'border-gray-200'} rounded-2xl p-3 flex items-start gap-2.5 shadow-2xs">
             <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTaskDone('${t.id}')" class="mt-1 w-4 h-4 rounded accent-blue-600 cursor-pointer" />
@@ -1101,6 +1342,7 @@
                 <button type="button" onclick="setProjectFilter('${escapeHTML(proj.id)}')" class="font-semibold hover:underline" style="color:${escapeHTML(proj.color)}">#${escapeHTML(proj.name)}</button>
                 ${priBadge}
                 ${urgBadge}
+                ${postBadge}
                 <span>📅 ${formatVNDate(t.scheduledDate)}</span>
                 ${t.deadlineDate ? `<span class="text-rose-600 font-medium">⏰ Hạn ${formatVNDate(t.deadlineDate)}</span>` : ''}
               </div>
@@ -1208,6 +1450,35 @@
     }
 
     function renderSummary() {
+      const ev = calculatePersonalEvaluation();
+      document.getElementById('eval-stars-text').textContent = `${ev.stars.toFixed(1)} ⭐`;
+      const badge = document.getElementById('eval-rank-badge');
+      badge.textContent = ev.rankLabel;
+      badge.className = `text-xs font-semibold px-2.5 py-0.5 rounded-full border ${ev.rankClass}`;
+      document.getElementById('eval-total-score').textContent = `${ev.totalScore}/100`;
+      document.getElementById('eval-ontime-score').textContent = `${ev.ontimeScore}/45`;
+      document.getElementById('eval-postpone-score').textContent = `${ev.postponeScore}/25`;
+      document.getElementById('eval-discipline-score').textContent = `${ev.disciplineScore}/30`;
+
+      document.getElementById('eval-metrics-line').textContent =
+        `Hoàn thành: ${ev.doneCount}/${ev.totalCount} việc • Trễ/quá hạn: ${ev.lateOrOverdueCount} • Lần dời hạn: ${ev.postponeCountTotal}`;
+
+      document.getElementById('eval-feedback-list').innerHTML = ev.feedback
+        .map(line => `<div class="text-xs text-gray-700">${escapeHTML(line)}</div>`)
+        .join('');
+
+      const histBox = document.getElementById('eval-history-list');
+      const logs = Array.isArray(state.reviewLogs) ? state.reviewLogs : [];
+      histBox.innerHTML = logs.length
+        ? `<div class="text-[11px] font-semibold text-gray-500 pt-1">Lịch sử chốt điểm gần đây:</div>` +
+          logs.slice(0, 5).map(r => `
+            <div class="flex items-center justify-between text-[11px] bg-gray-50 border border-gray-100 rounded-lg px-2.5 py-1.5">
+              <span class="text-gray-600">${escapeHTML(r.date)} (${escapeHTML(r.time || '')}) • Xong ${r.doneCount}/${r.totalCount}</span>
+              <span class="font-semibold text-amber-600">${Number(r.stars).toFixed(1)} ⭐ (${r.totalScore}đ — ${escapeHTML(r.rankLabel)})</span>
+            </div>
+          `).join('')
+        : '';
+
       const urgent = state.tasks.filter(t => !t.done && (t.urgency === 'urgent' || t.priorityNow)).length;
       const active = state.tasks.filter(t => !t.done).length;
       const done = state.tasks.filter(t => t.done).length;
@@ -1228,6 +1499,7 @@
     // ==================== EXPORT EXCEL ĐẸP (.XLS BẢNG HTML) ====================
     window.exportExcel = function () {
       const exportDate = todayISO();
+      const ev = calculatePersonalEvaluation();
       const totalTasks = state.tasks.length;
       const doneTasks = state.tasks.filter(t => t.done).length;
       const openTasks = totalTasks - doneTasks;
@@ -1254,6 +1526,7 @@
             <td style="border:1px solid #CBD5E1;padding:8px;text-align:center;${urgStyle(t.urgency)}">${urgLabel(t.urgency)}</td>
             <td style="border:1px solid #CBD5E1;padding:8px;text-align:center;">${escapeHTML(t.scheduledDate || '')}</td>
             <td style="border:1px solid #CBD5E1;padding:8px;text-align:center;color:#B91C1C;font-weight:600;">${escapeHTML(t.deadlineDate || '-')}</td>
+            <td style="border:1px solid #CBD5E1;padding:8px;text-align:center;">${Number(t.postponeCount || 0)}</td>
             <td style="border:1px solid #CBD5E1;padding:8px;text-align:center;${statusStyle}">${statusText}</td>
           </tr>
         `;
@@ -1273,28 +1546,30 @@
         <body>
           <table>
             <tr>
-              <td colspan="7" style="background:#1D4ED8;color:#FFFFFF;font-size:16px;font-weight:bold;padding:12px;text-align:center;">
-                BÁO CÁO CÔNG VIỆC &amp; CÔNG TRÌNH (NGÀY ${escapeHTML(exportDate)})
+              <td colspan="8" style="background:#1D4ED8;color:#FFFFFF;font-size:16px;font-weight:bold;padding:12px;text-align:center;">
+                BÁO CÁO CÔNG VIỆC &amp; ĐÁNH GIÁ HIỆU QUẢ CÁ NHÂN (${escapeHTML(exportDate)})
               </td>
             </tr>
             <tr>
-              <td colspan="7" style="background:#EFF6FF;color:#1E3A8A;font-size:11px;padding:8px;border:1px solid #BFDBFE;">
+              <td colspan="8" style="background:#EFF6FF;color:#1E3A8A;font-size:11px;padding:8px;border:1px solid #BFDBFE;">
+                <b>Xếp hạng:</b> ${ev.stars.toFixed(1)} Sao (${ev.totalScore}/100 điểm — ${escapeHTML(ev.rankLabel)}) &nbsp;|&nbsp;
                 <b>Tổng việc:</b> ${totalTasks} &nbsp;|&nbsp;
                 <b>Đang làm:</b> ${openTasks} &nbsp;|&nbsp;
                 <b>Đã xong:</b> ${doneTasks} &nbsp;|&nbsp;
-                <b>⭐ Ưu tiên làm ngay:</b> ${priTasks}/${MAX_PRIORITY_TASKS}
+                <b>⭐ Ưu tiên:</b> ${priTasks}/${MAX_PRIORITY_TASKS}
               </td>
             </tr>
             <tr style="background:#0F172A;color:#FFFFFF;font-size:12px;">
               <th style="border:1px solid #334155;padding:9px;width:48px;">STT</th>
               <th style="border:1px solid #334155;padding:9px;width:180px;">Công trình</th>
-              <th style="border:1px solid #334155;padding:9px;width:340px;">Nội dung công việc</th>
-              <th style="border:1px solid #334155;padding:9px;width:110px;">Mức độ</th>
-              <th style="border:1px solid #334155;padding:9px;width:110px;">Ngày làm</th>
-              <th style="border:1px solid #334155;padding:9px;width:110px;">Hạn chót</th>
+              <th style="border:1px solid #334155;padding:9px;width:320px;">Nội dung công việc</th>
+              <th style="border:1px solid #334155;padding:9px;width:100px;">Mức độ</th>
+              <th style="border:1px solid #334155;padding:9px;width:105px;">Ngày làm</th>
+              <th style="border:1px solid #334155;padding:9px;width:105px;">Hạn chót</th>
+              <th style="border:1px solid #334155;padding:9px;width:85px;">Dời hạn</th>
               <th style="border:1px solid #334155;padding:9px;width:140px;">Trạng thái</th>
             </tr>
-            ${rowsHTML || `<tr><td colspan="7" style="border:1px solid #CBD5E1;padding:14px;text-align:center;color:#64748B;">Chưa có dữ liệu công việc</td></tr>`}
+            ${rowsHTML || `<tr><td colspan="8" style="border:1px solid #CBD5E1;padding:14px;text-align:center;color:#64748B;">Chưa có dữ liệu công việc</td></tr>`}
           </table>
         </body>
         </html>
@@ -1325,6 +1600,7 @@
           if (Array.isArray(parsed.projects)) state.projects = parsed.projects;
           if (Array.isArray(parsed.tasks)) state.tasks = parsed.tasks;
           if (Array.isArray(parsed.chatLogs)) state.chatLogs = parsed.chatLogs;
+          if (Array.isArray(parsed.reviewLogs)) state.reviewLogs = parsed.reviewLogs;
           saveData(true);
           refreshAllViews();
           alert('Khôi phục dữ liệu thành công.');
