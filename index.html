@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="MY-TAG" />
-  <title>Quản Lý Công Việc & Công Trình — v2.0.8</title>
+  <title>Quản Lý Công Việc & Công Trình — v2.1.0</title>
 
   <link id="dynamic-icon" rel="icon" type="image/svg+xml" />
   <link id="dynamic-apple-icon" rel="apple-touch-icon" />
@@ -88,21 +88,41 @@
 <body class="flex flex-col overflow-hidden">
 
   <!-- HEADER -->
-  <header class="bg-white border-b border-gray-200 px-3.5 flex items-center justify-between shrink-0 z-20" style="height: 52px;">
-    <div class="flex items-center gap-2 min-w-0">
+  <header class="bg-white border-b border-gray-200 px-3 flex items-center justify-between shrink-0 z-20" style="height: 52px;">
+    <div class="flex items-center gap-1.5 min-w-0">
       <div class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0">CV</div>
       <div class="flex items-center gap-1.5 min-w-0">
         <h1 id="header-title" class="font-bold text-sm sm:text-base tracking-tight truncate">CHAT THÊM VIỆC</h1>
-        <span class="text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200 px-1.5 py-0.5 rounded-md shrink-0">v2.0.8</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200 px-1.5 py-0.5 rounded-md shrink-0">v2.1.0</span>
       </div>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
+      <button type="button" onclick="requestSystemNotificationPermission()" id="btn-notify-perm" class="text-[10px] sm:text-[11px] font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-300 px-2 py-1 rounded-full transition">
+        🔔 Bật thông báo
+      </button>
       <button onclick="switchTab('reminders')" id="header-alert-btn" class="hidden text-[11px] font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-1 rounded-full">
-        🔔 <span id="header-alert-count">0</span>
+        ⏰ <span id="header-alert-count">0</span>
       </button>
       <span id="sync-status" class="text-[10px] sm:text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-1 rounded-full">Đang kết nối...</span>
     </div>
   </header>
+
+  <!-- BANNER NHẮC VIỆC NỔI KHI ĐANG MỞ APP -->
+  <div id="inapp-alarm-banner" class="hidden bg-blue-900 text-white px-3.5 py-2.5 flex items-center justify-between gap-2.5 z-30 shadow-md">
+    <div class="min-w-0">
+      <div id="inapp-alarm-badge" class="text-[10px] font-bold uppercase tracking-wider text-amber-300">🔔 TỚI GIỜ HẸN</div>
+      <div id="inapp-alarm-title" class="text-xs sm:text-sm font-semibold truncate">Nội dung công việc</div>
+      <div id="inapp-alarm-meta" class="text-[11px] text-blue-200 truncate">Công trình • Giờ hẹn</div>
+    </div>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button type="button" id="inapp-alarm-done-btn" class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-xs transition">
+        ✓ Xong
+      </button>
+      <button type="button" onclick="dismissInAppAlarm()" class="bg-white/15 hover:bg-white/25 text-white text-xs px-2.5 py-1.5 rounded-xl transition">
+        Đóng
+      </button>
+    </div>
+  </div>
 
   <!-- MAIN CONTENT AREA -->
   <main class="flex-1 overflow-y-auto relative min-h-0" id="main-scroll">
@@ -112,15 +132,15 @@
       <div id="chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-3 min-h-0">
         <div class="bg-white border border-gray-200 rounded-2xl rounded-tl-sm p-3.5 text-sm shadow-2xs max-w-[92%]">
           <div class="flex items-center justify-between gap-2 mb-1">
-            <p class="font-semibold text-gray-900">Phiên bản 2.0.8 — Tách Đánh Giá Công Việc / Dự Án</p>
-            <span class="text-[10px] font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">🎯 Work-Only Score</span>
+            <p class="font-semibold text-gray-900">Phiên bản 2.1.0 — Nhắc Trước 15p / 30p</p>
+            <span class="text-[10px] font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">⏰ Pre-Alert</span>
           </div>
           <ul class="text-xs text-gray-600 space-y-1 list-disc pl-4">
-            <li><strong>Chỉ chấm điểm công việc/dự án:</strong> mục <em>Việc cá nhân / Đời sống</em> (đi chợ, đám cưới, nhắc lịch...) không tính vào điểm/sao hiệu quả.</li>
-            <li><strong>Tùy chỉnh từng công trình:</strong> bật/tắt tính đánh giá ngay tại tab <em>Công trình</em>.</li>
-            <li><strong>Báo cáo theo kỳ:</strong> chuyển <strong>Hôm nay / Tuần này / Tháng này</strong> tại tab <em>Tổng hợp</em>.</li>
+            <li><strong>Nhắc trước giờ hẹn (15p / 30p):</strong> bấm nút <strong>⏰ Báo: Đúng giờ</strong> phía dưới để đổi sang <strong>Trước 15p</strong> hoặc <strong>Trước 30p</strong>, hoặc gõ thẳng <em>"14h đặt xe ship hàng nhắc trước 15 phút"</em>.</li>
+            <li><strong>Thông báo lên màn hình nền:</strong> bấm <strong>🔔 Bật thông báo</strong> ở góc trên để nhận thẻ nhắc sớm lẫn nhắc đúng giờ/deadline.</li>
+            <li><strong>Xác thực xong ngay từ thông báo:</strong> bấm nút <strong>✓ Xong</strong> trên thông báo để app tự đánh dấu hoàn thành.</li>
           </ul>
-          <p class="text-[11px] text-gray-400 mt-2">Ví dụ: <em>"Chiều nay đi chợ mua đồ; mai họp giao ban Công trình 1"</em></p>
+          <p class="text-[11px] text-gray-400 mt-2">Ví dụ: <em>"14h đặt xe ship hàng nhắc trước 15 phút; 9h30 sáng mai họp Công trình 1 báo trước 30p"</em></p>
         </div>
       </div>
 
@@ -129,6 +149,9 @@
           <div class="flex items-center gap-1.5 shrink-0">
             <select id="chat-project-select" class="text-xs font-medium bg-gray-100 border border-gray-200 rounded-lg px-2 py-1.5 text-gray-800 focus:outline-none">
             </select>
+            <button type="button" onclick="cycleChatRemindBefore()" id="btn-chip-remind" class="text-xs px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 font-medium shrink-0 transition">
+              ⏰ Báo: Đúng giờ
+            </button>
             <button type="button" onclick="toggleChatUrgency('urgent')" id="btn-chip-urgent" class="text-xs px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 font-medium shrink-0 transition">
               🔥 Gấp
             </button>
@@ -141,7 +164,7 @@
 
         <form id="chat-form" onsubmit="handleChatSubmit(event)" class="flex items-center gap-1.5">
           <input id="chat-input" type="text" autocomplete="off"
-            placeholder="Nhập hoặc bấm mic nói việc..."
+            placeholder="VD: 14h đặt xe ship hàng..."
             class="flex-1 min-w-0 text-sm bg-gray-100 border border-transparent focus:border-blue-500 focus:bg-white rounded-xl px-3 py-2.5 focus:outline-none transition" />
           <button type="button" id="btn-voice" onclick="toggleVoiceInput()" title="Nhập bằng giọng nói"
             class="w-10 h-10 rounded-xl border border-gray-200 bg-gray-50 hover:bg-gray-100 active:scale-95 flex items-center justify-center text-base shrink-0 transition">
@@ -187,6 +210,22 @@
 
     <!-- TAB 3: LỊCH NHẮC NHỞ -->
     <div id="view-reminders" class="hidden max-w-2xl mx-auto p-3.5 space-y-4 pb-8">
+      <!-- TRẠNG THÁI THÔNG BÁO NỀN -->
+      <div class="bg-white border border-blue-200 rounded-2xl p-3.5 flex items-center justify-between gap-2 shadow-2xs">
+        <div class="min-w-0">
+          <div class="font-bold text-xs text-blue-900">🔔 Thông báo nhắc việc trên màn hình nền</div>
+          <div id="notify-status-desc" class="text-[11px] text-gray-500 mt-0.5">Nhắc trước 15p/30p (nếu chọn), nhắc đúng giờ hẹn hoặc deadline, bấm Xong ngay trên thông báo.</div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="sendTestNotification()" class="text-[11px] font-medium px-2.5 py-1.5 rounded-xl border border-gray-300 bg-gray-50 hover:bg-gray-100">
+            Thử báo
+          </button>
+          <button type="button" onclick="requestSystemNotificationPermission()" class="text-[11px] font-semibold px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white">
+            Kích hoạt
+          </button>
+        </div>
+      </div>
+
       <div class="bg-white border border-amber-300 rounded-2xl p-4 space-y-2.5 shadow-2xs">
         <div class="flex items-center justify-between">
           <h2 class="font-bold text-sm text-amber-700">⭐ ƯU TIÊN LÀM NGAY (TỐI ĐA 3 VIỆC)</h2>
@@ -201,7 +240,7 @@
           <h2 class="font-bold text-sm text-rose-700">🔥 VIỆC GẤP / LỊCH HÔM NAY</h2>
           <span id="rem-now-count" class="text-xs font-semibold bg-rose-50 text-rose-700 px-2 py-0.5 rounded-full">0 việc</span>
         </div>
-        <p class="text-[11px] text-gray-500">Việc gắn cờ Gấp chưa xong hoặc việc có lịch thực hiện hôm nay.</p>
+        <p class="text-[11px] text-gray-500">Việc gắn cờ Gấp chưa xong hoặc việc có lịch hẹn hôm nay.</p>
         <div id="rem-now-list" class="space-y-2 pt-1"></div>
       </div>
 
@@ -355,9 +394,9 @@
       <div class="bg-white border border-gray-200 rounded-2xl p-4 space-y-2 text-xs text-gray-600">
         <div class="flex items-center justify-between">
           <h3 class="font-semibold text-sm text-gray-900">Thông tin phiên bản</h3>
-          <span class="font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">v2.0.8</span>
+          <span class="font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">v2.1.0</span>
         </div>
-        <p><strong>v2.0.8:</strong> Tách riêng đánh giá hiệu quả chỉ cho hạng mục công việc/dự án; loại việc cá nhân/đời sống khỏi tính điểm.</p>
+        <p><strong>v2.1.0:</strong> Bổ sung tùy chọn nhắc trước giờ hẹn <strong>15 phút</strong> hoặc <strong>30 phút</strong> ngay trên thanh Chat, trong câu lệnh Chat/Mic, và trong cửa sổ chỉnh sửa công việc.</p>
       </div>
     </div>
 
@@ -434,11 +473,25 @@
         </div>
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block text-xs font-medium text-gray-600 mb-1">Ngày thực hiện</label>
+            <label class="block text-xs font-medium text-gray-600 mb-1">Ngày làm</label>
             <input id="edit-task-scheduled" type="date" class="w-full text-xs border border-gray-300 rounded-xl px-2.5 py-2" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-gray-600 mb-1">Hạn hoàn thành</label>
+            <label class="block text-xs font-medium text-gray-600 mb-1">Giờ hẹn</label>
+            <input id="edit-task-time" type="time" class="w-full text-xs border border-gray-300 rounded-xl px-2.5 py-2" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-medium text-gray-600 mb-1">Nhắc trước giờ hẹn</label>
+            <select id="edit-task-remind-before" class="w-full text-xs border border-gray-300 rounded-xl px-2.5 py-2 bg-white">
+              <option value="0">Đúng giờ hẹn</option>
+              <option value="15">Trước 15 phút</option>
+              <option value="30">Trước 30 phút</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-600 mb-1">Hạn chót</label>
             <input id="edit-task-deadline" type="date" class="w-full text-xs border border-gray-300 rounded-xl px-2.5 py-2" />
           </div>
         </div>
@@ -458,8 +511,9 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
-    const APP_VERSION = '2.0.8';
-    const STORAGE_KEY = 'congtrinh_chat_tasks_v208';
+    const APP_VERSION = '2.1.0';
+    const STORAGE_KEY = 'congtrinh_chat_tasks_v210';
+    const NOTIFIED_STORAGE_KEY = 'congtrinh_notified_alarms_v210';
     const MAX_PRIORITY_TASKS = 3;
 
     const FIREBASE_CONFIG = {
@@ -492,12 +546,303 @@
 
     let hasLocalData = false;
     let chatSelectedUrgency = 'auto';
+    let chatSelectedRemindBefore = 0; // 0 | 15 | 30
     let filterProjectId = 'ALL';
     let filterUrgency = 'ALL';
     let filterDay = 'ALL';
-    let reportPeriod = 'DAY'; // 'DAY' | 'WEEK' | 'MONTH'
+    let reportPeriod = 'DAY';
     let dbRef = null;
     let isRemoteUpdating = false;
+    let swRegistration = null;
+
+    // ==================== SERVICE WORKER & THÔNG BÁO MÀN HÌNH NỀN ====================
+    function setupInlineNotificationWorker() {
+      if (!('serviceWorker' in navigator)) return;
+      const swCode = `
+        self.addEventListener('install', (e) => self.skipWaiting());
+        self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+        self.addEventListener('notificationclick', (event) => {
+          const action = event.action;
+          const data = event.notification.data || {};
+          event.notification.close();
+          event.waitUntil((async () => {
+            const clientList = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+            if (clientList.length > 0) {
+              const client = clientList[0];
+              if (action === 'mark_done' || !action) {
+                client.postMessage({ type: 'COMPLETE_TASK_FROM_NOTIF', taskId: data.taskId, markDone: action === 'mark_done' });
+              }
+              if ('focus' in client) await client.focus();
+            } else if (self.clients.openWindow) {
+              const targetUrl = data.taskId ? './?doneTask=' + encodeURIComponent(data.taskId) : './';
+              await self.clients.openWindow(targetUrl);
+            }
+          })());
+        });
+      `;
+      try {
+        const blob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(blob);
+        navigator.serviceWorker.register(swUrl).then((reg) => {
+          swRegistration = reg;
+        }).catch(() => {});
+
+        navigator.serviceWorker.addEventListener('message', (event) => {
+          if (event.data && event.data.type === 'COMPLETE_TASK_FROM_NOTIF' && event.data.taskId) {
+            completeTaskFromNotification(event.data.taskId);
+          }
+        });
+      } catch (e) {
+        console.warn('SW init skipped', e);
+      }
+    }
+
+    function updateNotificationPermissionUI() {
+      const btn = document.getElementById('btn-notify-perm');
+      const desc = document.getElementById('notify-status-desc');
+      if (!('Notification' in window)) {
+        if (btn) btn.classList.add('hidden');
+        if (desc) desc.textContent = 'Trình duyệt hiện tại chưa hỗ trợ thông báo đẩy hệ thống.';
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        if (btn) {
+          btn.textContent = '🔔 Đã bật báo';
+          btn.className = 'text-[10px] sm:text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-1 rounded-full transition';
+        }
+        if (desc) desc.textContent = 'Đã bật: tự động nhắc trước 15p/30p (nếu chọn) và nhắc đúng giờ hẹn/deadline, bấm Xong để hoàn thành.';
+      } else if (Notification.permission === 'denied') {
+        if (btn) {
+          btn.textContent = '🔕 Đang chặn báo';
+          btn.className = 'text-[10px] sm:text-[11px] font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-1 rounded-full transition';
+        }
+        if (desc) desc.textContent = 'Thông báo đang bị chặn trong cài đặt trình duyệt. Hãy bật lại quyền Thông báo cho trang web này.';
+      }
+    }
+
+    window.requestSystemNotificationPermission = async function () {
+      if (!('Notification' in window)) {
+        alert('Thiết bị/trình duyệt này chưa hỗ trợ thông báo nền.');
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      updateNotificationPermissionUI();
+      if (perm === 'granted') {
+        checkDueAlarmsNow();
+      }
+    };
+
+    window.sendTestNotification = async function () {
+      if ('Notification' in window && Notification.permission !== 'granted') {
+        await requestSystemNotificationPermission();
+      }
+      const sampleTask = state.tasks.find(t => !t.done);
+      if (sampleTask) {
+        triggerTaskNotification(sampleTask, 'BÁO THỬ LỊCH NHẮC', true);
+      } else {
+        showInAppAlarmBanner({
+          id: '',
+          title: 'Kiểm tra chuông & thẻ thông báo nhắc việc',
+          projectId: state.projects[0].id,
+          scheduledTime: nowTimeHHMM()
+        }, 'BÁO THỬ HỆ THỐNG');
+        if ('Notification' in window && Notification.permission === 'granted') {
+          new Notification('🔔 MY-TAG — Thông báo đang hoạt động', {
+            body: 'Khi tới giờ hẹn (hoặc trước 15p/30p), thẻ nhắc sẽ hiện kèm nút Xong.'
+          });
+        }
+      }
+    };
+
+    function playGentleChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.frequency.setValueAtTime(1174.66, ctx.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.46);
+      } catch (_) {}
+    }
+
+    function showInAppAlarmBanner(task, kindLabel) {
+      const banner = document.getElementById('inapp-alarm-banner');
+      if (!banner) return;
+      const proj = getProject(task.projectId);
+      document.getElementById('inapp-alarm-badge').textContent = `🔔 ${kindLabel}`;
+      document.getElementById('inapp-alarm-title').textContent = task.title;
+      document.getElementById('inapp-alarm-meta').textContent =
+        `${proj.name}${task.scheduledTime ? ` • Lúc ${task.scheduledTime}` : ''}${task.deadlineDate ? ` • Hạn ${formatVNDate(task.deadlineDate)}` : ''}`;
+
+      const doneBtn = document.getElementById('inapp-alarm-done-btn');
+      if (task.id) {
+        doneBtn.classList.remove('hidden');
+        doneBtn.onclick = () => {
+          completeTaskFromNotification(task.id);
+          dismissInAppAlarm();
+        };
+      } else {
+        doneBtn.classList.add('hidden');
+      }
+      banner.classList.remove('hidden');
+    }
+
+    window.dismissInAppAlarm = function () {
+      const banner = document.getElementById('inapp-alarm-banner');
+      if (banner) banner.classList.add('hidden');
+    };
+
+    window.completeTaskFromNotification = function (taskId) {
+      const t = state.tasks.find(x => x.id === taskId);
+      if (!t) return;
+      if (!t.done) {
+        t.done = true;
+        t.priorityNow = false;
+        t.completedAt = todayISO();
+        saveData(true);
+        refreshAllViews();
+      }
+      dismissInAppAlarm();
+    };
+
+    async function triggerTaskNotification(task, kindLabel, isManualTest = false) {
+      const proj = getProject(task.projectId);
+      const timePart = task.scheduledTime ? ` lúc ${task.scheduledTime}` : '';
+      const bodyText = `[${proj.name}] ${task.title}${timePart}\n👉 Bấm "✓ Xong" để xác nhận đã hoàn thành.`;
+
+      playGentleChime();
+      showInAppAlarmBanner(task, kindLabel);
+
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+
+      const options = {
+        body: bodyText,
+        tag: isManualTest ? `test_${Date.now()}` : `mytag_alarm_${task.id}_${kindLabel}`,
+        renotify: true,
+        requireInteraction: true,
+        data: { taskId: task.id },
+        actions: [
+          { action: 'mark_done', title: '✓ Xong' }
+        ]
+      };
+
+      try {
+        if (swRegistration && swRegistration.showNotification) {
+          await swRegistration.showNotification(`⏰ ${kindLabel}: ${task.title}`, options);
+        } else {
+          const n = new Notification(`⏰ ${kindLabel}: ${task.title}`, {
+            body: bodyText,
+            tag: options.tag,
+            requireInteraction: true
+          });
+          n.onclick = () => {
+            window.focus();
+            completeTaskFromNotification(task.id);
+            n.close();
+          };
+        }
+      } catch (e) {
+        console.warn('Notification error:', e);
+      }
+    }
+
+    function getNotifiedMap() {
+      try {
+        return JSON.parse(localStorage.getItem(NOTIFIED_STORAGE_KEY) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function setNotifiedKey(key) {
+      const map = getNotifiedMap();
+      map[key] = Date.now();
+      const entries = Object.entries(map).slice(-250);
+      localStorage.setItem(NOTIFIED_STORAGE_KEY, JSON.stringify(Object.fromEntries(entries)));
+    }
+
+    function nowTimeHHMM() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function parseLocalDateTime(dateISO, timeHHMM) {
+      if (!dateISO) return null;
+      const [y, m, d] = dateISO.split('-').map(Number);
+      const [hh, mm] = (timeHHMM || '08:00').split(':').map(Number);
+      return new Date(y, m - 1, d, hh || 0, mm || 0, 0, 0);
+    }
+
+    function checkDueAlarmsNow() {
+      const now = new Date();
+      const curDate = todayISO();
+      const curTime = nowTimeHHMM();
+      const notified = getNotifiedMap();
+
+      for (const t of state.tasks) {
+        if (t.done) continue;
+
+        const targetTime = t.scheduledTime || '08:00';
+        const remindBeforeMin = Number(t.remindBefore || 0);
+
+        // 0. Kiểm tra nhắc trước giờ hẹn (15 phút hoặc 30 phút)
+        if (t.scheduledDate && t.scheduledTime && remindBeforeMin > 0) {
+          const exactDt = parseLocalDateTime(t.scheduledDate, t.scheduledTime);
+          if (exactDt) {
+            const earlyDt = new Date(exactDt.getTime() - remindBeforeMin * 60000);
+            if (now >= earlyDt && now < exactDt) {
+              const preKey = `pre_${t.id}_${t.scheduledDate}_${t.scheduledTime}_${remindBeforeMin}`;
+              if (!notified[preKey]) {
+                setNotifiedKey(preKey);
+                triggerTaskNotification(t, `NHẮC TRƯỚC ${remindBeforeMin} PHÚT (HẸN ${t.scheduledTime})`);
+              }
+            }
+          }
+        }
+
+        // 1. Kiểm tra tới đúng giờ hẹn (ngày làm + giờ hẹn; nếu không đặt giờ thì mặc định nhắc 08:00 sáng)
+        if (t.scheduledDate === curDate) {
+          if (curTime >= targetTime) {
+            const schedKey = `sched_${t.id}_${curDate}_${targetTime}`;
+            if (!notified[schedKey]) {
+              setNotifiedKey(schedKey);
+              triggerTaskNotification(t, t.scheduledTime ? `TỚI GIỜ HẸN (${t.scheduledTime})` : 'LỊCH VIỆC HÔM NAY');
+            }
+          }
+        }
+
+        // 2. Kiểm tra tới hạn chót (deadline)
+        if (t.deadlineDate && curDate >= t.deadlineDate) {
+          const targetDueTime = (t.deadlineDate === t.scheduledDate && t.scheduledTime) ? t.scheduledTime : '08:00';
+          if (curDate > t.deadlineDate || curTime >= targetDueTime) {
+            const dueKey = `due_${t.id}_${curDate}`;
+            if (!notified[dueKey]) {
+              setNotifiedKey(dueKey);
+              triggerTaskNotification(t, curDate > t.deadlineDate ? 'QUÁ HẠN DEADLINE' : 'TỚI HẠN DEADLINE');
+            }
+          }
+        }
+      }
+    }
+
+    function handleQueryParamCompletion() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const doneId = params.get('doneTask');
+        if (doneId) {
+          completeTaskFromNotification(doneId);
+          window.history.replaceState({}, document.title, window.location.pathname);
+        }
+      } catch (_) {}
+    }
 
     function normalizeProjectsList(rawProjects) {
       const list = Array.isArray(rawProjects) && rawProjects.length > 0
@@ -549,7 +894,10 @@
               ...state,
               ...remote,
               projects: normalizeProjectsList(remote.projects),
-              tasks: Array.isArray(remote.tasks) ? remote.tasks : [],
+              tasks: Array.isArray(remote.tasks) ? remote.tasks.map(t => ({
+                ...t,
+                remindBefore: Number(t.remindBefore || 0)
+              })) : [],
               chatLogs: Array.isArray(remote.chatLogs) ? remote.chatLogs : [],
               reviewLogs: Array.isArray(remote.reviewLogs) ? remote.reviewLogs : [],
               updatedAt: remoteTime
@@ -684,6 +1032,8 @@
     function loadData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem('congtrinh_chat_tasks_v209')
+          || localStorage.getItem('congtrinh_chat_tasks_v208')
           || localStorage.getItem('congtrinh_chat_tasks_v207')
           || localStorage.getItem('congtrinh_chat_tasks_v206')
           || localStorage.getItem('congtrinh_chat_tasks_v205')
@@ -703,6 +1053,8 @@
             if (Array.isArray(parsed.tasks)) {
               state.tasks = parsed.tasks.map(t => ({
                 ...t,
+                scheduledTime: t.scheduledTime || null,
+                remindBefore: Number(t.remindBefore || 0),
                 originalDeadline: t.originalDeadline !== undefined ? t.originalDeadline : (t.deadlineDate || null),
                 postponeCount: Number(t.postponeCount || 0),
                 completedAt: t.completedAt || (t.done ? (t.scheduledDate || todayISO()) : null)
@@ -1006,7 +1358,7 @@
 
       const knownHints = [
         ...state.projects.map(p => stripToneAndNormalize(p.name)),
-        'cong trinh', 'gap', 'lam sau', 'hom nay', 'ngay mai', 'ban giao', 'han chot', 'di cho', 'dam cuoi'
+        'cong trinh', 'gap', 'lam sau', 'hom nay', 'ngay mai', 'ban giao', 'han chot', 'di cho', 'dam cuoi', 'ship hang', 'nhac truoc', 'bao truoc'
       ];
 
       let best = alts[0];
@@ -1098,6 +1450,38 @@
       return toISODate(new Date(year, month - 1, day));
     }
 
+    function extractScheduledTime(str) {
+      const lower = str.toLowerCase();
+      const m = lower.match(/\b(\d{1,2})\s*(?::|h|giờ)\s*(\d{1,2})?\s*(sáng|trưa|chiều|tối|đêm|am|pm)?\b/);
+      if (!m) return null;
+      let hour = parseInt(m[1], 10);
+      const minute = m[2] ? parseInt(m[2], 10) : 0;
+      const period = m[3] || '';
+      if (hour < 0 || hour > 23 || minute < 0 || minute > 59) return null;
+
+      if ((/chiều|tối|pm/.test(period)) && hour >= 1 && hour <= 11) {
+        hour += 12;
+      } else if (/trưa/.test(period) && hour >= 1 && hour <= 10) {
+        hour += 12;
+      } else if (/đêm/.test(period) && hour === 12) {
+        hour = 0;
+      } else if (/sáng|am/.test(period) && hour === 12) {
+        hour = 0;
+      } else if (!period && hour >= 1 && hour <= 6 && /\bchiều\b|\btối\b/.test(lower)) {
+        hour += 12;
+      }
+
+      return `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+    }
+
+    function extractRemindBefore(str) {
+      const lower = str.toLowerCase();
+      if (/(?:nhắc|báo)\s*trước\s*30\s*(?:p|phút)/i.test(lower)) return 30;
+      if (/(?:nhắc|báo)\s*trước\s*15\s*(?:p|phút)/i.test(lower)) return 15;
+      if (/(?:nhắc|báo)\s*trước\s*nửa\s*(?:tiếng|giờ)/i.test(lower)) return 30;
+      return chatSelectedRemindBefore;
+    }
+
     function detectPersonalProjectId() {
       const pMatch = state.projects.find(p => p.id === 'p_canhan' || p.evaluable === false);
       return pMatch ? pMatch.id : state.projects[0].id;
@@ -1132,6 +1516,9 @@
           projectId = detectPersonalProjectId();
         }
       }
+
+      const scheduledTime = extractScheduledTime(rawText);
+      const remindBefore = extractRemindBefore(rawText);
 
       let timeHint = '';
       if (/\bsáng\b/i.test(lower)) timeHint = 'Sáng';
@@ -1177,7 +1564,7 @@
 
       if (!scheduledDate) scheduledDate = baseToday;
 
-      return { title: rawText.trim(), projectId, urgency, scheduledDate, deadlineDate, timeHint };
+      return { title: rawText.trim(), projectId, urgency, scheduledDate, scheduledTime, remindBefore, deadlineDate, timeHint };
     }
 
     function syncChatProjectSelect() {
@@ -1186,6 +1573,28 @@
       sel.innerHTML = `<option value="AUTO">🤖 Tự nhận công trình</option>` +
         state.projects.map(p => `<option value="${escapeHTML(p.id)}">${p.evaluable === false ? '🌿' : '🏗️'} ${escapeHTML(p.name)}</option>`).join('');
       if (cur && (cur === 'AUTO' || state.projects.some(p => String(p.id) === String(cur)))) sel.value = cur;
+    }
+
+    window.cycleChatRemindBefore = function () {
+      const order = [0, 15, 30];
+      const nextIdx = (order.indexOf(chatSelectedRemindBefore) + 1) % order.length;
+      chatSelectedRemindBefore = order[nextIdx];
+      updateChatRemindChipUI();
+    };
+
+    function updateChatRemindChipUI() {
+      const btn = document.getElementById('btn-chip-remind');
+      if (!btn) return;
+      if (chatSelectedRemindBefore === 15) {
+        btn.textContent = '⏰ Báo: Trước 15p';
+        btn.className = 'text-xs px-2.5 py-1.5 rounded-lg border border-sky-500 bg-sky-50 text-sky-800 font-semibold shrink-0 transition';
+      } else if (chatSelectedRemindBefore === 30) {
+        btn.textContent = '⏰ Báo: Trước 30p';
+        btn.className = 'text-xs px-2.5 py-1.5 rounded-lg border border-indigo-500 bg-indigo-50 text-indigo-800 font-semibold shrink-0 transition';
+      } else {
+        btn.textContent = '⏰ Báo: Đúng giờ';
+        btn.className = 'text-xs px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 font-medium shrink-0 transition';
+      }
     }
 
     window.toggleChatUrgency = function (mode) {
@@ -1213,6 +1622,10 @@
         const badges = rawItems.map(it => {
           const liveTask = it.id ? (state.tasks.find(t => t.id === it.id) || it) : it;
           const proj = getProject(liveTask.projectId);
+          const rb = Number(liveTask.remindBefore || 0);
+          const timeBadge = liveTask.scheduledTime
+            ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">🕒 ${escapeHTML(liveTask.scheduledTime)}${rb > 0 ? ` (Báo trước ${rb}p)` : ''}</span>`
+            : '';
           const noScoreBadge = proj.evaluable === false
             ? `<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200">Không chấm điểm</span>`
             : '';
@@ -1234,6 +1647,7 @@
                 <div class="font-medium text-gray-900 break-words">• ${escapeHTML(liveTask.title)}</div>
                 <div class="flex flex-wrap items-center gap-1">
                   <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded text-white" style="background:${proj.color}">${escapeHTML(proj.name)}</span>
+                  ${timeBadge}
                   ${noScoreBadge}
                   ${priBadge}
                   ${urgTag}
@@ -1278,6 +1692,8 @@
           urgency: parsed.urgency,
           priorityNow: false,
           scheduledDate: parsed.scheduledDate,
+          scheduledTime: parsed.scheduledTime,
+          remindBefore: parsed.remindBefore,
           deadlineDate: parsed.deadlineDate,
           originalDeadline: parsed.deadlineDate,
           postponeCount: 0,
@@ -1293,9 +1709,14 @@
       state.chatLogs.push({ id: 'msg_' + Date.now(), userText: rawText, items: createdItems, time: timeStr });
       input.value = '';
       if (chatSelectedUrgency !== 'auto') toggleChatUrgency(chatSelectedUrgency);
+      if (chatSelectedRemindBefore !== 0) {
+        chatSelectedRemindBefore = 0;
+        updateChatRemindChipUI();
+      }
       saveData(true);
       renderChatHistory();
       scrollChatBottom();
+      checkDueAlarmsNow();
     };
 
     // ==================== PRIORITY (MAX 3) & FILTERS ====================
@@ -1379,6 +1800,8 @@
       document.getElementById('edit-task-title').value = t.title;
       document.getElementById('edit-task-urgency').value = t.urgency || 'normal';
       document.getElementById('edit-task-scheduled').value = t.scheduledDate || '';
+      document.getElementById('edit-task-time').value = t.scheduledTime || '';
+      document.getElementById('edit-task-remind-before').value = String(Number(t.remindBefore || 0));
       document.getElementById('edit-task-deadline').value = t.deadlineDate || '';
       document.getElementById('edit-task-priority').checked = Boolean(t.priorityNow);
       const sel = document.getElementById('edit-task-project');
@@ -1422,6 +1845,8 @@
       t.projectId = document.getElementById('edit-task-project').value;
       t.urgency = document.getElementById('edit-task-urgency').value;
       t.scheduledDate = document.getElementById('edit-task-scheduled').value || todayISO();
+      t.scheduledTime = document.getElementById('edit-task-time').value || null;
+      t.remindBefore = Number(document.getElementById('edit-task-remind-before').value || 0);
       t.deadlineDate = nextDeadline;
       t.priorityNow = wantPriority;
       if (t.priorityNow) {
@@ -1432,6 +1857,7 @@
       saveData(true);
       closeEditTaskModal();
       refreshAllViews();
+      checkDueAlarmsNow();
     };
 
     window.renderTasksList = function () {
@@ -1480,6 +1906,10 @@
       container.innerHTML = list.map(t => {
         const proj = getProject(t.projectId);
         const isPri = !t.done && Boolean(t.priorityNow);
+        const rb = Number(t.remindBefore || 0);
+        const timeTag = t.scheduledTime
+          ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">🕒 ${escapeHTML(t.scheduledTime)}${rb > 0 ? ` • Báo -${rb}p` : ''}</span>`
+          : '';
         const noScoreTag = proj.evaluable === false
           ? `<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200">Không chấm điểm</span>`
           : '';
@@ -1501,6 +1931,7 @@
               <div class="text-sm font-medium ${t.done ? 'line-through text-gray-400' : 'text-gray-900'}">${escapeHTML(t.title)}</div>
               <div class="flex flex-wrap items-center gap-1.5 mt-1.5 text-[11px] text-gray-500">
                 <button type="button" onclick="setProjectFilter('${escapeHTML(proj.id)}')" class="font-semibold hover:underline" style="color:${escapeHTML(proj.color)}">#${escapeHTML(proj.name)}</button>
+                ${timeTag}
                 ${noScoreTag}
                 ${priBadge}
                 ${urgBadge}
@@ -1528,8 +1959,12 @@
 
       const fmtItem = (t) => {
         const p = getProject(t.projectId);
+        const rb = Number(t.remindBefore || 0);
         return `<div class="p-2.5 rounded-xl bg-gray-50 border border-gray-100 flex items-center justify-between gap-2 text-xs">
-          <div><div class="font-medium text-gray-900">${escapeHTML(t.title)}</div><div class="text-[11px] text-gray-500">${escapeHTML(p.name)} • Làm ${formatVNDate(t.scheduledDate)}${t.deadlineDate ? ` • Hạn ${formatVNDate(t.deadlineDate)}` : ''}</div></div>
+          <div>
+            <div class="font-medium text-gray-900">${escapeHTML(t.title)}</div>
+            <div class="text-[11px] text-gray-500">${escapeHTML(p.name)} • Làm ${formatVNDate(t.scheduledDate)}${t.scheduledTime ? ` lúc <b>${escapeHTML(t.scheduledTime)}</b>${rb > 0 ? ` (Báo trước ${rb}p)` : ''}` : ''}${t.deadlineDate ? ` • Hạn ${formatVNDate(t.deadlineDate)}` : ''}</div>
+          </div>
           <button onclick="toggleTaskDone('${t.id}');renderReminders();" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-medium shrink-0">Xong</button>
         </div>`;
       };
@@ -1684,6 +2119,7 @@
                 <div class="font-medium ${t.done ? 'text-gray-800' : 'text-gray-900'} break-words">${escapeHTML(t.title)}</div>
                 <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-gray-500 mt-0.5">
                   <span>${escapeHTML(p.name)}</span>
+                  ${t.scheduledTime ? `<span>• 🕒 ${escapeHTML(t.scheduledTime)}</span>` : ''}
                   ${noScoreBadge}
                   ${t.deadlineDate ? `<span>• Hạn ${formatVNDate(t.deadlineDate)}</span>` : ''}
                 </div>
@@ -1735,6 +2171,8 @@
           ? 'background:#DCFCE7;color:#166534;font-weight:bold;'
           : (t.priorityNow ? 'background:#FEF08A;color:#854D0E;font-weight:bold;' : 'background:#EFF6FF;color:#1D4ED8;');
         const evalText = p.evaluable === false ? 'Không chấm điểm' : 'Có chấm điểm';
+        const rb = Number(t.remindBefore || 0);
+        const schedDisplay = `${t.scheduledDate || ''}${t.scheduledTime ? ' ' + t.scheduledTime + (rb > 0 ? ` (-${rb}p)` : '') : ''}`;
 
         return `
           <tr style="background:${rowBg};">
@@ -1743,7 +2181,7 @@
             <td style="border:1px solid #CBD5E1;padding:8px;color:#1E293B;">${escapeHTML(t.title)}</td>
             <td style="border:1px solid #CBD5E1;padding:8px;text-align:center;font-size:11px;">${evalText}</td>
             <td style="border:1px solid #CBD5E1;padding:8px;text-align:center;${urgStyle(t.urgency)}">${urgLabel(t.urgency)}</td>
-            <td style="border:1px solid #CBD5E1;padding:8px;text-align:center;">${escapeHTML(t.scheduledDate || '')}</td>
+            <td style="border:1px solid #CBD5E1;padding:8px;text-align:center;">${escapeHTML(schedDisplay)}</td>
             <td style="border:1px solid #CBD5E1;padding:8px;text-align:center;color:#B91C1C;font-weight:600;">${escapeHTML(t.deadlineDate || '-')}</td>
             <td style="border:1px solid #CBD5E1;padding:8px;text-align:center;">${Number(t.postponeCount || 0)}</td>
             <td style="border:1px solid #CBD5E1;padding:8px;text-align:center;${statusStyle}">${statusText}</td>
@@ -1784,7 +2222,7 @@
               <th style="border:1px solid #334155;padding:9px;width:300px;">Nội dung công việc</th>
               <th style="border:1px solid #334155;padding:9px;width:115px;">Phân loại điểm</th>
               <th style="border:1px solid #334155;padding:9px;width:95px;">Mức độ</th>
-              <th style="border:1px solid #334155;padding:9px;width:105px;">Ngày làm</th>
+              <th style="border:1px solid #334155;padding:9px;width:140px;">Ngày & Giờ hẹn</th>
               <th style="border:1px solid #334155;padding:9px;width:105px;">Hạn chót</th>
               <th style="border:1px solid #334155;padding:9px;width:80px;">Dời hạn</th>
               <th style="border:1px solid #334155;padding:9px;width:135px;">Trạng thái</th>
@@ -1832,9 +2270,18 @@
     };
 
     loadData();
+    handleQueryParamCompletion();
+    setupInlineNotificationWorker();
+    updateNotificationPermissionUI();
     syncChatProjectSelect();
     renderChatHistory();
     initCloudSync();
+
+    checkDueAlarmsNow();
+    setInterval(checkDueAlarmsNow, 15000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) checkDueAlarmsNow();
+    });
   </script>
 </body>
 </html>
