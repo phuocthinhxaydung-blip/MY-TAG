@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="MY-TAG" />
-  <title>Quản Lý Công Việc & Công Trình — v2.1.0</title>
+  <title>Quản Lý Công Việc & Công Trình — v2.1.1</title>
 
   <link id="dynamic-icon" rel="icon" type="image/svg+xml" />
   <link id="dynamic-apple-icon" rel="apple-touch-icon" />
@@ -93,7 +93,7 @@
       <div class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0">CV</div>
       <div class="flex items-center gap-1.5 min-w-0">
         <h1 id="header-title" class="font-bold text-sm sm:text-base tracking-tight truncate">CHAT THÊM VIỆC</h1>
-        <span class="text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200 px-1.5 py-0.5 rounded-md shrink-0">v2.1.0</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200 px-1.5 py-0.5 rounded-md shrink-0">v2.1.1</span>
       </div>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
@@ -108,7 +108,7 @@
   </header>
 
   <!-- BANNER NHẮC VIỆC NỔI KHI ĐANG MỞ APP -->
-  <div id="inapp-alarm-banner" class="hidden bg-blue-900 text-white px-3.5 py-2.5 flex items-center justify-between gap-2.5 z-30 shadow-md">
+  <div id="inapp-alarm-banner" class="hidden bg-blue-900 text-white px-3.5 py-2.5 items-center justify-between gap-2.5 z-30 shadow-md">
     <div class="min-w-0">
       <div id="inapp-alarm-badge" class="text-[10px] font-bold uppercase tracking-wider text-amber-300">🔔 TỚI GIỜ HẸN</div>
       <div id="inapp-alarm-title" class="text-xs sm:text-sm font-semibold truncate">Nội dung công việc</div>
@@ -132,13 +132,13 @@
       <div id="chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-3 min-h-0">
         <div class="bg-white border border-gray-200 rounded-2xl rounded-tl-sm p-3.5 text-sm shadow-2xs max-w-[92%]">
           <div class="flex items-center justify-between gap-2 mb-1">
-            <p class="font-semibold text-gray-900">Phiên bản 2.1.0 — Nhắc Trước 15p / 30p</p>
-            <span class="text-[10px] font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">⏰ Pre-Alert</span>
+            <p class="font-semibold text-gray-900">Phiên bản 2.1.1 — Vá lỗi tự hoàn thành & khóa đồng bộ</p>
+            <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">✓ Safe Sync</span>
           </div>
           <ul class="text-xs text-gray-600 space-y-1 list-disc pl-4">
-            <li><strong>Nhắc trước giờ hẹn (15p / 30p):</strong> bấm nút <strong>⏰ Báo: Đúng giờ</strong> phía dưới để đổi sang <strong>Trước 15p</strong> hoặc <strong>Trước 30p</strong>, hoặc gõ thẳng <em>"14h đặt xe ship hàng nhắc trước 15 phút"</em>.</li>
-            <li><strong>Thông báo lên màn hình nền:</strong> bấm <strong>🔔 Bật thông báo</strong> ở góc trên để nhận thẻ nhắc sớm lẫn nhắc đúng giờ/deadline.</li>
-            <li><strong>Xác thực xong ngay từ thông báo:</strong> bấm nút <strong>✓ Xong</strong> trên thông báo để app tự đánh dấu hoàn thành.</li>
+            <li><strong>Chạm thông báo không tự đánh dấu xong:</strong> Chỉ khi bấm nút <strong>✓ Xong</strong> thì công việc mới hoàn thành.</li>
+            <li><strong>Khóa chống ghi đè Firebase:</strong> Dữ liệu mới luôn được bảo vệ theo số phiên bản tăng dần (`revision`), không bị tab cũ đè mất.</li>
+            <li><strong>Khôi phục nhanh việc bị đánh dấu nhầm:</strong> Vào tab <strong>Sổ việc</strong> (tích <em>Hiện việc đã xong</em>) hoặc tab <strong>Tổng hợp</strong> để bấm <strong>↺ Hoàn tác</strong>.</li>
           </ul>
           <p class="text-[11px] text-gray-400 mt-2">Ví dụ: <em>"14h đặt xe ship hàng nhắc trước 15 phút; 9h30 sáng mai họp Công trình 1 báo trước 30p"</em></p>
         </div>
@@ -197,12 +197,17 @@
         <button onclick="setTaskUrgencyFilter('later')" data-ufilter="later" class="ufilter-btn text-gray-600 py-1.5 rounded-lg">⏳ Làm sau</button>
       </div>
 
-      <div class="flex items-center justify-between text-xs text-gray-500 px-1">
+      <div class="flex items-center justify-between gap-2 text-xs text-gray-500 px-1">
         <span id="tasks-summary-text">0 công việc chưa xong</span>
-        <label class="flex items-center gap-1.5 cursor-pointer">
-          <input type="checkbox" id="show-done-checkbox" onchange="renderTasksList()" class="rounded accent-blue-600" />
-          <span>Hiện việc đã xong</span>
-        </label>
+        <div class="flex items-center gap-2.5">
+          <button type="button" id="btn-reopen-today" onclick="reopenTasksDoneToday()" class="hidden text-[11px] font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-300 px-2 py-0.5 rounded-lg transition">
+            ↺ Mở lại việc xong hôm nay
+          </button>
+          <label class="flex items-center gap-1.5 cursor-pointer">
+            <input type="checkbox" id="show-done-checkbox" onchange="renderTasksList()" class="rounded accent-blue-600" />
+            <span>Hiện việc đã xong</span>
+          </label>
+        </div>
       </div>
 
       <div id="tasks-list-container" class="space-y-2.5"></div>
@@ -210,11 +215,10 @@
 
     <!-- TAB 3: LỊCH NHẮC NHỞ -->
     <div id="view-reminders" class="hidden max-w-2xl mx-auto p-3.5 space-y-4 pb-8">
-      <!-- TRẠNG THÁI THÔNG BÁO NỀN -->
       <div class="bg-white border border-blue-200 rounded-2xl p-3.5 flex items-center justify-between gap-2 shadow-2xs">
         <div class="min-w-0">
           <div class="font-bold text-xs text-blue-900">🔔 Thông báo nhắc việc trên màn hình nền</div>
-          <div id="notify-status-desc" class="text-[11px] text-gray-500 mt-0.5">Nhắc trước 15p/30p (nếu chọn), nhắc đúng giờ hẹn hoặc deadline, bấm Xong ngay trên thông báo.</div>
+          <div id="notify-status-desc" class="text-[11px] text-gray-500 mt-0.5">Nhắc trước 15p/30p (nếu chọn), nhắc đúng giờ hẹn hoặc deadline. Chỉ hoàn thành khi bấm nút Xong.</div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <button type="button" onclick="sendTestNotification()" class="text-[11px] font-medium px-2.5 py-1.5 rounded-xl border border-gray-300 bg-gray-50 hover:bg-gray-100">
@@ -286,7 +290,6 @@
     <!-- TAB 5: TỔNG HỢP, BÁO CÁO KỲ & ĐÁNH GIÁ HIỆU QUẢ -->
     <div id="view-summary" class="hidden max-w-2xl mx-auto p-3.5 space-y-4 pb-8">
 
-      <!-- BỘ CHỌN KỲ BÁO CÁO: NGÀY / TUẦN / THÁNG -->
       <div class="bg-white border border-gray-200 rounded-2xl p-3.5 space-y-2 shadow-2xs">
         <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-semibold text-gray-800">Kỳ báo cáo & đánh giá hiệu quả</span>
@@ -299,7 +302,6 @@
         </div>
       </div>
 
-      <!-- KHỐI ĐÁNH GIÁ HIỆU QUẢ CHỈ DÀNH CHO CÔNG VIỆC / DỰ ÁN -->
       <div class="bg-white border border-blue-200 rounded-2xl p-4 space-y-3.5 shadow-2xs">
         <div class="flex items-start justify-between gap-2">
           <div>
@@ -348,7 +350,6 @@
         <div id="eval-history-list" class="space-y-1.5 pt-1"></div>
       </div>
 
-      <!-- 3 Ô SỐ LIỆU CỦA KỲ ĐANG CHỌN -->
       <div class="grid grid-cols-3 gap-2.5">
         <div class="bg-white border border-gray-200 rounded-2xl p-3 text-center">
           <div class="text-[11px] text-gray-500">Việc trong kỳ</div>
@@ -364,16 +365,16 @@
         </div>
       </div>
 
-      <!-- DANH SÁCH CÔNG VIỆC & NHẮC LỊCH TRONG KỲ -->
       <div class="bg-white border border-gray-200 rounded-2xl p-4 space-y-2.5 shadow-2xs">
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between gap-2">
           <h3 class="font-semibold text-sm">Danh sách việc trong kỳ (<span id="period-tasks-count">0</span>)</h3>
-          <span class="text-[11px] text-gray-400">Tự loại mục không đánh giá khỏi điểm</span>
+          <button type="button" id="btn-summary-reopen" onclick="reopenTasksDoneToday()" class="hidden text-[11px] font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-300 px-2.5 py-1 rounded-lg transition">
+            ↺ Hoàn tác đã xong hôm nay
+          </button>
         </div>
         <div id="period-tasks-list" class="space-y-2 max-h-72 overflow-y-auto pr-0.5"></div>
       </div>
 
-      <!-- THỐNG KÊ THEO TỪNG CÔNG TRÌNH / HẠNG MỤC TRONG KỲ -->
       <div class="bg-white border border-gray-200 rounded-2xl p-4 space-y-3">
         <h3 class="font-semibold text-sm">Thống kê theo công trình / hạng mục (<span id="proj-stat-period-label">Hôm nay</span>)</h3>
         <div id="summary-by-project" class="space-y-2.5"></div>
@@ -394,9 +395,9 @@
       <div class="bg-white border border-gray-200 rounded-2xl p-4 space-y-2 text-xs text-gray-600">
         <div class="flex items-center justify-between">
           <h3 class="font-semibold text-sm text-gray-900">Thông tin phiên bản</h3>
-          <span class="font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">v2.1.0</span>
+          <span class="font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">v2.1.1</span>
         </div>
-        <p><strong>v2.1.0:</strong> Bổ sung tùy chọn nhắc trước giờ hẹn <strong>15 phút</strong> hoặc <strong>30 phút</strong> ngay trên thanh Chat, trong câu lệnh Chat/Mic, và trong cửa sổ chỉnh sửa công việc.</p>
+        <p><strong>v2.1.1:</strong> Sửa lỗi chạm vào thông báo tự động đánh dấu hoàn thành toàn bộ công việc; bổ sung cơ chế khóa phiên bản đồng bộ Firebase (`revision` + `clientId`) và nút khôi phục nhanh việc bị đánh dấu nhầm.</p>
       </div>
     </div>
 
@@ -511,10 +512,20 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
-    const APP_VERSION = '2.1.0';
-    const STORAGE_KEY = 'congtrinh_chat_tasks_v210';
-    const NOTIFIED_STORAGE_KEY = 'congtrinh_notified_alarms_v210';
+    const APP_VERSION = '2.1.1';
+    const STORAGE_KEY = 'congtrinh_chat_tasks_v211';
+    const NOTIFIED_STORAGE_KEY = 'congtrinh_notified_alarms_v211';
+    const CLIENT_ID_KEY = 'congtrinh_client_id_v211';
     const MAX_PRIORITY_TASKS = 3;
+
+    const CLIENT_ID = (() => {
+      let id = sessionStorage.getItem(CLIENT_ID_KEY);
+      if (!id) {
+        id = 'dev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+        sessionStorage.setItem(CLIENT_ID_KEY, id);
+      }
+      return id;
+    })();
 
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyA8CQWGpaUq2H1jVv1XYu6hjCUekfQb8Q0",
@@ -537,6 +548,8 @@
 
     let state = {
       version: APP_VERSION,
+      revision: 0,
+      lastWriter: CLIENT_ID,
       updatedAt: 0,
       projects: DEFAULT_PROJECTS.map(p => ({ ...p })),
       tasks: [],
@@ -555,9 +568,25 @@
     let isRemoteUpdating = false;
     let swRegistration = null;
 
+    function normalizeTaskItem(t) {
+      return {
+        ...t,
+        scheduledTime: t.scheduledTime || null,
+        remindBefore: Number(t.remindBefore || 0),
+        originalDeadline: t.originalDeadline !== undefined ? t.originalDeadline : (t.deadlineDate || null),
+        postponeCount: Number(t.postponeCount || 0),
+        completedAt: t.completedAt || (t.done ? (t.scheduledDate || todayISO()) : null)
+      };
+    }
+
     // ==================== SERVICE WORKER & THÔNG BÁO MÀN HÌNH NỀN ====================
     function setupInlineNotificationWorker() {
       if (!('serviceWorker' in navigator)) return;
+      if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+        return;
+      }
+
+      // CHỈ đánh dấu xong khi người dùng bấm đúng nút action 'mark_done', KHÔNG tự động xong khi chạm thân thông báo
       const swCode = `
         self.addEventListener('install', (e) => self.skipWaiting());
         self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
@@ -569,13 +598,12 @@
             const clientList = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
             if (clientList.length > 0) {
               const client = clientList[0];
-              if (action === 'mark_done' || !action) {
-                client.postMessage({ type: 'COMPLETE_TASK_FROM_NOTIF', taskId: data.taskId, markDone: action === 'mark_done' });
+              if (action === 'mark_done' && data.taskId) {
+                client.postMessage({ type: 'COMPLETE_TASK_FROM_NOTIF', taskId: data.taskId });
               }
               if ('focus' in client) await client.focus();
             } else if (self.clients.openWindow) {
-              const targetUrl = data.taskId ? './?doneTask=' + encodeURIComponent(data.taskId) : './';
-              await self.clients.openWindow(targetUrl);
+              await self.clients.openWindow('./');
             }
           })());
         });
@@ -585,6 +613,7 @@
         const swUrl = URL.createObjectURL(blob);
         navigator.serviceWorker.register(swUrl).then((reg) => {
           swRegistration = reg;
+          setTimeout(() => URL.revokeObjectURL(swUrl), 5000);
         }).catch(() => {});
 
         navigator.serviceWorker.addEventListener('message', (event) => {
@@ -610,7 +639,7 @@
           btn.textContent = '🔔 Đã bật báo';
           btn.className = 'text-[10px] sm:text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-1 rounded-full transition';
         }
-        if (desc) desc.textContent = 'Đã bật: tự động nhắc trước 15p/30p (nếu chọn) và nhắc đúng giờ hẹn/deadline, bấm Xong để hoàn thành.';
+        if (desc) desc.textContent = 'Đã bật: nhắc trước 15p/30p và đúng giờ hẹn. Chạm thông báo để mở app, chỉ hoàn thành khi bấm nút Xong.';
       } else if (Notification.permission === 'denied') {
         if (btn) {
           btn.textContent = '🔕 Đang chặn báo';
@@ -648,7 +677,7 @@
         }, 'BÁO THỬ HỆ THỐNG');
         if ('Notification' in window && Notification.permission === 'granted') {
           new Notification('🔔 MY-TAG — Thông báo đang hoạt động', {
-            body: 'Khi tới giờ hẹn (hoặc trước 15p/30p), thẻ nhắc sẽ hiện kèm nút Xong.'
+            body: 'Khi tới giờ hẹn, thẻ nhắc sẽ hiện. Bấm nút ✓ Xong trên banner hoặc Sổ việc khi hoàn tất.'
           });
         }
       }
@@ -693,11 +722,15 @@
         doneBtn.classList.add('hidden');
       }
       banner.classList.remove('hidden');
+      banner.classList.add('flex');
     }
 
     window.dismissInAppAlarm = function () {
       const banner = document.getElementById('inapp-alarm-banner');
-      if (banner) banner.classList.add('hidden');
+      if (banner) {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }
     };
 
     window.completeTaskFromNotification = function (taskId) {
@@ -713,10 +746,30 @@
       dismissInAppAlarm();
     };
 
+    // Khôi phục toàn bộ các việc bị đánh dấu Đã xong trong ngày hôm nay về Chưa xong
+    window.reopenTasksDoneToday = function () {
+      const nowISO = todayISO();
+      let restored = 0;
+      for (const t of state.tasks) {
+        if (t.done && (!t.completedAt || t.completedAt === nowISO)) {
+          t.done = false;
+          t.completedAt = null;
+          restored++;
+        }
+      }
+      if (restored === 0) {
+        alert('Không có việc nào hoàn thành trong hôm nay để hoàn tác.');
+        return;
+      }
+      saveData(true);
+      refreshAllViews();
+      alert(`Đã khôi phục ${restored} công việc trở lại trạng thái chưa xong.`);
+    };
+
     async function triggerTaskNotification(task, kindLabel, isManualTest = false) {
       const proj = getProject(task.projectId);
       const timePart = task.scheduledTime ? ` lúc ${task.scheduledTime}` : '';
-      const bodyText = `[${proj.name}] ${task.title}${timePart}\n👉 Bấm "✓ Xong" để xác nhận đã hoàn thành.`;
+      const bodyText = `[${proj.name}] ${task.title}${timePart}\nChạm để mở app, hoặc bấm nút "✓ Xong" nếu đã hoàn tất.`;
 
       playGentleChime();
       showInAppAlarmBanner(task, kindLabel);
@@ -738,6 +791,7 @@
         if (swRegistration && swRegistration.showNotification) {
           await swRegistration.showNotification(`⏰ ${kindLabel}: ${task.title}`, options);
         } else {
+          // Chạm vào thông báo fallback chỉ focus vào cửa sổ app, KHÔNG tự đánh dấu hoàn thành
           const n = new Notification(`⏰ ${kindLabel}: ${task.title}`, {
             body: bodyText,
             tag: options.tag,
@@ -745,7 +799,6 @@
           });
           n.onclick = () => {
             window.focus();
-            completeTaskFromNotification(task.id);
             n.close();
           };
         }
@@ -793,7 +846,6 @@
         const targetTime = t.scheduledTime || '08:00';
         const remindBeforeMin = Number(t.remindBefore || 0);
 
-        // 0. Kiểm tra nhắc trước giờ hẹn (15 phút hoặc 30 phút)
         if (t.scheduledDate && t.scheduledTime && remindBeforeMin > 0) {
           const exactDt = parseLocalDateTime(t.scheduledDate, t.scheduledTime);
           if (exactDt) {
@@ -808,7 +860,6 @@
           }
         }
 
-        // 1. Kiểm tra tới đúng giờ hẹn (ngày làm + giờ hẹn; nếu không đặt giờ thì mặc định nhắc 08:00 sáng)
         if (t.scheduledDate === curDate) {
           if (curTime >= targetTime) {
             const schedKey = `sched_${t.id}_${curDate}_${targetTime}`;
@@ -819,7 +870,6 @@
           }
         }
 
-        // 2. Kiểm tra tới hạn chót (deadline)
         if (t.deadlineDate && curDate >= t.deadlineDate) {
           const targetDueTime = (t.deadlineDate === t.scheduledDate && t.scheduledTime) ? t.scheduledTime : '08:00';
           if (curDate > t.deadlineDate || curTime >= targetDueTime) {
@@ -831,17 +881,6 @@
           }
         }
       }
-    }
-
-    function handleQueryParamCompletion() {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const doneId = params.get('doneTask');
-        if (doneId) {
-          completeTaskFromNotification(doneId);
-          window.history.replaceState({}, document.title, window.location.pathname);
-        }
-      } catch (_) {}
     }
 
     function normalizeProjectsList(rawProjects) {
@@ -885,29 +924,38 @@
             return;
           }
 
+          // Bỏ qua echo từ chính thiết bị này
+          if (remote.lastWriter === CLIENT_ID && Number(remote.revision || 0) <= Number(state.revision || 0)) {
+            updateSyncBadge('Đã đồng bộ');
+            return;
+          }
+
+          const remoteRev = Number(remote.revision || 0);
+          const localRev = Number(state.revision || 0);
           const remoteTime = Number(remote.updatedAt || 0);
           const localTime = Number(state.updatedAt || 0);
 
-          if (!hasLocalData || remoteTime > localTime) {
+          const isRemoteNewer = remoteRev > localRev || (remoteRev === localRev && remoteTime > localTime);
+
+          if (!hasLocalData || isRemoteNewer) {
             isRemoteUpdating = true;
             state = {
               ...state,
               ...remote,
+              version: APP_VERSION,
+              revision: Math.max(remoteRev, localRev),
               projects: normalizeProjectsList(remote.projects),
-              tasks: Array.isArray(remote.tasks) ? remote.tasks.map(t => ({
-                ...t,
-                remindBefore: Number(t.remindBefore || 0)
-              })) : [],
+              tasks: Array.isArray(remote.tasks) ? remote.tasks.map(normalizeTaskItem) : [],
               chatLogs: Array.isArray(remote.chatLogs) ? remote.chatLogs : [],
               reviewLogs: Array.isArray(remote.reviewLogs) ? remote.reviewLogs : [],
-              updatedAt: remoteTime
+              updatedAt: remoteTime || Date.now()
             };
             hasLocalData = true;
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             updateReminderBadge();
             refreshAllViews();
             isRemoteUpdating = false;
-          } else if (hasLocalData && localTime > remoteTime) {
+          } else if (hasLocalData && (localRev > remoteRev || localTime > remoteTime)) {
             pushToCloud();
           }
           updateSyncBadge('Đã đồng bộ');
@@ -1032,6 +1080,7 @@
     function loadData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem('congtrinh_chat_tasks_v210')
           || localStorage.getItem('congtrinh_chat_tasks_v209')
           || localStorage.getItem('congtrinh_chat_tasks_v208')
           || localStorage.getItem('congtrinh_chat_tasks_v207')
@@ -1051,17 +1100,11 @@
           if (parsedUpdated > 0 || hasAnyTasks || hasAnyLogs) {
             state.projects = normalizeProjectsList(parsed.projects);
             if (Array.isArray(parsed.tasks)) {
-              state.tasks = parsed.tasks.map(t => ({
-                ...t,
-                scheduledTime: t.scheduledTime || null,
-                remindBefore: Number(t.remindBefore || 0),
-                originalDeadline: t.originalDeadline !== undefined ? t.originalDeadline : (t.deadlineDate || null),
-                postponeCount: Number(t.postponeCount || 0),
-                completedAt: t.completedAt || (t.done ? (t.scheduledDate || todayISO()) : null)
-              }));
+              state.tasks = parsed.tasks.map(normalizeTaskItem);
             }
             if (Array.isArray(parsed.chatLogs)) state.chatLogs = parsed.chatLogs;
             if (Array.isArray(parsed.reviewLogs)) state.reviewLogs = parsed.reviewLogs;
+            state.revision = Number(parsed.revision || 1);
             state.updatedAt = parsedUpdated > 0 ? parsedUpdated : Date.now();
             hasLocalData = true;
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -1076,6 +1119,8 @@
     function saveData(markModified = true) {
       state.version = APP_VERSION;
       if (markModified) {
+        state.revision = Number(state.revision || 0) + 1;
+        state.lastWriter = CLIENT_ID;
         state.updatedAt = Date.now();
         hasLocalData = true;
       }
@@ -1875,6 +1920,10 @@
       const tomISO = addDaysISO(nowISO, 1);
       const specDate = document.getElementById('filter-specific-date').value;
 
+      const doneTodayCount = state.tasks.filter(t => t.done && (!t.completedAt || t.completedAt === nowISO)).length;
+      const reopenBtn = document.getElementById('btn-reopen-today');
+      if (reopenBtn) reopenBtn.classList.toggle('hidden', doneTodayCount === 0);
+
       const filtered = state.tasks.filter(t => {
         if (!showDone && t.done) return false;
         if (filterProjectId !== 'ALL' && String(t.projectId) !== String(filterProjectId)) return false;
@@ -1899,7 +1948,7 @@
 
       const container = document.getElementById('tasks-list-container');
       if (list.length === 0) {
-        container.innerHTML = `<div class="bg-white border border-gray-200 rounded-2xl p-6 text-center text-xs text-gray-400">Không có công việc phù hợp.</div>`;
+        container.innerHTML = `<div class="bg-white border border-gray-200 rounded-2xl p-6 text-center text-xs text-gray-400">Không có công việc phù hợp.${doneTodayCount > 0 && !showDone ? ` (Đang ẩn ${doneTodayCount} việc đã xong hôm nay)` : ''}</div>`;
         return;
       }
 
@@ -2060,6 +2109,11 @@
       const range = getPeriodRange(reportPeriod);
       const periodTasks = getTasksInPeriod(range);
       const ev = calculatePersonalEvaluation(periodTasks);
+      const nowISO = todayISO();
+
+      const doneTodayCount = state.tasks.filter(t => t.done && (!t.completedAt || t.completedAt === nowISO)).length;
+      const sumReopenBtn = document.getElementById('btn-summary-reopen');
+      if (sumReopenBtn) sumReopenBtn.classList.toggle('hidden', doneTodayCount === 0);
 
       document.getElementById('period-range-label').textContent = range.label;
       document.getElementById('eval-period-title').textContent = range.label;
@@ -2093,7 +2147,7 @@
           `).join('')
         : '';
 
-      const urgentOrOpen = periodTasks.filter(t => !t.done && (t.urgency === 'urgent' || t.priorityNow || (t.deadlineDate && t.deadlineDate < todayISO()))).length;
+      const urgentOrOpen = periodTasks.filter(t => !t.done && (t.urgency === 'urgent' || t.priorityNow || (t.deadlineDate && t.deadlineDate < nowISO))).length;
       const allDoneInPeriod = periodTasks.filter(t => t.done).length;
       document.getElementById('sum-period-total').textContent = periodTasks.length;
       document.getElementById('sum-done').textContent = allDoneInPeriod;
@@ -2111,7 +2165,7 @@
             ? `<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200">Không chấm điểm</span>`
             : '';
           const statusChip = t.done
-            ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">✓ Đã xong${t.completedAt ? ` (${formatVNDate(t.completedAt)})` : ''}</span>`
+            ? `<button type="button" onclick="toggleTaskDone('${t.id}');renderSummary();" title="Bấm để mở lại việc này" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 hover:bg-amber-50 text-emerald-700 hover:text-amber-800 border border-emerald-200 transition">✓ Đã xong${t.completedAt ? ` (${formatVNDate(t.completedAt)})` : ''} ↺</button>`
             : `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Đang làm</span>`;
           return `
             <div class="p-2.5 rounded-xl bg-gray-50 border border-gray-100 flex items-start justify-between gap-2 text-xs">
@@ -2256,7 +2310,7 @@
         try {
           const parsed = JSON.parse(e.target.result);
           if (Array.isArray(parsed.projects)) state.projects = normalizeProjectsList(parsed.projects);
-          if (Array.isArray(parsed.tasks)) state.tasks = parsed.tasks;
+          if (Array.isArray(parsed.tasks)) state.tasks = parsed.tasks.map(normalizeTaskItem);
           if (Array.isArray(parsed.chatLogs)) state.chatLogs = parsed.chatLogs;
           if (Array.isArray(parsed.reviewLogs)) state.reviewLogs = parsed.reviewLogs;
           saveData(true);
@@ -2270,7 +2324,6 @@
     };
 
     loadData();
-    handleQueryParamCompletion();
     setupInlineNotificationWorker();
     updateNotificationPermissionUI();
     syncChatProjectSelect();
