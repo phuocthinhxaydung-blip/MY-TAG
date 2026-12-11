@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#2563EB" />
+  <meta name="theme-color" content="#1D4ED8" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="MY-TAG" />
-  <title>Quản Lý Công Việc & Công Trình — v2.1.1</title>
+  <title>Quản Lý Công Việc & Công Trình — v2.1.2</title>
 
   <link id="dynamic-icon" rel="icon" type="image/svg+xml" />
   <link id="dynamic-apple-icon" rel="apple-touch-icon" />
@@ -20,7 +20,7 @@
         <defs>
           <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="#2563EB"/>
-            <stop offset="100%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#1E40AF"/>
           </linearGradient>
         </defs>
         <rect width="512" height="512" rx="116" fill="url(#bg)"/>
@@ -53,7 +53,7 @@
           scope: './',
           display: 'standalone',
           background_color: '#F4F5F7',
-          theme_color: '#2563EB',
+          theme_color: '#1D4ED8',
           icons: [
             { src: pngUrl, sizes: '192x192', type: 'image/png', purpose: 'any' },
             { src: pngUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
@@ -93,7 +93,7 @@
       <div class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0">CV</div>
       <div class="flex items-center gap-1.5 min-w-0">
         <h1 id="header-title" class="font-bold text-sm sm:text-base tracking-tight truncate">CHAT THÊM VIỆC</h1>
-        <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200 px-1.5 py-0.5 rounded-md shrink-0">v2.1.1</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200 px-1.5 py-0.5 rounded-md shrink-0">v2.1.2</span>
       </div>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
@@ -107,18 +107,26 @@
     </div>
   </header>
 
-  <!-- BANNER NHẮC VIỆC NỔI KHI ĐANG MỞ APP -->
-  <div id="inapp-alarm-banner" class="hidden bg-blue-900 text-white px-3.5 py-2.5 items-center justify-between gap-2.5 z-30 shadow-md">
-    <div class="min-w-0">
-      <div id="inapp-alarm-badge" class="text-[10px] font-bold uppercase tracking-wider text-amber-300">🔔 TỚI GIỜ HẸN</div>
-      <div id="inapp-alarm-title" class="text-xs sm:text-sm font-semibold truncate">Nội dung công việc</div>
-      <div id="inapp-alarm-meta" class="text-[11px] text-blue-200 truncate">Công trình • Giờ hẹn</div>
+  <!-- THẺ THÔNG BÁO NỔI PHONG CÁCH ỨNG DỤNG (APP HEADS-UP CARD) -->
+  <div id="inapp-alarm-banner" class="hidden fixed top-14 left-3 right-3 max-w-xl mx-auto bg-slate-900/95 backdrop-blur-md text-white border border-slate-700 rounded-2xl p-3 items-center justify-between gap-2.5 z-40 shadow-2xl">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center font-bold text-sm shrink-0 shadow-inner">
+        CV
+      </div>
+      <div class="min-w-0">
+        <div class="flex items-center gap-1.5">
+          <span id="inapp-alarm-badge" class="text-[10px] font-bold uppercase tracking-wider text-amber-300">🔔 TỚI GIỜ HẸN</span>
+          <span class="text-[10px] text-slate-400">• MY-TAG</span>
+        </div>
+        <div id="inapp-alarm-title" class="text-xs sm:text-sm font-semibold truncate text-white">Nội dung công việc</div>
+        <div id="inapp-alarm-meta" class="text-[11px] text-slate-300 truncate">Công trình • Giờ hẹn</div>
+      </div>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
-      <button type="button" id="inapp-alarm-done-btn" class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-xs transition">
+      <button type="button" id="inapp-alarm-done-btn" class="bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition">
         ✓ Xong
       </button>
-      <button type="button" onclick="dismissInAppAlarm()" class="bg-white/15 hover:bg-white/25 text-white text-xs px-2.5 py-1.5 rounded-xl transition">
+      <button type="button" onclick="dismissInAppAlarm()" class="bg-white/10 hover:bg-white/20 active:scale-95 text-slate-200 text-xs px-2.5 py-1.5 rounded-xl transition">
         Đóng
       </button>
     </div>
@@ -132,13 +140,13 @@
       <div id="chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-3 min-h-0">
         <div class="bg-white border border-gray-200 rounded-2xl rounded-tl-sm p-3.5 text-sm shadow-2xs max-w-[92%]">
           <div class="flex items-center justify-between gap-2 mb-1">
-            <p class="font-semibold text-gray-900">Phiên bản 2.1.1 — Vá lỗi tự hoàn thành & khóa đồng bộ</p>
-            <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">✓ Safe Sync</span>
+            <p class="font-semibold text-gray-900">Phiên bản 2.1.2 — Thẻ nhắc kiểu App & Cài màn hình chính</p>
+            <span class="text-[10px] font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">📱 App Card</span>
           </div>
           <ul class="text-xs text-gray-600 space-y-1 list-disc pl-4">
-            <li><strong>Chạm thông báo không tự đánh dấu xong:</strong> Chỉ khi bấm nút <strong>✓ Xong</strong> thì công việc mới hoàn thành.</li>
-            <li><strong>Khóa chống ghi đè Firebase:</strong> Dữ liệu mới luôn được bảo vệ theo số phiên bản tăng dần (`revision`), không bị tab cũ đè mất.</li>
-            <li><strong>Khôi phục nhanh việc bị đánh dấu nhầm:</strong> Vào tab <strong>Sổ việc</strong> (tích <em>Hiện việc đã xong</em>) hoặc tab <strong>Tổng hợp</strong> để bấm <strong>↺ Hoàn tác</strong>.</li>
+            <li><strong>Thẻ nhắc kiểu ứng dụng:</strong> Khi tới giờ hẹn hoặc nhắc sớm 15p/30p, hiện thẻ nổi kèm icon <strong>CV</strong>, chuông báo, rung nhẹ (nếu thiết bị hỗ trợ) và nút <strong>✓ Xong</strong>.</li>
+            <li><strong>Cài như app điện thoại:</strong> Trên trình duyệt điện thoại, chọn <em>Thêm vào Màn hình chính</em> để mở toàn màn hình không thanh địa chỉ.</li>
+            <li><strong>Không tự động đánh dấu xong khi chạm nhầm:</strong> Chỉ khi bấm nút <strong>✓ Xong</strong> thì công việc mới hoàn thành.</li>
           </ul>
           <p class="text-[11px] text-gray-400 mt-2">Ví dụ: <em>"14h đặt xe ship hàng nhắc trước 15 phút; 9h30 sáng mai họp Công trình 1 báo trước 30p"</em></p>
         </div>
@@ -395,9 +403,9 @@
       <div class="bg-white border border-gray-200 rounded-2xl p-4 space-y-2 text-xs text-gray-600">
         <div class="flex items-center justify-between">
           <h3 class="font-semibold text-sm text-gray-900">Thông tin phiên bản</h3>
-          <span class="font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">v2.1.1</span>
+          <span class="font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">v2.1.2</span>
         </div>
-        <p><strong>v2.1.1:</strong> Sửa lỗi chạm vào thông báo tự động đánh dấu hoàn thành toàn bộ công việc; bổ sung cơ chế khóa phiên bản đồng bộ Firebase (`revision` + `clientId`) và nút khôi phục nhanh việc bị đánh dấu nhầm.</p>
+        <p><strong>v2.1.2:</strong> Nâng cấp thẻ nhắc nổi phong cách ứng dụng (heads-up card), rung/chuông báo và giữ nguyên cơ chế an toàn đồng bộ.</p>
       </div>
     </div>
 
@@ -512,10 +520,10 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
-    const APP_VERSION = '2.1.1';
-    const STORAGE_KEY = 'congtrinh_chat_tasks_v211';
-    const NOTIFIED_STORAGE_KEY = 'congtrinh_notified_alarms_v211';
-    const CLIENT_ID_KEY = 'congtrinh_client_id_v211';
+    const APP_VERSION = '2.1.2';
+    const STORAGE_KEY = 'congtrinh_chat_tasks_v212';
+    const NOTIFIED_STORAGE_KEY = 'congtrinh_notified_alarms_v212';
+    const CLIENT_ID_KEY = 'congtrinh_client_id_v212';
     const MAX_PRIORITY_TASKS = 3;
 
     const CLIENT_ID = (() => {
@@ -586,7 +594,6 @@
         return;
       }
 
-      // CHỈ đánh dấu xong khi người dùng bấm đúng nút action 'mark_done', KHÔNG tự động xong khi chạm thân thông báo
       const swCode = `
         self.addEventListener('install', (e) => self.skipWaiting());
         self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
@@ -671,19 +678,24 @@
       } else {
         showInAppAlarmBanner({
           id: '',
-          title: 'Kiểm tra chuông & thẻ thông báo nhắc việc',
+          title: 'Kiểm tra thẻ thông báo kiểu ứng dụng',
           projectId: state.projects[0].id,
           scheduledTime: nowTimeHHMM()
         }, 'BÁO THỬ HỆ THỐNG');
         if ('Notification' in window && Notification.permission === 'granted') {
-          new Notification('🔔 MY-TAG — Thông báo đang hoạt động', {
-            body: 'Khi tới giờ hẹn, thẻ nhắc sẽ hiện. Bấm nút ✓ Xong trên banner hoặc Sổ việc khi hoàn tất.'
+          new Notification('MY-TAG • Thông báo nhắc việc', {
+            body: 'Khi tới giờ hẹn, thẻ nhắc sẽ hiện. Bấm ✓ Xong khi hoàn tất.'
           });
         }
       }
     };
 
     function playGentleChime() {
+      try {
+        if (navigator.vibrate) {
+          navigator.vibrate([120, 70, 120]);
+        }
+      } catch (_) {}
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
@@ -746,7 +758,6 @@
       dismissInAppAlarm();
     };
 
-    // Khôi phục toàn bộ các việc bị đánh dấu Đã xong trong ngày hôm nay về Chưa xong
     window.reopenTasksDoneToday = function () {
       const nowISO = todayISO();
       let restored = 0;
@@ -769,7 +780,7 @@
     async function triggerTaskNotification(task, kindLabel, isManualTest = false) {
       const proj = getProject(task.projectId);
       const timePart = task.scheduledTime ? ` lúc ${task.scheduledTime}` : '';
-      const bodyText = `[${proj.name}] ${task.title}${timePart}\nChạm để mở app, hoặc bấm nút "✓ Xong" nếu đã hoàn tất.`;
+      const bodyText = `[${proj.name}] ${task.title}${timePart}`;
 
       playGentleChime();
       showInAppAlarmBanner(task, kindLabel);
@@ -789,10 +800,9 @@
 
       try {
         if (swRegistration && swRegistration.showNotification) {
-          await swRegistration.showNotification(`⏰ ${kindLabel}: ${task.title}`, options);
+          await swRegistration.showNotification(`${kindLabel}: ${task.title}`, options);
         } else {
-          // Chạm vào thông báo fallback chỉ focus vào cửa sổ app, KHÔNG tự đánh dấu hoàn thành
-          const n = new Notification(`⏰ ${kindLabel}: ${task.title}`, {
+          const n = new Notification(`${kindLabel}: ${task.title}`, {
             body: bodyText,
             tag: options.tag,
             requireInteraction: true
@@ -924,7 +934,6 @@
             return;
           }
 
-          // Bỏ qua echo từ chính thiết bị này
           if (remote.lastWriter === CLIENT_ID && Number(remote.revision || 0) <= Number(state.revision || 0)) {
             updateSyncBadge('Đã đồng bộ');
             return;
@@ -1080,6 +1089,7 @@
     function loadData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem('congtrinh_chat_tasks_v211')
           || localStorage.getItem('congtrinh_chat_tasks_v210')
           || localStorage.getItem('congtrinh_chat_tasks_v209')
           || localStorage.getItem('congtrinh_chat_tasks_v208')
