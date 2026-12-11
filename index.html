@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="MY-TAG" />
-  <title>Quản Lý Công Việc & Công Trình — v2.0.7</title>
+  <title>Quản Lý Công Việc & Công Trình — v2.0.8</title>
 
   <link id="dynamic-icon" rel="icon" type="image/svg+xml" />
   <link id="dynamic-apple-icon" rel="apple-touch-icon" />
@@ -93,7 +93,7 @@
       <div class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0">CV</div>
       <div class="flex items-center gap-1.5 min-w-0">
         <h1 id="header-title" class="font-bold text-sm sm:text-base tracking-tight truncate">CHAT THÊM VIỆC</h1>
-        <span class="text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200 px-1.5 py-0.5 rounded-md shrink-0">v2.0.7</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200 px-1.5 py-0.5 rounded-md shrink-0">v2.0.8</span>
       </div>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
@@ -112,15 +112,15 @@
       <div id="chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-3 min-h-0">
         <div class="bg-white border border-gray-200 rounded-2xl rounded-tl-sm p-3.5 text-sm shadow-2xs max-w-[92%]">
           <div class="flex items-center justify-between gap-2 mb-1">
-            <p class="font-semibold text-gray-900">Phiên bản 2.0.7 — Báo Cáo Ngày / Tuần / Tháng</p>
-            <span class="text-[10px] font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">📊 Period Report</span>
+            <p class="font-semibold text-gray-900">Phiên bản 2.0.8 — Tách Đánh Giá Công Việc / Dự Án</p>
+            <span class="text-[10px] font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">🎯 Work-Only Score</span>
           </div>
           <ul class="text-xs text-gray-600 space-y-1 list-disc pl-4">
-            <li><strong>Báo cáo theo kỳ:</strong> sang tab <em>Tổng hợp</em>, chọn <strong>Hôm nay / Tuần này / Tháng này</strong> để xem việc đã làm, việc tồn và điểm sao riêng từng kỳ.</li>
-            <li><strong>Ưu tiên làm ngay (tối đa 3 việc):</strong> bấm <strong>⭐</strong> trên công việc để ghim lên đầu; tối đa chỉ 3 việc ưu tiên cùng lúc.</li>
-            <li><strong>Sửa nhanh ngay tại Chat:</strong> bấm <strong>✏️ Sửa</strong> để chỉnh công trình hoặc mức độ gấp ngay lập tức.</li>
+            <li><strong>Chỉ chấm điểm công việc/dự án:</strong> mục <em>Việc cá nhân / Đời sống</em> (đi chợ, đám cưới, nhắc lịch...) không tính vào điểm/sao hiệu quả.</li>
+            <li><strong>Tùy chỉnh từng công trình:</strong> bật/tắt tính đánh giá ngay tại tab <em>Công trình</em>.</li>
+            <li><strong>Báo cáo theo kỳ:</strong> chuyển <strong>Hôm nay / Tuần này / Tháng này</strong> tại tab <em>Tổng hợp</em>.</li>
           </ul>
-          <p class="text-[11px] text-gray-400 mt-2">Ví dụ: <em>"Hôm nay bắt đầu vẽ file Công trình 1, 2 ngày nữa bàn giao; tối mai đi công viên"</em></p>
+          <p class="text-[11px] text-gray-400 mt-2">Ví dụ: <em>"Chiều nay đi chợ mua đồ; mai họp giao ban Công trình 1"</em></p>
         </div>
       </div>
 
@@ -223,18 +223,22 @@
     <!-- TAB 4: QUẢN LÝ CÔNG TRÌNH -->
     <div id="view-projects" class="hidden max-w-2xl mx-auto p-3.5 space-y-4 pb-8">
       <div class="bg-white border border-gray-200 rounded-2xl p-4 space-y-3 shadow-2xs">
-        <h2 class="font-semibold text-sm text-gray-900">Thêm công trình / dự án mới</h2>
+        <h2 class="font-semibold text-sm text-gray-900">Thêm công trình / dự án / hạng mục mới</h2>
         <div class="flex flex-col sm:flex-row gap-2">
-          <input id="new-project-name" type="text" placeholder="Nhập tên công trình (VD: Nhà anh Hùng, Xưởng Q12...)"
+          <input id="new-project-name" type="text" placeholder="Nhập tên công trình hoặc hạng mục..."
             onkeydown="if(event.key==='Enter') addProject()"
             class="flex-1 text-sm bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-blue-600" />
-          <div class="flex gap-2">
+          <div class="flex items-center gap-2">
             <input id="new-project-color" type="color" value="#2563EB" class="w-10 h-10 rounded-xl border border-gray-300 cursor-pointer p-1 bg-white" title="Chọn màu nhận diện" />
             <button onclick="addProject()" class="flex-1 sm:flex-initial bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition">
-              + Thêm công trình
+              + Thêm mới
             </button>
           </div>
         </div>
+        <label class="flex items-center gap-2 text-xs text-gray-700 cursor-pointer pt-0.5">
+          <input id="new-project-evaluable" type="checkbox" checked class="rounded accent-blue-600" />
+          <span>Tính vào đánh giá hiệu quả công việc / dự án (bỏ chọn nếu là việc cá nhân / đời sống)</span>
+        </label>
       </div>
 
       <div class="space-y-2.5" id="projects-list-container"></div>
@@ -256,12 +260,12 @@
         </div>
       </div>
 
-      <!-- KHỐI ĐÁNH GIÁ HIỆU QUẢ CÁ NHÂN TỰ ĐỘNG THEO KỲ -->
+      <!-- KHỐI ĐÁNH GIÁ HIỆU QUẢ CHỈ DÀNH CHO CÔNG VIỆC / DỰ ÁN -->
       <div class="bg-white border border-blue-200 rounded-2xl p-4 space-y-3.5 shadow-2xs">
         <div class="flex items-start justify-between gap-2">
           <div>
             <div class="text-[11px] font-semibold uppercase tracking-wide text-blue-600">
-              Hiệu quả thực hiện — <span id="eval-period-title">Hôm nay</span>
+              Hiệu quả công việc / dự án — <span id="eval-period-title">Hôm nay</span>
             </div>
             <div class="flex items-center gap-2 mt-1">
               <span id="eval-stars-text" class="text-lg font-bold text-amber-500">5.0 ⭐</span>
@@ -269,7 +273,7 @@
             </div>
           </div>
           <div class="text-right">
-            <div class="text-[11px] text-gray-500">Điểm kỳ này</div>
+            <div class="text-[11px] text-gray-500">Điểm công việc</div>
             <div id="eval-total-score" class="text-xl font-bold text-gray-900">100/100</div>
           </div>
         </div>
@@ -296,7 +300,7 @@
         <div id="eval-feedback-list" class="space-y-1 text-xs text-gray-700"></div>
 
         <div class="flex items-center justify-between pt-1 border-t border-gray-100">
-          <span class="text-[11px] text-gray-400">Chốt điểm kỳ này vào lịch sử</span>
+          <span class="text-[11px] text-gray-400">Chốt điểm công việc/dự án kỳ này</span>
           <button type="button" onclick="savePerformanceSnapshot()" class="text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-xl transition">
             Lưu kỳ đánh giá
           </button>
@@ -321,18 +325,18 @@
         </div>
       </div>
 
-      <!-- DANH SÁCH CÔNG VIỆC ĐÃ THỰC HIỆN & ĐANG LÀM TRONG KỲ -->
+      <!-- DANH SÁCH CÔNG VIỆC & NHẮC LỊCH TRONG KỲ -->
       <div class="bg-white border border-gray-200 rounded-2xl p-4 space-y-2.5 shadow-2xs">
         <div class="flex items-center justify-between">
-          <h3 class="font-semibold text-sm">Công việc trong kỳ (<span id="period-tasks-count">0</span>)</h3>
-          <span class="text-[11px] text-gray-400">Ưu tiên việc đã hoàn thành</span>
+          <h3 class="font-semibold text-sm">Danh sách việc trong kỳ (<span id="period-tasks-count">0</span>)</h3>
+          <span class="text-[11px] text-gray-400">Tự loại mục không đánh giá khỏi điểm</span>
         </div>
         <div id="period-tasks-list" class="space-y-2 max-h-72 overflow-y-auto pr-0.5"></div>
       </div>
 
-      <!-- THỐNG KÊ THEO TỪNG CÔNG TRÌNH TRONG KỲ -->
+      <!-- THỐNG KÊ THEO TỪNG CÔNG TRÌNH / HẠNG MỤC TRONG KỲ -->
       <div class="bg-white border border-gray-200 rounded-2xl p-4 space-y-3">
-        <h3 class="font-semibold text-sm">Thống kê theo công trình (<span id="proj-stat-period-label">Hôm nay</span>)</h3>
+        <h3 class="font-semibold text-sm">Thống kê theo công trình / hạng mục (<span id="proj-stat-period-label">Hôm nay</span>)</h3>
         <div id="summary-by-project" class="space-y-2.5"></div>
       </div>
 
@@ -351,9 +355,9 @@
       <div class="bg-white border border-gray-200 rounded-2xl p-4 space-y-2 text-xs text-gray-600">
         <div class="flex items-center justify-between">
           <h3 class="font-semibold text-sm text-gray-900">Thông tin phiên bản</h3>
-          <span class="font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">v2.0.7</span>
+          <span class="font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">v2.0.8</span>
         </div>
-        <p><strong>v2.0.7:</strong> Bổ sung báo cáo chi tiết việc đã thực hiện, hiệu quả và xếp hạng sao theo <strong>Hôm nay / Tuần này / Tháng này</strong>.</p>
+        <p><strong>v2.0.8:</strong> Tách riêng đánh giá hiệu quả chỉ cho hạng mục công việc/dự án; loại việc cá nhân/đời sống khỏi tính điểm.</p>
       </div>
     </div>
 
@@ -381,17 +385,21 @@
   <!-- MODAL SỬA CÔNG TRÌNH -->
   <div id="edit-project-modal" class="fixed inset-0 z-50 bg-black/40 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-xl">
-      <h3 class="font-semibold text-base">Chỉnh sửa công trình</h3>
+      <h3 class="font-semibold text-base">Chỉnh sửa công trình / hạng mục</h3>
       <input type="hidden" id="edit-proj-id" />
       <div class="space-y-3">
         <div>
-          <label class="block text-xs font-medium text-gray-600 mb-1">Tên công trình</label>
+          <label class="block text-xs font-medium text-gray-600 mb-1">Tên công trình / hạng mục</label>
           <input id="edit-proj-name" type="text" class="w-full text-sm border border-gray-300 rounded-xl px-3 py-2 focus:outline-none focus:border-blue-600" />
         </div>
         <div>
           <label class="block text-xs font-medium text-gray-600 mb-1">Màu nhận diện</label>
           <input id="edit-proj-color" type="color" class="w-full h-10 rounded-xl border border-gray-300 cursor-pointer p-1" />
         </div>
+        <label class="flex items-center gap-2 text-xs font-medium text-gray-700 bg-gray-50 border border-gray-200 rounded-xl px-3 py-2.5 cursor-pointer">
+          <input id="edit-proj-evaluable" type="checkbox" class="rounded accent-blue-600" />
+          <span>Tính vào đánh giá hiệu quả công việc / dự án</span>
+        </label>
       </div>
       <div class="flex justify-end gap-2 pt-1">
         <button onclick="closeEditProjectModal()" class="text-xs px-4 py-2 rounded-xl border border-gray-300">Hủy</button>
@@ -412,7 +420,7 @@
         </div>
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block text-xs font-medium text-gray-600 mb-1">Công trình</label>
+            <label class="block text-xs font-medium text-gray-600 mb-1">Công trình / hạng mục</label>
             <select id="edit-task-project" class="w-full text-xs border border-gray-300 rounded-xl px-2.5 py-2 bg-white"></select>
           </div>
           <div>
@@ -450,8 +458,8 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
-    const APP_VERSION = '2.0.7';
-    const STORAGE_KEY = 'congtrinh_chat_tasks_v207';
+    const APP_VERSION = '2.0.8';
+    const STORAGE_KEY = 'congtrinh_chat_tasks_v208';
     const MAX_PRIORITY_TASKS = 3;
 
     const FIREBASE_CONFIG = {
@@ -466,14 +474,17 @@
 
     const SYNC_ROOM_ID = "my_tag_96771_room";
 
+    const DEFAULT_PROJECTS = [
+      { id: 'p_chung', name: 'Việc chung / Văn phòng', color: '#475569', evaluable: true },
+      { id: 'p_ct1', name: 'Công trình 1', color: '#2563EB', evaluable: true },
+      { id: 'p_ct2', name: 'Công trình 2', color: '#059669', evaluable: true },
+      { id: 'p_canhan', name: 'Việc cá nhân / Đời sống', color: '#8B5CF6', evaluable: false }
+    ];
+
     let state = {
       version: APP_VERSION,
       updatedAt: 0,
-      projects: [
-        { id: 'p_chung', name: 'Việc chung / Văn phòng', color: '#475569' },
-        { id: 'p_ct1', name: 'Công trình 1', color: '#2563EB' },
-        { id: 'p_ct2', name: 'Công trình 2', color: '#059669' }
-      ],
+      projects: DEFAULT_PROJECTS.map(p => ({ ...p })),
       tasks: [],
       chatLogs: [],
       reviewLogs: []
@@ -487,6 +498,23 @@
     let reportPeriod = 'DAY'; // 'DAY' | 'WEEK' | 'MONTH'
     let dbRef = null;
     let isRemoteUpdating = false;
+
+    function normalizeProjectsList(rawProjects) {
+      const list = Array.isArray(rawProjects) && rawProjects.length > 0
+        ? rawProjects.map(p => ({
+            ...p,
+            evaluable: p.evaluable === undefined ? true : Boolean(p.evaluable)
+          }))
+        : DEFAULT_PROJECTS.map(p => ({ ...p }));
+
+      const hasPersonalCategory = list.some(
+        p => p.id === 'p_canhan' || /cá nhân|đời sống|gia đình/i.test(p.name || '')
+      );
+      if (!hasPersonalCategory) {
+        list.push({ id: 'p_canhan', name: 'Việc cá nhân / Đời sống', color: '#8B5CF6', evaluable: false });
+      }
+      return list;
+    }
 
     function updateSyncBadge(label) {
       const badge = document.getElementById('sync-status');
@@ -520,7 +548,7 @@
             state = {
               ...state,
               ...remote,
-              projects: remote.projects,
+              projects: normalizeProjectsList(remote.projects),
               tasks: Array.isArray(remote.tasks) ? remote.tasks : [],
               chatLogs: Array.isArray(remote.chatLogs) ? remote.chatLogs : [],
               reviewLogs: Array.isArray(remote.reviewLogs) ? remote.reviewLogs : [],
@@ -594,7 +622,7 @@
       const now = new Date();
       const nowISO = toISODate(now);
       if (periodKey === 'WEEK') {
-        const dayOfWeek = now.getDay(); // 0 = CN, 1 = T2...
+        const dayOfWeek = now.getDay();
         const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
         const startISO = addDaysISO(nowISO, diffToMonday);
         const endISO = addDaysISO(startISO, 6);
@@ -635,7 +663,6 @@
         if (inRange(t.completedAt)) return true;
         if (inRange(t.scheduledDate)) return true;
         if (inRange(t.deadlineDate)) return true;
-        // Việc chưa xong nhưng đã quá hạn/quá ngày lịch làm tính vào kỳ hiện tại để rà soát
         if (!t.done && range.key === 'DAY' && ((t.deadlineDate && t.deadlineDate < nowISO) || (t.scheduledDate && t.scheduledDate < nowISO))) {
           return true;
         }
@@ -657,6 +684,7 @@
     function loadData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem('congtrinh_chat_tasks_v207')
           || localStorage.getItem('congtrinh_chat_tasks_v206')
           || localStorage.getItem('congtrinh_chat_tasks_v205')
           || localStorage.getItem('congtrinh_chat_tasks_v204')
@@ -671,7 +699,7 @@
           const hasAnyTasks = Array.isArray(parsed.tasks) && parsed.tasks.length > 0;
           const hasAnyLogs = Array.isArray(parsed.chatLogs) && parsed.chatLogs.length > 0;
           if (parsedUpdated > 0 || hasAnyTasks || hasAnyLogs) {
-            if (Array.isArray(parsed.projects) && parsed.projects.length > 0) state.projects = parsed.projects;
+            state.projects = normalizeProjectsList(parsed.projects);
             if (Array.isArray(parsed.tasks)) {
               state.tasks = parsed.tasks.map(t => ({
                 ...t,
@@ -707,9 +735,17 @@
       if (markModified) pushToCloud();
     }
 
-    // ==================== HỆ THỐNG ĐÁNH GIÁ HIỆU QUẢ CÁ NHÂN THEO KỲ ====================
+    // ==================== HỆ THỐNG ĐÁNH GIÁ HIỆU QUẢ CHỈ DÀNH CHO CÔNG VIỆC / DỰ ÁN ====================
+    function isTaskEvaluable(task) {
+      const proj = getProject(task.projectId);
+      return Boolean(proj && proj.evaluable !== false);
+    }
+
     function calculatePersonalEvaluation(subsetTasks = null) {
-      const tasks = Array.isArray(subsetTasks) ? subsetTasks : (state.tasks || []);
+      const allTasksInScope = Array.isArray(subsetTasks) ? subsetTasks : (state.tasks || []);
+      const tasks = allTasksInScope.filter(isTaskEvaluable);
+      const excludedCount = allTasksInScope.length - tasks.length;
+
       if (tasks.length === 0) {
         return {
           totalScore: 100,
@@ -723,7 +759,12 @@
           lateOrOverdueCount: 0,
           doneCount: 0,
           totalCount: 0,
-          feedback: ['Chưa có công việc trong kỳ này — khởi điểm 5.0 ⭐.']
+          excludedCount,
+          feedback: [
+            excludedCount > 0
+              ? `• Đã tách ${excludedCount} việc cá nhân/đời sống không tính điểm; chưa có đầu mục công việc/dự án cần chấm trong kỳ.`
+              : '• Chưa có công việc hoặc dự án nào trong kỳ này — khởi điểm 5.0 ⭐.'
+          ]
         };
       }
 
@@ -809,12 +850,12 @@
 
       const feedback = [];
       if (lateOrOverdueCount === 0) {
-        feedback.push('• Đúng hạn tốt: không có việc trễ hạn hoặc quá hạn trong kỳ.');
+        feedback.push('• Đúng hạn tốt: không có việc công việc/dự án trễ hạn hoặc quá hạn.');
       } else {
-        feedback.push(`• Hạn chót: có ${lateOrOverdueCount} việc trễ hạn hoặc đã quá hạn.`);
+        feedback.push(`• Hạn chót: có ${lateOrOverdueCount} việc công việc/dự án trễ hạn hoặc quá hạn.`);
       }
       if (postponeCountTotal === 0) {
-        feedback.push('• Giữ cam kết tốt: không dời deadline lần nào.');
+        feedback.push('• Giữ cam kết tốt: không dời deadline công việc/dự án lần nào.');
       } else {
         feedback.push(`• Dời hạn ${postponeCountTotal} lần: cần ước lượng sát thời gian hơn.`);
       }
@@ -822,6 +863,9 @@
         feedback.push(`• Kỷ luật lịch làm: còn ${overdueScheduledOpen} việc quá ngày làm chưa xử lý.`);
       } else {
         feedback.push('• Kỷ luật thực hiện tốt: bám sát lịch làm việc.');
+      }
+      if (excludedCount > 0) {
+        feedback.push(`• Đã loại ${excludedCount} đầu mục không đánh giá (cá nhân/nhắc lịch) khỏi phép tính điểm.`);
       }
 
       return {
@@ -836,6 +880,7 @@
         lateOrOverdueCount,
         doneCount,
         totalCount: tasks.length,
+        excludedCount,
         feedback
       };
     }
@@ -961,7 +1006,7 @@
 
       const knownHints = [
         ...state.projects.map(p => stripToneAndNormalize(p.name)),
-        'cong trinh', 'gap', 'lam sau', 'hom nay', 'ngay mai', 'ban giao', 'han chot'
+        'cong trinh', 'gap', 'lam sau', 'hom nay', 'ngay mai', 'ban giao', 'han chot', 'di cho', 'dam cuoi'
       ];
 
       let best = alts[0];
@@ -1053,6 +1098,11 @@
       return toISODate(new Date(year, month - 1, day));
     }
 
+    function detectPersonalProjectId() {
+      const pMatch = state.projects.find(p => p.id === 'p_canhan' || p.evaluable === false);
+      return pMatch ? pMatch.id : state.projects[0].id;
+    }
+
     function parseSingleTask(rawText) {
       const lower = rawText.toLowerCase();
       const normLower = stripToneAndNormalize(rawText);
@@ -1073,7 +1123,14 @@
           lower.includes(p.name.toLowerCase()) ||
           (p.name.length >= 3 && normLower.includes(stripToneAndNormalize(p.name)))
         );
-        if (matched) projectId = matched.id;
+        if (matched) {
+          projectId = matched.id;
+        } else if (
+          /(đi chợ|đám cưới|cưới hỏi|sinh nhật|đám giỗ|giỗ|khám bệnh|đi chơi|cà phê|nhắc lịch|cá nhân|gia đình)/i.test(lower) ||
+          /\bdi cho\b|\bdam cuoi\b|\bsinh nhat\b|\bkham benh\b|\bdi choi\b|\bnhac lich\b/.test(normLower)
+        ) {
+          projectId = detectPersonalProjectId();
+        }
       }
 
       let timeHint = '';
@@ -1127,7 +1184,7 @@
       const sel = document.getElementById('chat-project-select');
       const cur = sel.value;
       sel.innerHTML = `<option value="AUTO">🤖 Tự nhận công trình</option>` +
-        state.projects.map(p => `<option value="${escapeHTML(p.id)}">🏗️ ${escapeHTML(p.name)}</option>`).join('');
+        state.projects.map(p => `<option value="${escapeHTML(p.id)}">${p.evaluable === false ? '🌿' : '🏗️'} ${escapeHTML(p.name)}</option>`).join('');
       if (cur && (cur === 'AUTO' || state.projects.some(p => String(p.id) === String(cur)))) sel.value = cur;
     }
 
@@ -1156,6 +1213,9 @@
         const badges = rawItems.map(it => {
           const liveTask = it.id ? (state.tasks.find(t => t.id === it.id) || it) : it;
           const proj = getProject(liveTask.projectId);
+          const noScoreBadge = proj.evaluable === false
+            ? `<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200">Không chấm điểm</span>`
+            : '';
           const priBadge = liveTask.priorityNow
             ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300">⭐ Ưu tiên</span>`
             : '';
@@ -1174,6 +1234,7 @@
                 <div class="font-medium text-gray-900 break-words">• ${escapeHTML(liveTask.title)}</div>
                 <div class="flex flex-wrap items-center gap-1">
                   <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded text-white" style="background:${proj.color}">${escapeHTML(proj.name)}</span>
+                  ${noScoreBadge}
                   ${priBadge}
                   ${urgTag}
                   <span class="text-[10px] text-gray-500">📅 ${formatVNDate(liveTask.scheduledDate)}${liveTask.deadlineDate ? ` • ⏰ ${formatVNDate(liveTask.deadlineDate)}` : ''}</span>
@@ -1321,7 +1382,7 @@
       document.getElementById('edit-task-deadline').value = t.deadlineDate || '';
       document.getElementById('edit-task-priority').checked = Boolean(t.priorityNow);
       const sel = document.getElementById('edit-task-project');
-      sel.innerHTML = state.projects.map(p => `<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)}</option>`).join('');
+      sel.innerHTML = state.projects.map(p => `<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)}${p.evaluable === false ? ' (Không chấm điểm)' : ''}</option>`).join('');
       sel.value = t.projectId;
       const m = document.getElementById('edit-task-modal');
       m.classList.remove('hidden');
@@ -1419,6 +1480,9 @@
       container.innerHTML = list.map(t => {
         const proj = getProject(t.projectId);
         const isPri = !t.done && Boolean(t.priorityNow);
+        const noScoreTag = proj.evaluable === false
+          ? `<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200">Không chấm điểm</span>`
+          : '';
         const priBadge = isPri
           ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">⭐ Ưu tiên làm ngay</span>`
           : '';
@@ -1427,7 +1491,7 @@
           : t.urgency === 'later'
             ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">⏳ Làm sau</span>`
             : '';
-        const postBadge = Number(t.postponeCount || 0) > 0
+        const postBadge = Number(t.postponeCount || 0) > 0 && proj.evaluable !== false
           ? `<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-orange-50 text-orange-700 border border-orange-200">Dời hạn ${t.postponeCount}x</span>`
           : '';
         return `
@@ -1437,6 +1501,7 @@
               <div class="text-sm font-medium ${t.done ? 'line-through text-gray-400' : 'text-gray-900'}">${escapeHTML(t.title)}</div>
               <div class="flex flex-wrap items-center gap-1.5 mt-1.5 text-[11px] text-gray-500">
                 <button type="button" onclick="setProjectFilter('${escapeHTML(proj.id)}')" class="font-semibold hover:underline" style="color:${escapeHTML(proj.color)}">#${escapeHTML(proj.name)}</button>
+                ${noScoreTag}
                 ${priBadge}
                 ${urgBadge}
                 ${postBadge}
@@ -1478,10 +1543,12 @@
     window.addProject = function () {
       const inp = document.getElementById('new-project-name');
       const col = document.getElementById('new-project-color').value;
+      const evaluable = document.getElementById('new-project-evaluable').checked;
       const name = inp.value.trim();
       if (!name) return;
-      state.projects.push({ id: 'p_' + Date.now(), name, color: col });
+      state.projects.push({ id: 'p_' + Date.now(), name, color: col, evaluable });
       inp.value = '';
+      document.getElementById('new-project-evaluable').checked = true;
       saveData(true);
       refreshAllViews();
     };
@@ -1492,6 +1559,7 @@
       document.getElementById('edit-proj-id').value = p.id;
       document.getElementById('edit-proj-name').value = p.name;
       document.getElementById('edit-proj-color').value = p.color || '#2563EB';
+      document.getElementById('edit-proj-evaluable').checked = p.evaluable !== false;
       const m = document.getElementById('edit-project-modal');
       m.classList.remove('hidden');
       m.classList.add('flex');
@@ -1509,13 +1577,14 @@
       if (!p) return;
       p.name = document.getElementById('edit-proj-name').value.trim() || p.name;
       p.color = document.getElementById('edit-proj-color').value;
+      p.evaluable = document.getElementById('edit-proj-evaluable').checked;
       saveData(true);
       closeEditProjectModal();
       refreshAllViews();
     };
 
     window.deleteProject = function (id) {
-      if (state.projects.length <= 1) return alert('Cần giữ lại ít nhất 1 công trình.');
+      if (state.projects.length <= 1) return alert('Cần giữ lại ít nhất 1 công trình hoặc hạng mục.');
       const fallbackId = state.projects.find(p => String(p.id) !== String(id)).id;
       state.tasks.forEach(t => { if (String(t.projectId) === String(id)) t.projectId = fallbackId; });
       state.projects = state.projects.filter(p => String(p.id) !== String(id));
@@ -1528,12 +1597,18 @@
       const box = document.getElementById('projects-list-container');
       box.innerHTML = state.projects.map(p => {
         const cnt = state.tasks.filter(t => String(t.projectId) === String(p.id) && !t.done).length;
+        const evalChip = p.evaluable !== false
+          ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Có tính điểm</span>`
+          : `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-200">Không tính điểm</span>`;
         return `
           <div class="bg-white border border-gray-200 rounded-2xl p-3.5 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
               <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background:${escapeHTML(p.color)}"></span>
-              <div class="truncate">
-                <div class="text-sm font-semibold text-gray-900 truncate">${escapeHTML(p.name)}</div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-sm font-semibold text-gray-900 truncate">${escapeHTML(p.name)}</span>
+                  ${evalChip}
+                </div>
                 <div class="text-[11px] text-gray-500">${cnt} việc đang làm</div>
               </div>
             </div>
@@ -1565,7 +1640,7 @@
       document.getElementById('eval-discipline-score').textContent = `${ev.disciplineScore}/30`;
 
       document.getElementById('eval-metrics-line').textContent =
-        `Hoàn thành: ${ev.doneCount}/${ev.totalCount} việc • Trễ/quá hạn: ${ev.lateOrOverdueCount} • Dời hạn: ${ev.postponeCountTotal}x`;
+        `Công việc/dự án xong: ${ev.doneCount}/${ev.totalCount} • Trễ/quá hạn: ${ev.lateOrOverdueCount} • Dời hạn: ${ev.postponeCountTotal}x${ev.excludedCount > 0 ? ` • Bỏ qua ${ev.excludedCount} việc cá nhân` : ''}`;
 
       document.getElementById('eval-feedback-list').innerHTML = ev.feedback
         .map(line => `<div class="text-xs text-gray-700">${escapeHTML(line)}</div>`)
@@ -1584,11 +1659,11 @@
         : '';
 
       const urgentOrOpen = periodTasks.filter(t => !t.done && (t.urgency === 'urgent' || t.priorityNow || (t.deadlineDate && t.deadlineDate < todayISO()))).length;
+      const allDoneInPeriod = periodTasks.filter(t => t.done).length;
       document.getElementById('sum-period-total').textContent = periodTasks.length;
-      document.getElementById('sum-done').textContent = ev.doneCount;
+      document.getElementById('sum-done').textContent = allDoneInPeriod;
       document.getElementById('sum-urgent').textContent = urgentOrOpen;
 
-      // Danh sách việc trong kỳ (đã xong đưa lên trước để dễ nhìn kết quả thực hiện)
       const sortedPeriodTasks = [...periodTasks].sort((a, b) => Number(b.done) - Number(a.done));
       document.getElementById('period-tasks-count').textContent = `${sortedPeriodTasks.length} việc`;
       const periodListEl = document.getElementById('period-tasks-list');
@@ -1597,6 +1672,9 @@
       } else {
         periodListEl.innerHTML = sortedPeriodTasks.map(t => {
           const p = getProject(t.projectId);
+          const noScoreBadge = p.evaluable === false
+            ? `<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200">Không chấm điểm</span>`
+            : '';
           const statusChip = t.done
             ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">✓ Đã xong${t.completedAt ? ` (${formatVNDate(t.completedAt)})` : ''}</span>`
             : `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Đang làm</span>`;
@@ -1604,7 +1682,11 @@
             <div class="p-2.5 rounded-xl bg-gray-50 border border-gray-100 flex items-start justify-between gap-2 text-xs">
               <div class="min-w-0">
                 <div class="font-medium ${t.done ? 'text-gray-800' : 'text-gray-900'} break-words">${escapeHTML(t.title)}</div>
-                <div class="text-[11px] text-gray-500 mt-0.5">${escapeHTML(p.name)}${t.deadlineDate ? ` • Hạn ${formatVNDate(t.deadlineDate)}` : ''}</div>
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-gray-500 mt-0.5">
+                  <span>${escapeHTML(p.name)}</span>
+                  ${noScoreBadge}
+                  ${t.deadlineDate ? `<span>• Hạn ${formatVNDate(t.deadlineDate)}</span>` : ''}
+                </div>
               </div>
               <div class="shrink-0">${statusChip}</div>
             </div>
@@ -1616,9 +1698,15 @@
         const pTasks = periodTasks.filter(t => String(t.projectId) === String(p.id));
         const total = pTasks.length;
         const pDone = pTasks.filter(t => t.done).length;
-        return `<div class="flex items-center justify-between text-xs py-1.5 border-b border-gray-100 last:border-0">
-          <span class="font-medium text-gray-800">${escapeHTML(p.name)}</span>
-          <span class="text-gray-500">Xong ${pDone}/${total}</span>
+        const modeTag = p.evaluable === false
+          ? `<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-purple-50 text-purple-700">Không chấm điểm</span>`
+          : `<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-blue-50 text-blue-700">Có chấm điểm</span>`;
+        return `<div class="flex items-center justify-between gap-2 text-xs py-1.5 border-b border-gray-100 last:border-0">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="font-medium text-gray-800 truncate">${escapeHTML(p.name)}</span>
+            ${modeTag}
+          </div>
+          <span class="text-gray-500 shrink-0">Xong ${pDone}/${total}</span>
         </div>`;
       }).join('');
     }
@@ -1646,12 +1734,14 @@
         const statusStyle = t.done
           ? 'background:#DCFCE7;color:#166534;font-weight:bold;'
           : (t.priorityNow ? 'background:#FEF08A;color:#854D0E;font-weight:bold;' : 'background:#EFF6FF;color:#1D4ED8;');
+        const evalText = p.evaluable === false ? 'Không chấm điểm' : 'Có chấm điểm';
 
         return `
           <tr style="background:${rowBg};">
             <td style="border:1px solid #CBD5E1;padding:8px;text-align:center;">${idx + 1}</td>
             <td style="border:1px solid #CBD5E1;padding:8px;font-weight:600;color:#0F172A;">${escapeHTML(p.name)}</td>
             <td style="border:1px solid #CBD5E1;padding:8px;color:#1E293B;">${escapeHTML(t.title)}</td>
+            <td style="border:1px solid #CBD5E1;padding:8px;text-align:center;font-size:11px;">${evalText}</td>
             <td style="border:1px solid #CBD5E1;padding:8px;text-align:center;${urgStyle(t.urgency)}">${urgLabel(t.urgency)}</td>
             <td style="border:1px solid #CBD5E1;padding:8px;text-align:center;">${escapeHTML(t.scheduledDate || '')}</td>
             <td style="border:1px solid #CBD5E1;padding:8px;text-align:center;color:#B91C1C;font-weight:600;">${escapeHTML(t.deadlineDate || '-')}</td>
@@ -1675,14 +1765,14 @@
         <body>
           <table>
             <tr>
-              <td colspan="8" style="background:#1D4ED8;color:#FFFFFF;font-size:16px;font-weight:bold;padding:12px;text-align:center;">
-                BÁO CÁO HIỆU QUẢ CÔNG VIỆC — ${escapeHTML(range.label.toUpperCase())}
+              <td colspan="9" style="background:#1D4ED8;color:#FFFFFF;font-size:16px;font-weight:bold;padding:12px;text-align:center;">
+                BÁO CÁO HIỆU QUẢ CÔNG VIỆC / DỰ ÁN — ${escapeHTML(range.label.toUpperCase())}
               </td>
             </tr>
             <tr>
-              <td colspan="8" style="background:#EFF6FF;color:#1E3A8A;font-size:11px;padding:8px;border:1px solid #BFDBFE;">
-                <b>Xếp hạng:</b> ${ev.stars.toFixed(1)} Sao (${ev.totalScore}/100 điểm — ${escapeHTML(ev.rankLabel)}) &nbsp;|&nbsp;
-                <b>Việc trong kỳ:</b> ${totalTasks} &nbsp;|&nbsp;
+              <td colspan="9" style="background:#EFF6FF;color:#1E3A8A;font-size:11px;padding:8px;border:1px solid #BFDBFE;">
+                <b>Điểm công việc/dự án:</b> ${ev.stars.toFixed(1)} Sao (${ev.totalScore}/100 điểm — ${escapeHTML(ev.rankLabel)}) &nbsp;|&nbsp;
+                <b>Tổng việc trong kỳ:</b> ${totalTasks} &nbsp;|&nbsp;
                 <b>Đang làm:</b> ${openTasks} &nbsp;|&nbsp;
                 <b>Đã xong:</b> ${doneTasks} &nbsp;|&nbsp;
                 <b>⭐ Ưu tiên:</b> ${priTasks}/${MAX_PRIORITY_TASKS}
@@ -1690,15 +1780,16 @@
             </tr>
             <tr style="background:#0F172A;color:#FFFFFF;font-size:12px;">
               <th style="border:1px solid #334155;padding:9px;width:48px;">STT</th>
-              <th style="border:1px solid #334155;padding:9px;width:180px;">Công trình</th>
-              <th style="border:1px solid #334155;padding:9px;width:320px;">Nội dung công việc</th>
-              <th style="border:1px solid #334155;padding:9px;width:100px;">Mức độ</th>
+              <th style="border:1px solid #334155;padding:9px;width:180px;">Công trình / Hạng mục</th>
+              <th style="border:1px solid #334155;padding:9px;width:300px;">Nội dung công việc</th>
+              <th style="border:1px solid #334155;padding:9px;width:115px;">Phân loại điểm</th>
+              <th style="border:1px solid #334155;padding:9px;width:95px;">Mức độ</th>
               <th style="border:1px solid #334155;padding:9px;width:105px;">Ngày làm</th>
               <th style="border:1px solid #334155;padding:9px;width:105px;">Hạn chót</th>
-              <th style="border:1px solid #334155;padding:9px;width:85px;">Dời hạn</th>
-              <th style="border:1px solid #334155;padding:9px;width:140px;">Trạng thái</th>
+              <th style="border:1px solid #334155;padding:9px;width:80px;">Dời hạn</th>
+              <th style="border:1px solid #334155;padding:9px;width:135px;">Trạng thái</th>
             </tr>
-            ${rowsHTML || `<tr><td colspan="8" style="border:1px solid #CBD5E1;padding:14px;text-align:center;color:#64748B;">Không có dữ liệu công việc trong kỳ này</td></tr>`}
+            ${rowsHTML || `<tr><td colspan="9" style="border:1px solid #CBD5E1;padding:14px;text-align:center;color:#64748B;">Không có dữ liệu công việc trong kỳ này</td></tr>`}
           </table>
         </body>
         </html>
@@ -1726,7 +1817,7 @@
       reader.onload = (e) => {
         try {
           const parsed = JSON.parse(e.target.result);
-          if (Array.isArray(parsed.projects)) state.projects = parsed.projects;
+          if (Array.isArray(parsed.projects)) state.projects = normalizeProjectsList(parsed.projects);
           if (Array.isArray(parsed.tasks)) state.tasks = parsed.tasks;
           if (Array.isArray(parsed.chatLogs)) state.chatLogs = parsed.chatLogs;
           if (Array.isArray(parsed.reviewLogs)) state.reviewLogs = parsed.reviewLogs;
