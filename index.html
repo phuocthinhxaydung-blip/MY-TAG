@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="MY-TAG" />
-  <title>Quản Lý Công Việc & Công Trình — v2.1.2</title>
+  <title>MY-TAG — Quản lý công việc V3.1</title>
 
   <link id="dynamic-icon" rel="icon" type="image/svg+xml" />
   <link id="dynamic-apple-icon" rel="apple-touch-icon" />
@@ -92,20 +92,23 @@
     <div class="flex items-center gap-1.5 min-w-0">
       <div class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0">CV</div>
       <div class="flex items-center gap-1.5 min-w-0">
-        <h1 id="header-title" class="font-bold text-sm sm:text-base tracking-tight truncate">CHAT THÊM VIỆC</h1>
-        <span class="text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200 px-1.5 py-0.5 rounded-md shrink-0">v2.1.2</span>
+        <h1 id="header-title" class="font-bold text-sm sm:text-base tracking-tight truncate">THÊM VIỆC</h1>
+        <span class="text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200 px-1.5 py-0.5 rounded-md shrink-0">V3.1</span>
       </div>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
       <button type="button" onclick="requestSystemNotificationPermission()" id="btn-notify-perm" class="text-[10px] sm:text-[11px] font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-300 px-2 py-1 rounded-full transition">
         🔔 Bật thông báo
       </button>
-      <button onclick="switchTab('reminders')" id="header-alert-btn" class="hidden text-[11px] font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-1 rounded-full">
+      <button type="button" onclick="switchTab('tasks')" id="header-alert-btn" class="hidden text-[11px] font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-1 rounded-full">
         ⏰ <span id="header-alert-count">0</span>
       </button>
-      <span id="sync-status" class="text-[10px] sm:text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-1 rounded-full">Đang kết nối...</span>
+      <span id="sync-status" class="text-[10px] sm:text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-1 rounded-full">Đang đồng bộ...</span>
     </div>
   </header>
+
+  <!-- TOAST NHẮC NHANH -->
+  <div id="mini-toast" class="hidden fixed top-14 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs font-medium px-3.5 py-2 rounded-xl shadow-lg z-50 max-w-[92vw] truncate"></div>
 
   <!-- THẺ THÔNG BÁO NỔI PHONG CÁCH ỨNG DỤNG (APP HEADS-UP CARD) -->
   <div id="inapp-alarm-banner" class="hidden fixed top-14 left-3 right-3 max-w-xl mx-auto bg-slate-900/95 backdrop-blur-md text-white border border-slate-700 rounded-2xl p-3 items-center justify-between gap-2.5 z-40 shadow-2xl">
@@ -140,15 +143,11 @@
       <div id="chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-3 min-h-0">
         <div class="bg-white border border-gray-200 rounded-2xl rounded-tl-sm p-3.5 text-sm shadow-2xs max-w-[92%]">
           <div class="flex items-center justify-between gap-2 mb-1">
-            <p class="font-semibold text-gray-900">Phiên bản 2.1.2 — Thẻ nhắc kiểu App & Cài màn hình chính</p>
-            <span class="text-[10px] font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">📱 App Card</span>
+            <p class="font-semibold text-gray-900">MY-TAG V3.1 — Quản lý việc gọn nhẹ</p>
+            <span class="text-[10px] font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">V3.1</span>
           </div>
-          <ul class="text-xs text-gray-600 space-y-1 list-disc pl-4">
-            <li><strong>Thẻ nhắc kiểu ứng dụng:</strong> Khi tới giờ hẹn hoặc nhắc sớm 15p/30p, hiện thẻ nổi kèm icon <strong>CV</strong>, chuông báo, rung nhẹ (nếu thiết bị hỗ trợ) và nút <strong>✓ Xong</strong>.</li>
-            <li><strong>Cài như app điện thoại:</strong> Trên trình duyệt điện thoại, chọn <em>Thêm vào Màn hình chính</em> để mở toàn màn hình không thanh địa chỉ.</li>
-            <li><strong>Không tự động đánh dấu xong khi chạm nhầm:</strong> Chỉ khi bấm nút <strong>✓ Xong</strong> thì công việc mới hoàn thành.</li>
-          </ul>
-          <p class="text-[11px] text-gray-400 mt-2">Ví dụ: <em>"14h đặt xe ship hàng nhắc trước 15 phút; 9h30 sáng mai họp Công trình 1 báo trước 30p"</em></p>
+          <p class="text-xs text-gray-600">Ghi việc nhanh, tách nhiều việc bằng dấu <code class="bg-gray-100 px-1 rounded">;</code>, theo dõi hạn và đồng bộ đa thiết bị.</p>
+          <p class="text-[11px] text-gray-400 mt-2">Ví dụ: <em>14h gọi nhà cung cấp; mai 9h họp Công trình 1 nhắc trước 15 phút.</em></p>
         </div>
       </div>
 
@@ -185,24 +184,49 @@
       </div>
     </div>
 
-    <!-- TAB 2: SỔ CÔNG VIỆC -->
+    <!-- TAB 2: SỔ CÔNG VIỆC / HÔM NAY -->
     <div id="view-tasks" class="hidden max-w-2xl mx-auto p-3.5 space-y-3 pb-8">
+      <section class="bg-white border border-gray-200 rounded-2xl p-3 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-semibold text-sm">Việc cần chú ý</h2>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="sendTestNotification()" class="text-[11px] font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 px-2.5 py-1.5 rounded-lg">Thử báo</button>
+            <button type="button" onclick="requestSystemNotificationPermission()" class="text-[11px] font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 px-2.5 py-1.5 rounded-lg">Bật thông báo</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <div class="rounded-xl bg-amber-50 border border-amber-100 p-2">
+            <div class="text-[11px] font-semibold text-amber-800">⭐ Ưu tiên <span id="rem-pri-count">0/3</span></div>
+            <div id="rem-pri-list" class="space-y-1.5 mt-1"></div>
+          </div>
+          <div class="rounded-xl bg-rose-50 border border-rose-100 p-2">
+            <div class="text-[11px] font-semibold text-rose-800">🔥 Gấp / hôm nay <span id="rem-now-count">0</span></div>
+            <div id="rem-now-list" class="space-y-1.5 mt-1"></div>
+          </div>
+          <div class="rounded-xl bg-orange-50 border border-orange-100 p-2">
+            <div class="text-[11px] font-semibold text-orange-800">⏰ Sắp/quá hạn <span id="rem-due-count">0</span></div>
+            <div id="rem-due-list" class="space-y-1.5 mt-1"></div>
+          </div>
+        </div>
+        <p id="notify-status-desc" class="text-[10px] text-gray-400">Nhắc giờ hoạt động khi ứng dụng/trình duyệt đang mở hoặc quay lại tab.</p>
+      </section>
+
       <div id="tasks-project-filters" class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar"></div>
 
       <div class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar text-xs">
-        <button onclick="setDayFilter('ALL')" data-dfilter="ALL" class="dfilter-btn shrink-0 px-3 py-1 rounded-lg font-medium bg-blue-600 text-white">Mọi ngày</button>
-        <button onclick="setDayFilter('TODAY')" data-dfilter="TODAY" class="dfilter-btn shrink-0 px-3 py-1 rounded-lg font-medium bg-white border border-gray-200 text-gray-700">Hôm nay</button>
-        <button onclick="setDayFilter('TOMORROW')" data-dfilter="TOMORROW" class="dfilter-btn shrink-0 px-3 py-1 rounded-lg font-medium bg-white border border-gray-200 text-gray-700">Ngày mai</button>
-        <button onclick="setDayFilter('DEADLINE')" data-dfilter="DEADLINE" class="dfilter-btn shrink-0 px-3 py-1 rounded-lg font-medium bg-white border border-gray-200 text-gray-700">Có hạn chót</button>
+        <button type="button" onclick="setDayFilter('ALL')" data-dfilter="ALL" class="dfilter-btn shrink-0 px-3 py-1 rounded-lg font-medium bg-blue-600 text-white">Mọi ngày</button>
+        <button type="button" onclick="setDayFilter('TODAY')" data-dfilter="TODAY" class="dfilter-btn shrink-0 px-3 py-1 rounded-lg font-medium bg-white border border-gray-200 text-gray-700">Hôm nay</button>
+        <button type="button" onclick="setDayFilter('TOMORROW')" data-dfilter="TOMORROW" class="dfilter-btn shrink-0 px-3 py-1 rounded-lg font-medium bg-white border border-gray-200 text-gray-700">Ngày mai</button>
+        <button type="button" onclick="setDayFilter('DEADLINE')" data-dfilter="DEADLINE" class="dfilter-btn shrink-0 px-3 py-1 rounded-lg font-medium bg-white border border-gray-200 text-gray-700">Có hạn chót</button>
         <input id="filter-specific-date" type="date" onchange="setDayFilter('DATE')" class="shrink-0 text-xs bg-white border border-gray-200 rounded-lg px-2 py-1 text-gray-700" />
       </div>
 
       <div class="grid grid-cols-5 gap-1 bg-gray-200/70 p-1 rounded-xl text-[11px] font-medium">
-        <button onclick="setTaskUrgencyFilter('ALL')" data-ufilter="ALL" class="ufilter-btn bg-white text-gray-900 py-1.5 rounded-lg shadow-2xs font-semibold">Tất cả</button>
-        <button onclick="setTaskUrgencyFilter('priority')" data-ufilter="priority" class="ufilter-btn text-amber-700 py-1.5 rounded-lg font-semibold">⭐ Ưu tiên</button>
-        <button onclick="setTaskUrgencyFilter('urgent')" data-ufilter="urgent" class="ufilter-btn text-gray-600 py-1.5 rounded-lg">🔥 Gấp</button>
-        <button onclick="setTaskUrgencyFilter('normal')" data-ufilter="normal" class="ufilter-btn text-gray-600 py-1.5 rounded-lg">Bình thường</button>
-        <button onclick="setTaskUrgencyFilter('later')" data-ufilter="later" class="ufilter-btn text-gray-600 py-1.5 rounded-lg">⏳ Làm sau</button>
+        <button type="button" onclick="setTaskUrgencyFilter('ALL')" data-ufilter="ALL" class="ufilter-btn bg-white text-gray-900 py-1.5 rounded-lg shadow-2xs font-semibold">Tất cả</button>
+        <button type="button" onclick="setTaskUrgencyFilter('priority')" data-ufilter="priority" class="ufilter-btn text-amber-700 py-1.5 rounded-lg font-semibold">⭐ Ưu tiên</button>
+        <button type="button" onclick="setTaskUrgencyFilter('urgent')" data-ufilter="urgent" class="ufilter-btn text-gray-600 py-1.5 rounded-lg">🔥 Gấp</button>
+        <button type="button" onclick="setTaskUrgencyFilter('normal')" data-ufilter="normal" class="ufilter-btn text-gray-600 py-1.5 rounded-lg">Bình thường</button>
+        <button type="button" onclick="setTaskUrgencyFilter('later')" data-ufilter="later" class="ufilter-btn text-gray-600 py-1.5 rounded-lg">⏳ Làm sau</button>
       </div>
 
       <div class="flex items-center justify-between gap-2 text-xs text-gray-500 px-1">
@@ -221,213 +245,86 @@
       <div id="tasks-list-container" class="space-y-2.5"></div>
     </div>
 
-    <!-- TAB 3: LỊCH NHẮC NHỞ -->
-    <div id="view-reminders" class="hidden max-w-2xl mx-auto p-3.5 space-y-4 pb-8">
-      <div class="bg-white border border-blue-200 rounded-2xl p-3.5 flex items-center justify-between gap-2 shadow-2xs">
-        <div class="min-w-0">
-          <div class="font-bold text-xs text-blue-900">🔔 Thông báo nhắc việc trên màn hình nền</div>
-          <div id="notify-status-desc" class="text-[11px] text-gray-500 mt-0.5">Nhắc trước 15p/30p (nếu chọn), nhắc đúng giờ hẹn hoặc deadline. Chỉ hoàn thành khi bấm nút Xong.</div>
-        </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" onclick="sendTestNotification()" class="text-[11px] font-medium px-2.5 py-1.5 rounded-xl border border-gray-300 bg-gray-50 hover:bg-gray-100">
-            Thử báo
-          </button>
-          <button type="button" onclick="requestSystemNotificationPermission()" class="text-[11px] font-semibold px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white">
-            Kích hoạt
-          </button>
-        </div>
-      </div>
-
-      <div class="bg-white border border-amber-300 rounded-2xl p-4 space-y-2.5 shadow-2xs">
-        <div class="flex items-center justify-between">
-          <h2 class="font-bold text-sm text-amber-700">⭐ ƯU TIÊN LÀM NGAY (TỐI ĐA 3 VIỆC)</h2>
-          <span id="rem-pri-count" class="text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full">0/3 việc</span>
-        </div>
-        <p class="text-[11px] text-gray-500">Top 3 việc quan trọng nhất bạn chọn làm ngay lúc này.</p>
-        <div id="rem-pri-list" class="space-y-2 pt-1"></div>
-      </div>
-
-      <div class="bg-white border border-rose-200 rounded-2xl p-4 space-y-2.5 shadow-2xs">
-        <div class="flex items-center justify-between">
-          <h2 class="font-bold text-sm text-rose-700">🔥 VIỆC GẤP / LỊCH HÔM NAY</h2>
-          <span id="rem-now-count" class="text-xs font-semibold bg-rose-50 text-rose-700 px-2 py-0.5 rounded-full">0 việc</span>
-        </div>
-        <p class="text-[11px] text-gray-500">Việc gắn cờ Gấp chưa xong hoặc việc có lịch hẹn hôm nay.</p>
-        <div id="rem-now-list" class="space-y-2 pt-1"></div>
-      </div>
-
-      <div class="bg-white border border-orange-200 rounded-2xl p-4 space-y-2.5 shadow-2xs">
-        <div class="flex items-center justify-between">
-          <h2 class="font-bold text-sm text-orange-700">⏰ GẦN HẾT HẠN / QUÁ HẠN</h2>
-          <span id="rem-due-count" class="text-xs font-semibold bg-orange-50 text-orange-700 px-2 py-0.5 rounded-full">0 việc</span>
-        </div>
-        <p class="text-[11px] text-gray-500">Các việc có hạn bàn giao trong vòng 48 giờ tới hoặc đã trễ hạn.</p>
-        <div id="rem-due-list" class="space-y-2 pt-1"></div>
-      </div>
-
-      <div class="bg-white border border-gray-200 rounded-2xl p-4 space-y-2.5 shadow-2xs">
-        <h2 class="font-bold text-sm text-gray-900">📅 Lịch việc các ngày tới</h2>
-        <div id="rem-upcoming-list" class="space-y-2 pt-1"></div>
-      </div>
-    </div>
-
-    <!-- TAB 4: QUẢN LÝ CÔNG TRÌNH -->
+    <!-- TAB 3: QUẢN LÝ CÔNG TRÌNH -->
     <div id="view-projects" class="hidden max-w-2xl mx-auto p-3.5 space-y-4 pb-8">
       <div class="bg-white border border-gray-200 rounded-2xl p-4 space-y-3 shadow-2xs">
         <h2 class="font-semibold text-sm text-gray-900">Thêm công trình / dự án / hạng mục mới</h2>
-        <div class="flex flex-col sm:flex-row gap-2">
+        <div class="flex gap-2">
           <input id="new-project-name" type="text" placeholder="Nhập tên công trình hoặc hạng mục..."
             onkeydown="if(event.key==='Enter') addProject()"
-            class="flex-1 text-sm bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-blue-600" />
-          <div class="flex items-center gap-2">
-            <input id="new-project-color" type="color" value="#2563EB" class="w-10 h-10 rounded-xl border border-gray-300 cursor-pointer p-1 bg-white" title="Chọn màu nhận diện" />
-            <button onclick="addProject()" class="flex-1 sm:flex-initial bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition">
-              + Thêm mới
-            </button>
-          </div>
+            class="flex-1 min-w-0 text-sm bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-blue-600" />
+          <input id="new-project-color" type="color" value="#2563EB" title="Chọn màu" class="w-10 h-10 rounded-xl border border-gray-300 p-1 bg-white shrink-0" />
+          <button type="button" onclick="addProject()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition shrink-0">+ Thêm</button>
         </div>
-        <label class="flex items-center gap-2 text-xs text-gray-700 cursor-pointer pt-0.5">
-          <input id="new-project-evaluable" type="checkbox" checked class="rounded accent-blue-600" />
-          <span>Tính vào đánh giá hiệu quả công việc / dự án (bỏ chọn nếu là việc cá nhân / đời sống)</span>
-        </label>
       </div>
 
       <div class="space-y-2.5" id="projects-list-container"></div>
     </div>
 
-    <!-- TAB 5: TỔNG HỢP, BÁO CÁO KỲ & ĐÁNH GIÁ HIỆU QUẢ -->
+    <!-- TAB 4: TỔNG QUAN -->
     <div id="view-summary" class="hidden max-w-2xl mx-auto p-3.5 space-y-4 pb-8">
-
-      <div class="bg-white border border-gray-200 rounded-2xl p-3.5 space-y-2 shadow-2xs">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-semibold text-gray-800">Kỳ báo cáo & đánh giá hiệu quả</span>
-          <span id="period-range-label" class="text-[11px] font-medium text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full">Hôm nay</span>
+      <div class="bg-white border border-gray-200 rounded-2xl p-3.5 space-y-2">
+        <div class="flex items-center justify-between">
+          <h2 class="font-semibold text-sm">Tổng quan công việc</h2>
+          <span id="period-range-label" class="text-[11px] font-medium text-blue-700">Hôm nay</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-gray-50 rounded-xl p-3">
+            <div class="text-[11px] text-gray-500">Tổng việc</div>
+            <div id="sum-period-total" class="text-xl font-bold">0</div>
+          </div>
+          <div class="bg-emerald-50 rounded-xl p-3">
+            <div class="text-[11px] text-gray-500">Đã xong</div>
+            <div id="sum-done" class="text-xl font-bold text-emerald-700">0</div>
+          </div>
+          <div class="bg-rose-50 rounded-xl p-3">
+            <div class="text-[11px] text-gray-500">Cần xử lý</div>
+            <div id="sum-urgent" class="text-xl font-bold text-rose-700">0</div>
+          </div>
         </div>
         <div class="grid grid-cols-3 gap-1.5 bg-gray-100 p-1 rounded-xl text-xs font-semibold">
-          <button type="button" onclick="setReportPeriod('DAY')" data-period="DAY" class="period-btn bg-white text-blue-700 py-1.5 rounded-lg shadow-2xs transition">Hôm nay</button>
-          <button type="button" onclick="setReportPeriod('WEEK')" data-period="WEEK" class="period-btn text-gray-600 py-1.5 rounded-lg transition">Tuần này</button>
-          <button type="button" onclick="setReportPeriod('MONTH')" data-period="MONTH" class="period-btn text-gray-600 py-1.5 rounded-lg transition">Tháng này</button>
+          <button type="button" onclick="setReportPeriod('DAY')" data-period="DAY" class="period-btn bg-white text-blue-700 py-1.5 rounded-lg">Hôm nay</button>
+          <button type="button" onclick="setReportPeriod('WEEK')" data-period="WEEK" class="period-btn text-gray-600 py-1.5 rounded-lg">Tuần này</button>
+          <button type="button" onclick="setReportPeriod('MONTH')" data-period="MONTH" class="period-btn text-gray-600 py-1.5 rounded-lg">Tháng này</button>
         </div>
       </div>
 
-      <div class="bg-white border border-blue-200 rounded-2xl p-4 space-y-3.5 shadow-2xs">
-        <div class="flex items-start justify-between gap-2">
-          <div>
-            <div class="text-[11px] font-semibold uppercase tracking-wide text-blue-600">
-              Hiệu quả công việc / dự án — <span id="eval-period-title">Hôm nay</span>
-            </div>
-            <div class="flex items-center gap-2 mt-1">
-              <span id="eval-stars-text" class="text-lg font-bold text-amber-500">5.0 ⭐</span>
-              <span id="eval-rank-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Xuất sắc</span>
-            </div>
-          </div>
-          <div class="text-right">
-            <div class="text-[11px] text-gray-500">Điểm công việc</div>
-            <div id="eval-total-score" class="text-xl font-bold text-gray-900">100/100</div>
-          </div>
+      <div class="bg-white border border-gray-200 rounded-2xl p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <h3 class="font-semibold text-sm">Công việc trong kỳ (<span id="period-tasks-count">0</span>)</h3>
+          <button type="button" id="btn-summary-reopen" onclick="reopenTasksDoneToday()" class="hidden text-[11px] font-medium text-amber-700">↶ Hoàn tác việc đã xong</button>
         </div>
-
-        <div class="grid grid-cols-3 gap-2 text-center">
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
-            <div class="text-[10px] font-medium text-slate-600">Đúng hạn (45đ)</div>
-            <div id="eval-ontime-score" class="text-sm font-bold text-slate-900 mt-0.5">45/45</div>
-          </div>
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
-            <div class="text-[10px] font-medium text-slate-600">Ít dời hạn (25đ)</div>
-            <div id="eval-postpone-score" class="text-sm font-bold text-slate-900 mt-0.5">25/25</div>
-          </div>
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
-            <div class="text-[10px] font-medium text-slate-600">Kỷ luật (30đ)</div>
-            <div id="eval-discipline-score" class="text-sm font-bold text-slate-900 mt-0.5">30/30</div>
-          </div>
-        </div>
-
-        <div id="eval-metrics-line" class="text-[11px] text-gray-600 bg-blue-50/60 border border-blue-100 rounded-xl px-3 py-2">
-          Đang tính chỉ số...
-        </div>
-
-        <div id="eval-feedback-list" class="space-y-1 text-xs text-gray-700"></div>
-
-        <div class="flex items-center justify-between pt-1 border-t border-gray-100">
-          <span class="text-[11px] text-gray-400">Chốt điểm công việc/dự án kỳ này</span>
-          <button type="button" onclick="savePerformanceSnapshot()" class="text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-xl transition">
-            Lưu kỳ đánh giá
-          </button>
-        </div>
-
-        <div id="eval-history-list" class="space-y-1.5 pt-1"></div>
+        <div id="period-tasks-list" class="space-y-2 max-h-72 overflow-y-auto"></div>
       </div>
 
-      <div class="grid grid-cols-3 gap-2.5">
-        <div class="bg-white border border-gray-200 rounded-2xl p-3 text-center">
-          <div class="text-[11px] text-gray-500">Việc trong kỳ</div>
-          <div id="sum-period-total" class="text-xl font-bold text-gray-900 mt-1">0</div>
-        </div>
-        <div class="bg-white border border-gray-200 rounded-2xl p-3 text-center">
-          <div class="text-[11px] text-gray-500">Đã thực hiện</div>
-          <div id="sum-done" class="text-xl font-bold text-emerald-600 mt-1">0</div>
-        </div>
-        <div class="bg-white border border-gray-200 rounded-2xl p-3 text-center">
-          <div class="text-[11px] text-gray-500">Chưa xong / Gấp</div>
-          <div id="sum-urgent" class="text-xl font-bold text-rose-600 mt-1">0</div>
-        </div>
-      </div>
-
-      <div class="bg-white border border-gray-200 rounded-2xl p-4 space-y-2.5 shadow-2xs">
-        <div class="flex items-center justify-between gap-2">
-          <h3 class="font-semibold text-sm">Danh sách việc trong kỳ (<span id="period-tasks-count">0</span>)</h3>
-          <button type="button" id="btn-summary-reopen" onclick="reopenTasksDoneToday()" class="hidden text-[11px] font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-300 px-2.5 py-1 rounded-lg transition">
-            ↺ Hoàn tác đã xong hôm nay
-          </button>
-        </div>
-        <div id="period-tasks-list" class="space-y-2 max-h-72 overflow-y-auto pr-0.5"></div>
+      <div class="bg-white border border-gray-200 rounded-2xl p-4 space-y-2">
+        <h3 class="font-semibold text-sm">Theo công trình</h3>
+        <div id="summary-by-project" class="space-y-2"></div>
       </div>
 
       <div class="bg-white border border-gray-200 rounded-2xl p-4 space-y-3">
-        <h3 class="font-semibold text-sm">Thống kê theo công trình / hạng mục (<span id="proj-stat-period-label">Hôm nay</span>)</h3>
-        <div id="summary-by-project" class="space-y-2.5"></div>
-      </div>
-
-      <div class="bg-white border border-gray-200 rounded-2xl p-4 space-y-3">
-        <h3 class="font-semibold text-sm">Sao lưu & Xuất Excel</h3>
+        <h3 class="font-semibold text-sm">Sao lưu & Xuất dữ liệu</h3>
         <div class="flex flex-wrap gap-2">
-          <button onclick="exportExcel()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium px-4 py-2.5 rounded-xl">Tải file Excel (.xls)</button>
-          <button onclick="exportJSON()" class="bg-gray-800 hover:bg-gray-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl">Sao lưu dữ liệu</button>
-          <label class="bg-white border border-gray-300 hover:bg-gray-50 text-xs font-medium px-4 py-2.5 rounded-xl cursor-pointer">
-            Khôi phục dữ liệu
+          <button type="button" onclick="exportJSON()" class="bg-gray-800 hover:bg-gray-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl">Tải bản sao lưu</button>
+          <label class="border border-gray-300 hover:bg-gray-50 text-xs font-medium px-4 py-2.5 rounded-xl cursor-pointer">
+            Khôi phục bản sao lưu
             <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
           </label>
+          <button type="button" onclick="exportExcel()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium px-4 py-2.5 rounded-xl">Xuất Excel (.xls)</button>
         </div>
       </div>
 
-      <div class="bg-white border border-gray-200 rounded-2xl p-4 space-y-2 text-xs text-gray-600">
-        <div class="flex items-center justify-between">
-          <h3 class="font-semibold text-sm text-gray-900">Thông tin phiên bản</h3>
-          <span class="font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">v2.1.2</span>
-        </div>
-        <p><strong>v2.1.2:</strong> Nâng cấp thẻ nhắc nổi phong cách ứng dụng (heads-up card), rung/chuông báo và giữ nguyên cơ chế an toàn đồng bộ.</p>
-      </div>
+      <div class="text-center text-[11px] text-gray-400">MY-TAG V3.1</div>
     </div>
 
   </main>
 
   <!-- BOTTOM NAVIGATION BAR -->
-  <nav class="bg-white border-t border-gray-200 grid grid-cols-5 shrink-0 z-20 safe-bottom" style="min-height: 52px;">
-    <button onclick="switchTab('chat')" data-nav="chat" class="nav-tab flex flex-col items-center justify-center py-1.5 text-[11px] font-semibold text-blue-600 border-t-2 border-blue-600">
-      <span>Chat</span>
-    </button>
-    <button onclick="switchTab('tasks')" data-nav="tasks" class="nav-tab flex flex-col items-center justify-center py-1.5 text-[11px] font-medium text-gray-500 border-t-2 border-transparent">
-      <span>Sổ việc</span>
-    </button>
-    <button onclick="switchTab('reminders')" data-nav="reminders" class="nav-tab flex flex-col items-center justify-center py-1.5 text-[11px] font-medium text-gray-500 border-t-2 border-transparent">
-      <span>Nhắc nhở</span>
-    </button>
-    <button onclick="switchTab('projects')" data-nav="projects" class="nav-tab flex flex-col items-center justify-center py-1.5 text-[11px] font-medium text-gray-500 border-t-2 border-transparent">
-      <span>Công trình</span>
-    </button>
-    <button onclick="switchTab('summary')" data-nav="summary" class="nav-tab flex flex-col items-center justify-center py-1.5 text-[11px] font-medium text-gray-500 border-t-2 border-transparent">
-      <span>Tổng hợp</span>
-    </button>
+  <nav class="bg-white border-t border-gray-200 grid grid-cols-4 shrink-0 z-20 safe-bottom" style="min-height: 52px;">
+    <button type="button" onclick="switchTab('chat')" data-nav="chat" class="nav-tab flex flex-col items-center justify-center py-1.5 text-[11px] font-semibold text-blue-600 border-t-2 border-blue-600"><span>Thêm việc</span></button>
+    <button type="button" onclick="switchTab('tasks')" data-nav="tasks" class="nav-tab flex flex-col items-center justify-center py-1.5 text-[11px] font-medium text-gray-500 border-t-2 border-transparent"><span>Hôm nay</span></button>
+    <button type="button" onclick="switchTab('projects')" data-nav="projects" class="nav-tab flex flex-col items-center justify-center py-1.5 text-[11px] font-medium text-gray-500 border-t-2 border-transparent"><span>Công trình</span></button>
+    <button type="button" onclick="switchTab('summary')" data-nav="summary" class="nav-tab flex flex-col items-center justify-center py-1.5 text-[11px] font-medium text-gray-500 border-t-2 border-transparent"><span>Tổng quan</span></button>
   </nav>
 
   <!-- MODAL SỬA CÔNG TRÌNH -->
@@ -442,16 +339,12 @@
         </div>
         <div>
           <label class="block text-xs font-medium text-gray-600 mb-1">Màu nhận diện</label>
-          <input id="edit-proj-color" type="color" class="w-full h-10 rounded-xl border border-gray-300 cursor-pointer p-1" />
+          <input id="edit-proj-color" type="color" class="w-full h-10 rounded-xl border border-gray-300 p-1 bg-white" />
         </div>
-        <label class="flex items-center gap-2 text-xs font-medium text-gray-700 bg-gray-50 border border-gray-200 rounded-xl px-3 py-2.5 cursor-pointer">
-          <input id="edit-proj-evaluable" type="checkbox" class="rounded accent-blue-600" />
-          <span>Tính vào đánh giá hiệu quả công việc / dự án</span>
-        </label>
       </div>
       <div class="flex justify-end gap-2 pt-1">
-        <button onclick="closeEditProjectModal()" class="text-xs px-4 py-2 rounded-xl border border-gray-300">Hủy</button>
-        <button onclick="saveEditedProject()" class="text-xs font-semibold px-4 py-2 rounded-xl bg-blue-600 text-white">Lưu thay đổi</button>
+        <button type="button" onclick="closeModal('edit-project-modal')" class="text-xs px-4 py-2 rounded-xl border border-gray-300">Hủy</button>
+        <button type="button" onclick="saveEditedProject()" class="text-xs font-semibold px-4 py-2 rounded-xl bg-blue-600 text-white">Lưu thay đổi</button>
       </div>
     </div>
   </div>
@@ -510,8 +403,8 @@
         </label>
       </div>
       <div class="flex justify-end gap-2 pt-1">
-        <button onclick="closeEditTaskModal()" class="text-xs px-4 py-2 rounded-xl border border-gray-300">Hủy</button>
-        <button onclick="saveEditedTask()" class="text-xs font-semibold px-4 py-2 rounded-xl bg-blue-600 text-white">Lưu</button>
+        <button type="button" onclick="closeModal('edit-task-modal')" class="text-xs px-4 py-2 rounded-xl border border-gray-300">Hủy</button>
+        <button type="button" onclick="saveEditedTask()" class="text-xs font-semibold px-4 py-2 rounded-xl bg-blue-600 text-white">Lưu</button>
       </div>
     </div>
   </div>
@@ -520,10 +413,10 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
-    const APP_VERSION = '2.1.2';
-    const STORAGE_KEY = 'congtrinh_chat_tasks_v212';
-    const NOTIFIED_STORAGE_KEY = 'congtrinh_notified_alarms_v212';
-    const CLIENT_ID_KEY = 'congtrinh_client_id_v212';
+    const APP_VERSION = '3.1';
+    const STORAGE_KEY = 'mytag_tasks_v310';
+    const NOTIFIED_STORAGE_KEY = 'mytag_notified_alarms_v310';
+    const CLIENT_ID_KEY = 'mytag_client_id_v310';
     const MAX_PRIORITY_TASKS = 3;
 
     const CLIENT_ID = (() => {
@@ -548,10 +441,10 @@
     const SYNC_ROOM_ID = "my_tag_96771_room";
 
     const DEFAULT_PROJECTS = [
-      { id: 'p_chung', name: 'Việc chung / Văn phòng', color: '#475569', evaluable: true },
-      { id: 'p_ct1', name: 'Công trình 1', color: '#2563EB', evaluable: true },
-      { id: 'p_ct2', name: 'Công trình 2', color: '#059669', evaluable: true },
-      { id: 'p_canhan', name: 'Việc cá nhân / Đời sống', color: '#8B5CF6', evaluable: false }
+      { id: 'p_chung', name: 'Việc chung / Văn phòng', color: '#475569' },
+      { id: 'p_ct1', name: 'Công trình 1', color: '#2563EB' },
+      { id: 'p_ct2', name: 'Công trình 2', color: '#059669' },
+      { id: 'p_canhan', name: 'Việc cá nhân / Đời sống', color: '#8B5CF6' }
     ];
 
     let state = {
@@ -561,429 +454,50 @@
       updatedAt: 0,
       projects: DEFAULT_PROJECTS.map(p => ({ ...p })),
       tasks: [],
-      chatLogs: [],
-      reviewLogs: []
+      chatLogs: []
     };
 
     let hasLocalData = false;
     let chatSelectedUrgency = 'auto';
-    let chatSelectedRemindBefore = 0; // 0 | 15 | 30
+    let chatSelectedRemindBefore = 0;
     let filterProjectId = 'ALL';
     let filterUrgency = 'ALL';
     let filterDay = 'ALL';
     let reportPeriod = 'DAY';
     let dbRef = null;
     let isRemoteUpdating = false;
-    let swRegistration = null;
+    let toastTimer = null;
+    let audioCtx = null;
 
-    function normalizeTaskItem(t) {
-      return {
-        ...t,
-        scheduledTime: t.scheduledTime || null,
-        remindBefore: Number(t.remindBefore || 0),
-        originalDeadline: t.originalDeadline !== undefined ? t.originalDeadline : (t.deadlineDate || null),
-        postponeCount: Number(t.postponeCount || 0),
-        completedAt: t.completedAt || (t.done ? (t.scheduledDate || todayISO()) : null)
-      };
+    function showToast(msg) {
+      const el = document.getElementById('mini-toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
     }
 
-    // ==================== SERVICE WORKER & THÔNG BÁO MÀN HÌNH NỀN ====================
-    function setupInlineNotificationWorker() {
-      if (!('serviceWorker' in navigator)) return;
-      if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
-        return;
-      }
-
-      const swCode = `
-        self.addEventListener('install', (e) => self.skipWaiting());
-        self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
-        self.addEventListener('notificationclick', (event) => {
-          const action = event.action;
-          const data = event.notification.data || {};
-          event.notification.close();
-          event.waitUntil((async () => {
-            const clientList = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-            if (clientList.length > 0) {
-              const client = clientList[0];
-              if (action === 'mark_done' && data.taskId) {
-                client.postMessage({ type: 'COMPLETE_TASK_FROM_NOTIF', taskId: data.taskId });
-              }
-              if ('focus' in client) await client.focus();
-            } else if (self.clients.openWindow) {
-              await self.clients.openWindow('./');
-            }
-          })());
-        });
-      `;
-      try {
-        const blob = new Blob([swCode], { type: 'application/javascript' });
-        const swUrl = URL.createObjectURL(blob);
-        navigator.serviceWorker.register(swUrl).then((reg) => {
-          swRegistration = reg;
-          setTimeout(() => URL.revokeObjectURL(swUrl), 5000);
-        }).catch(() => {});
-
-        navigator.serviceWorker.addEventListener('message', (event) => {
-          if (event.data && event.data.type === 'COMPLETE_TASK_FROM_NOTIF' && event.data.taskId) {
-            completeTaskFromNotification(event.data.taskId);
-          }
-        });
-      } catch (e) {
-        console.warn('SW init skipped', e);
-      }
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.remove('hidden');
+      m.classList.add('flex');
     }
 
-    function updateNotificationPermissionUI() {
-      const btn = document.getElementById('btn-notify-perm');
-      const desc = document.getElementById('notify-status-desc');
-      if (!('Notification' in window)) {
-        if (btn) btn.classList.add('hidden');
-        if (desc) desc.textContent = 'Trình duyệt hiện tại chưa hỗ trợ thông báo đẩy hệ thống.';
-        return;
-      }
-      if (Notification.permission === 'granted') {
-        if (btn) {
-          btn.textContent = '🔔 Đã bật báo';
-          btn.className = 'text-[10px] sm:text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-1 rounded-full transition';
-        }
-        if (desc) desc.textContent = 'Đã bật: nhắc trước 15p/30p và đúng giờ hẹn. Chạm thông báo để mở app, chỉ hoàn thành khi bấm nút Xong.';
-      } else if (Notification.permission === 'denied') {
-        if (btn) {
-          btn.textContent = '🔕 Đang chặn báo';
-          btn.className = 'text-[10px] sm:text-[11px] font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-1 rounded-full transition';
-        }
-        if (desc) desc.textContent = 'Thông báo đang bị chặn trong cài đặt trình duyệt. Hãy bật lại quyền Thông báo cho trang web này.';
-      }
-    }
-
-    window.requestSystemNotificationPermission = async function () {
-      if (!('Notification' in window)) {
-        alert('Thiết bị/trình duyệt này chưa hỗ trợ thông báo nền.');
-        return;
-      }
-      const perm = await Notification.requestPermission();
-      updateNotificationPermissionUI();
-      if (perm === 'granted') {
-        checkDueAlarmsNow();
-      }
+    window.closeModal = function (id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
     };
 
-    window.sendTestNotification = async function () {
-      if ('Notification' in window && Notification.permission !== 'granted') {
-        await requestSystemNotificationPermission();
-      }
-      const sampleTask = state.tasks.find(t => !t.done);
-      if (sampleTask) {
-        triggerTaskNotification(sampleTask, 'BÁO THỬ LỊCH NHẮC', true);
-      } else {
-        showInAppAlarmBanner({
-          id: '',
-          title: 'Kiểm tra thẻ thông báo kiểu ứng dụng',
-          projectId: state.projects[0].id,
-          scheduledTime: nowTimeHHMM()
-        }, 'BÁO THỬ HỆ THỐNG');
-        if ('Notification' in window && Notification.permission === 'granted') {
-          new Notification('MY-TAG • Thông báo nhắc việc', {
-            body: 'Khi tới giờ hẹn, thẻ nhắc sẽ hiện. Bấm ✓ Xong khi hoàn tất.'
-          });
-        }
-      }
-    };
-
-    function playGentleChime() {
-      try {
-        if (navigator.vibrate) {
-          navigator.vibrate([120, 70, 120]);
-        }
-      } catch (_) {}
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(880, ctx.currentTime);
-        osc.frequency.setValueAtTime(1174.66, ctx.currentTime + 0.14);
-        gain.gain.setValueAtTime(0.08, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.46);
-      } catch (_) {}
-    }
-
-    function showInAppAlarmBanner(task, kindLabel) {
-      const banner = document.getElementById('inapp-alarm-banner');
-      if (!banner) return;
-      const proj = getProject(task.projectId);
-      document.getElementById('inapp-alarm-badge').textContent = `🔔 ${kindLabel}`;
-      document.getElementById('inapp-alarm-title').textContent = task.title;
-      document.getElementById('inapp-alarm-meta').textContent =
-        `${proj.name}${task.scheduledTime ? ` • Lúc ${task.scheduledTime}` : ''}${task.deadlineDate ? ` • Hạn ${formatVNDate(task.deadlineDate)}` : ''}`;
-
-      const doneBtn = document.getElementById('inapp-alarm-done-btn');
-      if (task.id) {
-        doneBtn.classList.remove('hidden');
-        doneBtn.onclick = () => {
-          completeTaskFromNotification(task.id);
-          dismissInAppAlarm();
-        };
-      } else {
-        doneBtn.classList.add('hidden');
-      }
-      banner.classList.remove('hidden');
-      banner.classList.add('flex');
-    }
-
-    window.dismissInAppAlarm = function () {
-      const banner = document.getElementById('inapp-alarm-banner');
-      if (banner) {
-        banner.classList.add('hidden');
-        banner.classList.remove('flex');
-      }
-    };
-
-    window.completeTaskFromNotification = function (taskId) {
-      const t = state.tasks.find(x => x.id === taskId);
-      if (!t) return;
-      if (!t.done) {
-        t.done = true;
-        t.priorityNow = false;
-        t.completedAt = todayISO();
-        saveData(true);
-        refreshAllViews();
-      }
-      dismissInAppAlarm();
-    };
-
-    window.reopenTasksDoneToday = function () {
-      const nowISO = todayISO();
-      let restored = 0;
-      for (const t of state.tasks) {
-        if (t.done && (!t.completedAt || t.completedAt === nowISO)) {
-          t.done = false;
-          t.completedAt = null;
-          restored++;
-        }
-      }
-      if (restored === 0) {
-        alert('Không có việc nào hoàn thành trong hôm nay để hoàn tác.');
-        return;
-      }
-      saveData(true);
-      refreshAllViews();
-      alert(`Đã khôi phục ${restored} công việc trở lại trạng thái chưa xong.`);
-    };
-
-    async function triggerTaskNotification(task, kindLabel, isManualTest = false) {
-      const proj = getProject(task.projectId);
-      const timePart = task.scheduledTime ? ` lúc ${task.scheduledTime}` : '';
-      const bodyText = `[${proj.name}] ${task.title}${timePart}`;
-
-      playGentleChime();
-      showInAppAlarmBanner(task, kindLabel);
-
-      if (!('Notification' in window) || Notification.permission !== 'granted') return;
-
-      const options = {
-        body: bodyText,
-        tag: isManualTest ? `test_${Date.now()}` : `mytag_alarm_${task.id}_${kindLabel}`,
-        renotify: true,
-        requireInteraction: true,
-        data: { taskId: task.id },
-        actions: [
-          { action: 'mark_done', title: '✓ Xong' }
-        ]
-      };
-
-      try {
-        if (swRegistration && swRegistration.showNotification) {
-          await swRegistration.showNotification(`${kindLabel}: ${task.title}`, options);
-        } else {
-          const n = new Notification(`${kindLabel}: ${task.title}`, {
-            body: bodyText,
-            tag: options.tag,
-            requireInteraction: true
-          });
-          n.onclick = () => {
-            window.focus();
-            n.close();
-          };
-        }
-      } catch (e) {
-        console.warn('Notification error:', e);
-      }
-    }
-
-    function getNotifiedMap() {
-      try {
-        return JSON.parse(localStorage.getItem(NOTIFIED_STORAGE_KEY) || '{}');
-      } catch {
-        return {};
-      }
-    }
-
-    function setNotifiedKey(key) {
-      const map = getNotifiedMap();
-      map[key] = Date.now();
-      const entries = Object.entries(map).slice(-250);
-      localStorage.setItem(NOTIFIED_STORAGE_KEY, JSON.stringify(Object.fromEntries(entries)));
-    }
-
-    function nowTimeHHMM() {
-      const d = new Date();
-      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-    }
-
-    function parseLocalDateTime(dateISO, timeHHMM) {
-      if (!dateISO) return null;
-      const [y, m, d] = dateISO.split('-').map(Number);
-      const [hh, mm] = (timeHHMM || '08:00').split(':').map(Number);
-      return new Date(y, m - 1, d, hh || 0, mm || 0, 0, 0);
-    }
-
-    function checkDueAlarmsNow() {
-      const now = new Date();
-      const curDate = todayISO();
-      const curTime = nowTimeHHMM();
-      const notified = getNotifiedMap();
-
-      for (const t of state.tasks) {
-        if (t.done) continue;
-
-        const targetTime = t.scheduledTime || '08:00';
-        const remindBeforeMin = Number(t.remindBefore || 0);
-
-        if (t.scheduledDate && t.scheduledTime && remindBeforeMin > 0) {
-          const exactDt = parseLocalDateTime(t.scheduledDate, t.scheduledTime);
-          if (exactDt) {
-            const earlyDt = new Date(exactDt.getTime() - remindBeforeMin * 60000);
-            if (now >= earlyDt && now < exactDt) {
-              const preKey = `pre_${t.id}_${t.scheduledDate}_${t.scheduledTime}_${remindBeforeMin}`;
-              if (!notified[preKey]) {
-                setNotifiedKey(preKey);
-                triggerTaskNotification(t, `NHẮC TRƯỚC ${remindBeforeMin} PHÚT (HẸN ${t.scheduledTime})`);
-              }
-            }
-          }
-        }
-
-        if (t.scheduledDate === curDate) {
-          if (curTime >= targetTime) {
-            const schedKey = `sched_${t.id}_${curDate}_${targetTime}`;
-            if (!notified[schedKey]) {
-              setNotifiedKey(schedKey);
-              triggerTaskNotification(t, t.scheduledTime ? `TỚI GIỜ HẸN (${t.scheduledTime})` : 'LỊCH VIỆC HÔM NAY');
-            }
-          }
-        }
-
-        if (t.deadlineDate && curDate >= t.deadlineDate) {
-          const targetDueTime = (t.deadlineDate === t.scheduledDate && t.scheduledTime) ? t.scheduledTime : '08:00';
-          if (curDate > t.deadlineDate || curTime >= targetDueTime) {
-            const dueKey = `due_${t.id}_${curDate}`;
-            if (!notified[dueKey]) {
-              setNotifiedKey(dueKey);
-              triggerTaskNotification(t, curDate > t.deadlineDate ? 'QUÁ HẠN DEADLINE' : 'TỚI HẠN DEADLINE');
-            }
-          }
-        }
-      }
-    }
-
-    function normalizeProjectsList(rawProjects) {
-      const list = Array.isArray(rawProjects) && rawProjects.length > 0
-        ? rawProjects.map(p => ({
-            ...p,
-            evaluable: p.evaluable === undefined ? true : Boolean(p.evaluable)
-          }))
-        : DEFAULT_PROJECTS.map(p => ({ ...p }));
-
-      const hasPersonalCategory = list.some(
-        p => p.id === 'p_canhan' || /cá nhân|đời sống|gia đình/i.test(p.name || '')
-      );
-      if (!hasPersonalCategory) {
-        list.push({ id: 'p_canhan', name: 'Việc cá nhân / Đời sống', color: '#8B5CF6', evaluable: false });
-      }
-      return list;
-    }
-
-    function updateSyncBadge(label) {
-      const badge = document.getElementById('sync-status');
-      if (!badge) return;
-      const t = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-      badge.textContent = `${label} • ${t}`;
-    }
-
-    function initCloudSync() {
-      try {
-        const app = initializeApp(FIREBASE_CONFIG);
-        const db = getDatabase(app);
-        dbRef = ref(db, `workspaces/${SYNC_ROOM_ID}/state`);
-
-        onValue(dbRef, (snap) => {
-          const remote = snap.val();
-          if (!remote || !Array.isArray(remote.projects)) {
-            if (hasLocalData && state.updatedAt > 0) {
-              pushToCloud();
-            } else {
-              updateSyncBadge('Sẵn sàng');
-            }
-            return;
-          }
-
-          if (remote.lastWriter === CLIENT_ID && Number(remote.revision || 0) <= Number(state.revision || 0)) {
-            updateSyncBadge('Đã đồng bộ');
-            return;
-          }
-
-          const remoteRev = Number(remote.revision || 0);
-          const localRev = Number(state.revision || 0);
-          const remoteTime = Number(remote.updatedAt || 0);
-          const localTime = Number(state.updatedAt || 0);
-
-          const isRemoteNewer = remoteRev > localRev || (remoteRev === localRev && remoteTime > localTime);
-
-          if (!hasLocalData || isRemoteNewer) {
-            isRemoteUpdating = true;
-            state = {
-              ...state,
-              ...remote,
-              version: APP_VERSION,
-              revision: Math.max(remoteRev, localRev),
-              projects: normalizeProjectsList(remote.projects),
-              tasks: Array.isArray(remote.tasks) ? remote.tasks.map(normalizeTaskItem) : [],
-              chatLogs: Array.isArray(remote.chatLogs) ? remote.chatLogs : [],
-              reviewLogs: Array.isArray(remote.reviewLogs) ? remote.reviewLogs : [],
-              updatedAt: remoteTime || Date.now()
-            };
-            hasLocalData = true;
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            updateReminderBadge();
-            refreshAllViews();
-            isRemoteUpdating = false;
-          } else if (hasLocalData && (localRev > remoteRev || localTime > remoteTime)) {
-            pushToCloud();
-          }
-          updateSyncBadge('Đã đồng bộ');
-        }, () => {
-          updateSyncBadge('Lỗi Rules/Mạng');
-        });
-      } catch (e) {
-        console.error(e);
-        updateSyncBadge('Local only');
-      }
-    }
-
-    function pushToCloud() {
-      if (!dbRef || isRemoteUpdating || !hasLocalData || state.updatedAt <= 0) return;
-      set(dbRef, state).then(() => {
-        updateSyncBadge('Đã đồng bộ');
-      }).catch(() => {
-        updateSyncBadge('Lỗi Rules/Mạng');
-      });
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     function toISODate(d) {
@@ -1014,94 +528,54 @@
       return Math.round((target - todayStart) / 86400000);
     }
 
-    function daysBetweenISO(isoA, isoB) {
-      if (!isoA || !isoB) return 0;
-      const [ya, ma, da] = isoA.split('-').map(Number);
-      const [yb, mb, db] = isoB.split('-').map(Number);
-      const ta = new Date(ya, ma - 1, da).getTime();
-      const tb = new Date(yb, mb - 1, db).getTime();
-      return Math.round((ta - tb) / 86400000);
+    function nowTimeHHMM() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
     }
 
-    function getPeriodRange(periodKey) {
-      const now = new Date();
-      const nowISO = toISODate(now);
-      if (periodKey === 'WEEK') {
-        const dayOfWeek = now.getDay();
-        const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
-        const startISO = addDaysISO(nowISO, diffToMonday);
-        const endISO = addDaysISO(startISO, 6);
-        return {
-          key: 'WEEK',
-          name: 'Tuần này',
-          startISO,
-          endISO,
-          label: `Tuần này (${formatVNDate(startISO)} - ${formatVNDate(endISO)})`
-        };
-      }
-      if (periodKey === 'MONTH') {
-        const y = now.getFullYear();
-        const m = now.getMonth();
-        const startISO = toISODate(new Date(y, m, 1));
-        const endISO = toISODate(new Date(y, m + 1, 0));
-        return {
-          key: 'MONTH',
-          name: 'Tháng này',
-          startISO,
-          endISO,
-          label: `Tháng ${String(m + 1).padStart(2, '0')}/${y}`
-        };
-      }
+    function parseLocalDateTime(dateISO, timeHHMM) {
+      if (!dateISO) return null;
+      const [y, m, d] = dateISO.split('-').map(Number);
+      const [hh, mm] = (timeHHMM || '08:00').split(':').map(Number);
+      return new Date(y, m - 1, d, hh || 0, mm || 0, 0, 0);
+    }
+
+    function normalizeTaskItem(t) {
       return {
-        key: 'DAY',
-        name: 'Hôm nay',
-        startISO: nowISO,
-        endISO: nowISO,
-        label: `Hôm nay (${formatVNDate(nowISO)})`
+        ...t,
+        scheduledTime: t.scheduledTime || null,
+        remindBefore: Number(t.remindBefore || 0),
+        postponeCount: Number(t.postponeCount || 0),
+        completedAt: t.completedAt || (t.done ? (t.scheduledDate || todayISO()) : null)
       };
     }
 
-    function getTasksInPeriod(range) {
-      const nowISO = todayISO();
-      return (state.tasks || []).filter(t => {
-        const inRange = (d) => d && d >= range.startISO && d <= range.endISO;
-        if (inRange(t.completedAt)) return true;
-        if (inRange(t.scheduledDate)) return true;
-        if (inRange(t.deadlineDate)) return true;
-        if (!t.done && range.key === 'DAY' && ((t.deadlineDate && t.deadlineDate < nowISO) || (t.scheduledDate && t.scheduledDate < nowISO))) {
-          return true;
-        }
-        return false;
-      });
+    function normalizeProjectsList(rawProjects) {
+      const list = Array.isArray(rawProjects) && rawProjects.length > 0
+        ? rawProjects.map(p => ({ id: p.id, name: p.name, color: p.color || '#2563EB' }))
+        : DEFAULT_PROJECTS.map(p => ({ ...p }));
+      if (!list.some(p => p.id === 'p_canhan' || /cá nhân|đời sống|gia đình/i.test(p.name || ''))) {
+        list.push({ id: 'p_canhan', name: 'Việc cá nhân / Đời sống', color: '#8B5CF6' });
+      }
+      return list;
     }
 
-    window.setReportPeriod = function (periodKey) {
-      reportPeriod = periodKey || 'DAY';
-      document.querySelectorAll('.period-btn').forEach(btn => {
-        const active = btn.dataset.period === reportPeriod;
-        btn.className = active
-          ? 'period-btn bg-white text-blue-700 py-1.5 rounded-lg shadow-2xs transition'
-          : 'period-btn text-gray-600 py-1.5 rounded-lg transition';
-      });
-      renderSummary();
-    };
+    function getProject(id) {
+      return state.projects.find(p => String(p.id) === String(id)) || state.projects[0];
+    }
+
+    function updateSyncBadge(label) {
+      const badge = document.getElementById('sync-status');
+      if (!badge) return;
+      const t = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+      badge.textContent = `${label} • ${t}`;
+    }
 
     function loadData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
-          || localStorage.getItem('congtrinh_chat_tasks_v211')
-          || localStorage.getItem('congtrinh_chat_tasks_v210')
-          || localStorage.getItem('congtrinh_chat_tasks_v209')
-          || localStorage.getItem('congtrinh_chat_tasks_v208')
-          || localStorage.getItem('congtrinh_chat_tasks_v207')
-          || localStorage.getItem('congtrinh_chat_tasks_v206')
-          || localStorage.getItem('congtrinh_chat_tasks_v205')
-          || localStorage.getItem('congtrinh_chat_tasks_v204')
-          || localStorage.getItem('congtrinh_chat_tasks_v203')
-          || localStorage.getItem('congtrinh_chat_tasks_v202')
-          || localStorage.getItem('congtrinh_chat_tasks_v201')
-          || localStorage.getItem('congtrinh_chat_tasks_v2')
-          || localStorage.getItem('congtrinh_chat_tasks_v1');
+          || localStorage.getItem('mytag_tasks_v300')
+          || localStorage.getItem('congtrinh_chat_tasks_v212');
         if (raw) {
           const parsed = JSON.parse(raw);
           const parsedUpdated = Number(parsed.updatedAt || 0);
@@ -1109,11 +583,8 @@
           const hasAnyLogs = Array.isArray(parsed.chatLogs) && parsed.chatLogs.length > 0;
           if (parsedUpdated > 0 || hasAnyTasks || hasAnyLogs) {
             state.projects = normalizeProjectsList(parsed.projects);
-            if (Array.isArray(parsed.tasks)) {
-              state.tasks = parsed.tasks.map(normalizeTaskItem);
-            }
+            if (Array.isArray(parsed.tasks)) state.tasks = parsed.tasks.map(normalizeTaskItem);
             if (Array.isArray(parsed.chatLogs)) state.chatLogs = parsed.chatLogs;
-            if (Array.isArray(parsed.reviewLogs)) state.reviewLogs = parsed.reviewLogs;
             state.revision = Number(parsed.revision || 1);
             state.updatedAt = parsedUpdated > 0 ? parsedUpdated : Date.now();
             hasLocalData = true;
@@ -1138,189 +609,247 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       }
       updateReminderBadge();
-      updateSyncBadge(dbRef ? 'Đang đồng bộ...' : 'Local only');
+      updateSyncBadge(dbRef ? 'Đang đồng bộ...' : 'Local');
       if (markModified) pushToCloud();
     }
 
-    // ==================== HỆ THỐNG ĐÁNH GIÁ HIỆU QUẢ CHỈ DÀNH CHO CÔNG VIỆC / DỰ ÁN ====================
-    function isTaskEvaluable(task) {
-      const proj = getProject(task.projectId);
-      return Boolean(proj && proj.evaluable !== false);
+    function initCloudSync() {
+      try {
+        const app = initializeApp(FIREBASE_CONFIG);
+        const db = getDatabase(app);
+        dbRef = ref(db, `workspaces/${SYNC_ROOM_ID}/state`);
+
+        onValue(dbRef, (snap) => {
+          const remote = snap.val();
+          if (!remote || !Array.isArray(remote.projects)) {
+            if (hasLocalData && state.updatedAt > 0) pushToCloud();
+            else updateSyncBadge('Sẵn sàng');
+            return;
+          }
+
+          if (remote.lastWriter === CLIENT_ID && Number(remote.revision || 0) <= Number(state.revision || 0)) {
+            updateSyncBadge('Đã đồng bộ');
+            return;
+          }
+
+          const remoteRev = Number(remote.revision || 0);
+          const localRev = Number(state.revision || 0);
+          const remoteTime = Number(remote.updatedAt || 0);
+          const localTime = Number(state.updatedAt || 0);
+          const isRemoteNewer = remoteRev > localRev || (remoteRev === localRev && remoteTime > localTime);
+
+          if (!hasLocalData || isRemoteNewer) {
+            isRemoteUpdating = true;
+            state = {
+              ...state,
+              ...remote,
+              version: APP_VERSION,
+              revision: Math.max(remoteRev, localRev),
+              projects: normalizeProjectsList(remote.projects),
+              tasks: Array.isArray(remote.tasks) ? remote.tasks.map(normalizeTaskItem) : [],
+              chatLogs: Array.isArray(remote.chatLogs) ? remote.chatLogs : [],
+              updatedAt: remoteTime || Date.now()
+            };
+            hasLocalData = true;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            updateReminderBadge();
+            refreshAllViews();
+            isRemoteUpdating = false;
+          } else if (hasLocalData && (localRev > remoteRev || localTime > remoteTime)) {
+            pushToCloud();
+          }
+          updateSyncBadge('Đã đồng bộ');
+        }, () => {
+          updateSyncBadge('Lỗi mạng');
+        });
+      } catch (e) {
+        console.error(e);
+        updateSyncBadge('Local');
+      }
     }
 
-    function calculatePersonalEvaluation(subsetTasks = null) {
-      const allTasksInScope = Array.isArray(subsetTasks) ? subsetTasks : (state.tasks || []);
-      const tasks = allTasksInScope.filter(isTaskEvaluable);
-      const excludedCount = allTasksInScope.length - tasks.length;
+    function pushToCloud() {
+      if (!dbRef || isRemoteUpdating || !hasLocalData || state.updatedAt <= 0) return;
+      set(dbRef, state)
+        .then(() => updateSyncBadge('Đã đồng bộ'))
+        .catch(() => updateSyncBadge('Lỗi mạng'));
+    }
 
-      if (tasks.length === 0) {
-        return {
-          totalScore: 100,
-          stars: 5.0,
-          rankLabel: 'Xuất sắc',
-          rankClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-          ontimeScore: 45,
-          postponeScore: 25,
-          disciplineScore: 30,
-          postponeCountTotal: 0,
-          lateOrOverdueCount: 0,
-          doneCount: 0,
-          totalCount: 0,
-          excludedCount,
-          feedback: [
-            excludedCount > 0
-              ? `• Đã tách ${excludedCount} việc cá nhân/đời sống không tính điểm; chưa có đầu mục công việc/dự án cần chấm trong kỳ.`
-              : '• Chưa có công việc hoặc dự án nào trong kỳ này — khởi điểm 5.0 ⭐.'
-          ]
-        };
+    // ==================== THÔNG BÁO & NHẮC VIỆC ====================
+    function updateNotificationPermissionUI() {
+      const btn = document.getElementById('btn-notify-perm');
+      const desc = document.getElementById('notify-status-desc');
+      if (!('Notification' in window)) {
+        if (btn) btn.classList.add('hidden');
+        if (desc) desc.textContent = 'Đang hiển thị thẻ nhắc trực tiếp trên màn hình.';
+        return;
       }
+      if (Notification.permission === 'granted') {
+        if (btn) {
+          btn.textContent = '🔔 Đã bật';
+          btn.className = 'text-[10px] sm:text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-1 rounded-full transition';
+        }
+        if (desc) desc.textContent = 'Đã bật thông báo trình duyệt và thẻ nhắc nổi khi tới giờ.';
+      } else if (Notification.permission === 'denied') {
+        if (btn) {
+          btn.textContent = '🔕 Bị chặn';
+          btn.className = 'text-[10px] sm:text-[11px] font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-1 rounded-full transition';
+        }
+        if (desc) desc.textContent = 'Thông báo đang bị chặn trong cài đặt trình duyệt.';
+      }
+    }
 
-      const nowISO = todayISO();
-      let ontimePenalty = 0;
-      let postponeCountTotal = 0;
-      let lateOrOverdueCount = 0;
-      let overdueScheduledOpen = 0;
+    window.requestSystemNotificationPermission = async function () {
+      if (!('Notification' in window)) {
+        showToast('Trình duyệt chỉ hỗ trợ thẻ nhắc trong app');
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      updateNotificationPermissionUI();
+      if (perm === 'granted') {
+        showToast('Đã bật thông báo');
+        checkDueAlarmsNow();
+      }
+    };
 
-      for (const t of tasks) {
-        const pCount = Number(t.postponeCount || 0);
-        if (pCount > 0) postponeCountTotal += pCount;
+    function playGentleChime() {
+      try { if (navigator.vibrate) navigator.vibrate([120, 70, 120]); } catch (_) {}
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+        osc.frequency.setValueAtTime(1174.66, audioCtx.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.45);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.46);
+      } catch (_) {}
+    }
 
-        if (t.done) {
-          const doneDate = t.completedAt || nowISO;
-          if (t.deadlineDate) {
-            const lateDays = daysBetweenISO(doneDate, t.deadlineDate);
-            if (lateDays > 0) {
-              lateOrOverdueCount += 1;
-              ontimePenalty += Math.min(15, 5 + lateDays * 3);
+    function showInAppAlarmBanner(task, kindLabel) {
+      const banner = document.getElementById('inapp-alarm-banner');
+      if (!banner) return;
+      const proj = getProject(task.projectId);
+      document.getElementById('inapp-alarm-badge').textContent = `🔔 ${kindLabel}`;
+      document.getElementById('inapp-alarm-title').textContent = task.title;
+      document.getElementById('inapp-alarm-meta').textContent =
+        `${proj.name}${task.scheduledTime ? ` • ${task.scheduledTime}` : ''}${task.deadlineDate ? ` • Hạn ${formatVNDate(task.deadlineDate)}` : ''}`;
+
+      const doneBtn = document.getElementById('inapp-alarm-done-btn');
+      if (task.id) {
+        doneBtn.classList.remove('hidden');
+        doneBtn.onclick = () => {
+          toggleTaskDone(task.id, true);
+          dismissInAppAlarm();
+          showToast('Đã đánh dấu hoàn thành');
+        };
+      } else {
+        doneBtn.classList.add('hidden');
+      }
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+    }
+
+    window.dismissInAppAlarm = function () {
+      const banner = document.getElementById('inapp-alarm-banner');
+      if (banner) {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }
+    };
+
+    window.sendTestNotification = async function () {
+      if ('Notification' in window && Notification.permission !== 'granted') {
+        await requestSystemNotificationPermission();
+      }
+      const sampleTask = state.tasks.find(t => !t.done) || {
+        id: '',
+        title: 'Kiểm tra thẻ nhắc công việc',
+        projectId: state.projects[0].id,
+        scheduledTime: nowTimeHHMM()
+      };
+      triggerTaskNotification(sampleTask, 'BÁO THỬ', true);
+    };
+
+    async function triggerTaskNotification(task, kindLabel, isManualTest = false) {
+      const proj = getProject(task.projectId);
+      const bodyText = `[${proj.name}] ${task.title}${task.scheduledTime ? ` • ${task.scheduledTime}` : ''}`;
+      playGentleChime();
+      showInAppAlarmBanner(task, kindLabel);
+
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      try {
+        const n = new Notification(`${kindLabel}: ${task.title}`, {
+          body: bodyText,
+          tag: isManualTest ? `test_${Date.now()}` : `mytag_${task.id}_${kindLabel}`
+        });
+        n.onclick = () => { window.focus(); n.close(); };
+      } catch (_) {}
+    }
+
+    function getNotifiedMap() {
+      try { return JSON.parse(localStorage.getItem(NOTIFIED_STORAGE_KEY) || '{}'); } catch { return {}; }
+    }
+
+    function setNotifiedKey(key) {
+      const map = getNotifiedMap();
+      map[key] = Date.now();
+      localStorage.setItem(NOTIFIED_STORAGE_KEY, JSON.stringify(Object.fromEntries(Object.entries(map).slice(-250))));
+    }
+
+    function checkDueAlarmsNow() {
+      const now = new Date();
+      const curDate = todayISO();
+      const curTime = nowTimeHHMM();
+      const notified = getNotifiedMap();
+
+      for (const t of state.tasks) {
+        if (t.done) continue;
+        const targetTime = t.scheduledTime || '08:00';
+        const remindBeforeMin = Number(t.remindBefore || 0);
+
+        if (t.scheduledDate && t.scheduledTime && remindBeforeMin > 0) {
+          const exactDt = parseLocalDateTime(t.scheduledDate, t.scheduledTime);
+          if (exactDt) {
+            const earlyDt = new Date(exactDt.getTime() - remindBeforeMin * 60000);
+            if (now >= earlyDt && now < exactDt) {
+              const preKey = `pre_${t.id}_${t.scheduledDate}_${t.scheduledTime}_${remindBeforeMin}`;
+              if (!notified[preKey]) {
+                setNotifiedKey(preKey);
+                triggerTaskNotification(t, `NHẮC TRƯỚC ${remindBeforeMin}P`);
+              }
             }
           }
-        } else {
-          if (t.deadlineDate && nowISO > t.deadlineDate) {
-            lateOrOverdueCount += 1;
-            const overdueDays = daysBetweenISO(nowISO, t.deadlineDate);
-            ontimePenalty += Math.min(18, 7 + overdueDays * 3);
+        }
+
+        if (t.scheduledDate === curDate && curTime >= targetTime) {
+          const schedKey = `sched_${t.id}_${curDate}_${targetTime}`;
+          if (!notified[schedKey]) {
+            setNotifiedKey(schedKey);
+            triggerTaskNotification(t, t.scheduledTime ? `HẸN ${t.scheduledTime}` : 'HÔM NAY');
           }
-          if (t.scheduledDate && nowISO > t.scheduledDate) {
-            overdueScheduledOpen += 1;
+        }
+
+        if (t.deadlineDate && curDate >= t.deadlineDate) {
+          const dueKey = `due_${t.id}_${curDate}`;
+          if (!notified[dueKey]) {
+            setNotifiedKey(dueKey);
+            triggerTaskNotification(t, curDate > t.deadlineDate ? 'QUÁ HẠN' : 'TỚI HẠN');
           }
         }
       }
-
-      const ontimeScore = Math.max(0, Math.round((45 - ontimePenalty) * 10) / 10);
-      const postponeScore = Math.max(0, Math.round((25 - postponeCountTotal * 5) * 10) / 10);
-
-      let disciplinePenalty = 0;
-      if (overdueScheduledOpen > 0) {
-        disciplinePenalty += Math.min(15, overdueScheduledOpen * 4);
-      }
-      const openUrgentCount = tasks.filter(t => !t.done && t.urgency === 'urgent').length;
-      if (openUrgentCount > 3) {
-        disciplinePenalty += Math.min(10, (openUrgentCount - 3) * 2);
-      }
-      const doneCount = tasks.filter(t => t.done).length;
-      if (tasks.length >= 4 && doneCount === 0) {
-        disciplinePenalty += 8;
-      }
-
-      const disciplineScore = Math.max(0, Math.round((30 - disciplinePenalty) * 10) / 10);
-      const totalScore = Math.max(0, Math.min(100, Math.round(ontimeScore + postponeScore + disciplineScore)));
-
-      let stars = 1.0;
-      let rankLabel = 'Tệ';
-      let rankClass = 'bg-rose-50 text-rose-700 border-rose-200';
-
-      if (totalScore >= 90) {
-        stars = 5.0;
-        rankLabel = 'Xuất sắc';
-        rankClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
-      } else if (totalScore >= 80) {
-        stars = 4.5;
-        rankLabel = 'Tốt';
-        rankClass = 'bg-blue-50 text-blue-700 border-blue-200';
-      } else if (totalScore >= 65) {
-        stars = 4.0;
-        rankLabel = 'Khá';
-        rankClass = 'bg-sky-50 text-sky-700 border-sky-200';
-      } else if (totalScore >= 50) {
-        stars = 3.0;
-        rankLabel = 'Trung bình';
-        rankClass = 'bg-amber-50 text-amber-700 border-amber-200';
-      } else if (totalScore >= 35) {
-        stars = 2.0;
-        rankLabel = 'Kém';
-        rankClass = 'bg-orange-50 text-orange-700 border-orange-200';
-      } else {
-        stars = 1.0;
-        rankLabel = 'Tệ';
-        rankClass = 'bg-rose-50 text-rose-700 border-rose-200';
-      }
-
-      const feedback = [];
-      if (lateOrOverdueCount === 0) {
-        feedback.push('• Đúng hạn tốt: không có việc công việc/dự án trễ hạn hoặc quá hạn.');
-      } else {
-        feedback.push(`• Hạn chót: có ${lateOrOverdueCount} việc công việc/dự án trễ hạn hoặc quá hạn.`);
-      }
-      if (postponeCountTotal === 0) {
-        feedback.push('• Giữ cam kết tốt: không dời deadline công việc/dự án lần nào.');
-      } else {
-        feedback.push(`• Dời hạn ${postponeCountTotal} lần: cần ước lượng sát thời gian hơn.`);
-      }
-      if (overdueScheduledOpen > 0) {
-        feedback.push(`• Kỷ luật lịch làm: còn ${overdueScheduledOpen} việc quá ngày làm chưa xử lý.`);
-      } else {
-        feedback.push('• Kỷ luật thực hiện tốt: bám sát lịch làm việc.');
-      }
-      if (excludedCount > 0) {
-        feedback.push(`• Đã loại ${excludedCount} đầu mục không đánh giá (cá nhân/nhắc lịch) khỏi phép tính điểm.`);
-      }
-
-      return {
-        totalScore,
-        stars,
-        rankLabel,
-        rankClass,
-        ontimeScore,
-        postponeScore,
-        disciplineScore,
-        postponeCountTotal,
-        lateOrOverdueCount,
-        doneCount,
-        totalCount: tasks.length,
-        excludedCount,
-        feedback
-      };
-    }
-
-    window.savePerformanceSnapshot = function () {
-      const range = getPeriodRange(reportPeriod);
-      const periodTasks = getTasksInPeriod(range);
-      const ev = calculatePersonalEvaluation(periodTasks);
-      const snap = {
-        id: 'rev_' + Date.now(),
-        periodName: range.name,
-        periodLabel: range.label,
-        date: todayISO(),
-        time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }),
-        totalScore: ev.totalScore,
-        stars: ev.stars,
-        rankLabel: ev.rankLabel,
-        doneCount: ev.doneCount,
-        totalCount: ev.totalCount,
-        postponeCountTotal: ev.postponeCountTotal
-      };
-      state.reviewLogs = [snap, ...(state.reviewLogs || [])].slice(0, 15);
-      saveData(true);
-      renderSummary();
-    };
-
-    function getPriorityTasks() {
-      return state.tasks.filter(t => !t.done && Boolean(t.priorityNow)).slice(0, MAX_PRIORITY_TASKS);
     }
 
     function getReminderLists() {
       const activeTasks = state.tasks.filter(t => !t.done);
-      const priorityNow = getPriorityTasks();
+      const priorityNow = activeTasks.filter(t => Boolean(t.priorityNow)).slice(0, MAX_PRIORITY_TASKS);
       const nowISO = todayISO();
       const doNow = activeTasks.filter(t => t.urgency === 'urgent' || t.scheduledDate === nowISO);
       const dueSoon = activeTasks.filter(t => {
@@ -1334,63 +863,49 @@
 
     function updateReminderBadge() {
       const { alertCount } = getReminderLists();
-      const btn = document.getElementById('header-alert-btn');
-      const cnt = document.getElementById('header-alert-count');
-      if (cnt) cnt.textContent = alertCount;
-      if (btn) btn.classList.toggle('hidden', alertCount === 0);
+      document.getElementById('header-alert-count').textContent = alertCount;
+      document.getElementById('header-alert-btn').classList.toggle('hidden', alertCount === 0);
     }
 
-    function escapeHTML(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function getProject(id) {
-      return state.projects.find(p => String(p.id) === String(id)) || state.projects[0];
-    }
-
-    function refreshAllViews() {
-      syncChatProjectSelect();
-      renderChatHistory();
-      if (!document.getElementById('view-tasks').classList.contains('hidden')) renderTasksList();
-      if (!document.getElementById('view-reminders').classList.contains('hidden')) renderReminders();
-      if (!document.getElementById('view-projects').classList.contains('hidden')) renderProjectsList();
-      if (!document.getElementById('view-summary').classList.contains('hidden')) renderSummary();
-    }
-
+    // ==================== ĐIỀU HƯỚNG & HIỂN THỊ ====================
     window.switchTab = function (tabName) {
       const titles = {
-        chat: 'CHAT THÊM VIỆC',
-        tasks: 'SỔ CÔNG VIỆC',
-        reminders: 'LỊCH NHẮC NHỞ',
-        projects: 'DANH SÁCH CÔNG TRÌNH',
-        summary: 'TỔNG HỢP TIẾN ĐỘ'
+        chat: 'THÊM VIỆC',
+        tasks: 'HÔM NAY',
+        projects: 'CÔNG TRÌNH',
+        summary: 'TỔNG QUAN'
       };
-      document.getElementById('header-title').textContent = titles[tabName] || 'QUẢN LÝ VIỆC';
-      ['chat', 'tasks', 'reminders', 'projects', 'summary'].forEach(v => {
+      document.getElementById('header-title').textContent = titles[tabName] || 'MY-TAG';
+      ['chat', 'tasks', 'projects', 'summary'].forEach(v => {
         document.getElementById('view-' + v).classList.toggle('hidden', v !== tabName);
       });
       document.querySelectorAll('.nav-tab').forEach(btn => {
         const active = btn.dataset.nav === tabName;
-        btn.classList.toggle('text-blue-600', active);
-        btn.classList.toggle('font-semibold', active);
-        btn.classList.toggle('border-blue-600', active);
-        btn.classList.toggle('text-gray-500', !active);
-        btn.classList.toggle('font-medium', !active);
-        btn.classList.toggle('border-transparent', !active);
+        btn.className = active
+          ? 'nav-tab flex flex-col items-center justify-center py-1.5 text-[11px] font-semibold text-blue-600 border-t-2 border-blue-600'
+          : 'nav-tab flex flex-col items-center justify-center py-1.5 text-[11px] font-medium text-gray-500 border-t-2 border-transparent';
       });
       refreshAllViews();
       if (tabName === 'chat') scrollChatBottom();
     };
 
-    // ==================== VOICE INPUT ====================
-    let recognition = null;
-    let isListening = false;
-    let baseVoiceText = '';
+    function refreshAllViews() {
+      syncChatProjectSelect();
+      renderChatHistory();
+      if (!document.getElementById('view-tasks').classList.contains('hidden')) {
+        renderReminders();
+        renderTasksList();
+      }
+      if (!document.getElementById('view-projects').classList.contains('hidden')) renderProjectsList();
+      if (!document.getElementById('view-summary').classList.contains('hidden')) renderSummary();
+    }
 
+    function scrollChatBottom() {
+      const box = document.getElementById('chat-messages');
+      if (box) box.scrollTop = box.scrollHeight;
+    }
+
+    // ==================== NHẬP VIỆC & GIỌNG NÓI ====================
     function stripToneAndNormalize(str) {
       return String(str || '')
         .toLowerCase()
@@ -1401,96 +916,6 @@
         .trim();
     }
 
-    function pickBestTranscript(resultsList) {
-      if (!resultsList || !resultsList.length) return '';
-      const alts = [];
-      for (let i = 0; i < resultsList.length; i++) {
-        const t = (resultsList[i].transcript || '').trim();
-        if (t) alts.push(t);
-      }
-      if (!alts.length) return '';
-      if (alts.length === 1) return alts[0];
-
-      const knownHints = [
-        ...state.projects.map(p => stripToneAndNormalize(p.name)),
-        'cong trinh', 'gap', 'lam sau', 'hom nay', 'ngay mai', 'ban giao', 'han chot', 'di cho', 'dam cuoi', 'ship hang', 'nhac truoc', 'bao truoc'
-      ];
-
-      let best = alts[0];
-      let bestScore = -1;
-      for (const cand of alts) {
-        const norm = stripToneAndNormalize(cand);
-        let score = 0;
-        for (const kw of knownHints) {
-          if (kw && norm.includes(kw)) score += 3;
-        }
-        if (/[àáảãạăắằẳẵặâấầẩẫậèéẻẽẹêếềểễệìíỉĩịòóỏõọôốồổỗộơớờởỡợùúủũụưứừửữựỳýỷỹỵđ]/i.test(cand)) {
-          score += 1;
-        }
-        if (score > bestScore) {
-          bestScore = score;
-          best = cand;
-        }
-      }
-      return best;
-    }
-
-    window.toggleVoiceInput = function () {
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRec) {
-        alert('Trình duyệt hiện tại chưa hỗ trợ nhận diện giọng nói trực tiếp.');
-        return;
-      }
-      if (isListening && recognition) {
-        recognition.stop();
-        return;
-      }
-      recognition = new SpeechRec();
-      recognition.lang = 'vi-VN';
-      recognition.interimResults = true;
-      recognition.maxAlternatives = 5;
-
-      const btn = document.getElementById('btn-voice');
-      const statusEl = document.getElementById('voice-status');
-      const inputEl = document.getElementById('chat-input');
-      baseVoiceText = inputEl.value.trim();
-
-      recognition.onstart = () => {
-        isListening = true;
-        btn.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-700');
-        statusEl.classList.remove('hidden');
-      };
-      recognition.onresult = (event) => {
-        let finalChunk = '';
-        let interimChunk = '';
-        for (let i = event.resultIndex; i < event.results.length; i++) {
-          const res = event.results[i];
-          const chosen = pickBestTranscript(res);
-          if (res.isFinal) {
-            finalChunk += (finalChunk ? ' ' : '') + chosen;
-          } else {
-            interimChunk += (interimChunk ? ' ' : '') + chosen;
-          }
-        }
-        if (finalChunk) {
-          baseVoiceText = baseVoiceText ? `${baseVoiceText}; ${finalChunk}` : finalChunk;
-        }
-        const combined = interimChunk
-          ? (baseVoiceText ? `${baseVoiceText} ${interimChunk}` : interimChunk)
-          : baseVoiceText;
-        if (combined) {
-          inputEl.value = combined;
-          inputEl.focus();
-        }
-      };
-      recognition.onend = () => {
-        isListening = false;
-        btn.classList.remove('bg-rose-100', 'border-rose-400', 'text-rose-700');
-        statusEl.classList.add('hidden');
-      };
-      recognition.start();
-    };
-
     function resolveExplicitDate(str, baseISO) {
       const m = str.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/);
       if (!m) return null;
@@ -1499,9 +924,6 @@
       if (month < 1 || month > 12 || day < 1 || day > 31) return null;
       let year = m[3] ? parseInt(m[3], 10) : parseInt(baseISO.split('-')[0], 10);
       if (year < 100) year += 2000;
-      const candidate = new Date(year, month - 1, day);
-      const baseDate = new Date(...baseISO.split('-').map((n, idx) => idx === 1 ? n - 1 : Number(n)));
-      if (!m[3] && (baseDate - candidate) > 180 * 86400000) year += 1;
       return toISODate(new Date(year, month - 1, day));
     }
 
@@ -1514,18 +936,13 @@
       const period = m[3] || '';
       if (hour < 0 || hour > 23 || minute < 0 || minute > 59) return null;
 
-      if ((/chiều|tối|pm/.test(period)) && hour >= 1 && hour <= 11) {
+      if (((/chiều|tối|pm/.test(period)) || (!period && hour >= 1 && hour <= 6 && /\bchiều\b|\btối\b/.test(lower))) && hour >= 1 && hour <= 11) {
         hour += 12;
       } else if (/trưa/.test(period) && hour >= 1 && hour <= 10) {
         hour += 12;
-      } else if (/đêm/.test(period) && hour === 12) {
+      } else if ((/sáng|am|đêm/.test(period)) && hour === 12) {
         hour = 0;
-      } else if (/sáng|am/.test(period) && hour === 12) {
-        hour = 0;
-      } else if (!period && hour >= 1 && hour <= 6 && /\bchiều\b|\btối\b/.test(lower)) {
-        hour += 12;
       }
-
       return `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
     }
 
@@ -1533,13 +950,7 @@
       const lower = str.toLowerCase();
       if (/(?:nhắc|báo)\s*trước\s*30\s*(?:p|phút)/i.test(lower)) return 30;
       if (/(?:nhắc|báo)\s*trước\s*15\s*(?:p|phút)/i.test(lower)) return 15;
-      if (/(?:nhắc|báo)\s*trước\s*nửa\s*(?:tiếng|giờ)/i.test(lower)) return 30;
       return chatSelectedRemindBefore;
-    }
-
-    function detectPersonalProjectId() {
-      const pMatch = state.projects.find(p => p.id === 'p_canhan' || p.evaluable === false);
-      return pMatch ? pMatch.id : state.projects[0].id;
     }
 
     function parseSingleTask(rawText) {
@@ -1549,8 +960,8 @@
 
       let urgency = 'normal';
       if (chatSelectedUrgency !== 'auto') urgency = chatSelectedUrgency;
-      else if (/(gấp|khẩn|làm ngay|ưu tiên|urgent|hôm nay phải xong)/i.test(lower) || /\bgap\b|\bkhan\b|\blam ngay\b/.test(normLower)) urgency = 'urgent';
-      else if (/(làm sau|từ từ|để sau|chưa gấp|khi nào rảnh|backlog|chờ)/i.test(lower) || /\blam sau\b|\btu tu\b|\bde sau\b/.test(normLower)) urgency = 'later';
+      else if (/(gấp|khẩn|làm ngay|urgent)/i.test(lower) || /\bgap\b|\bkhan\b/.test(normLower)) urgency = 'urgent';
+      else if (/(làm sau|từ từ|để sau|chưa gấp)/i.test(lower) || /\blam sau\b|\btu tu\b/.test(normLower)) urgency = 'later';
 
       const manualProj = document.getElementById('chat-project-select').value;
       let projectId = state.projects[0].id;
@@ -1562,53 +973,25 @@
           lower.includes(p.name.toLowerCase()) ||
           (p.name.length >= 3 && normLower.includes(stripToneAndNormalize(p.name)))
         );
-        if (matched) {
-          projectId = matched.id;
-        } else if (
-          /(đi chợ|đám cưới|cưới hỏi|sinh nhật|đám giỗ|giỗ|khám bệnh|đi chơi|cà phê|nhắc lịch|cá nhân|gia đình)/i.test(lower) ||
-          /\bdi cho\b|\bdam cuoi\b|\bsinh nhat\b|\bkham benh\b|\bdi choi\b|\bnhac lich\b/.test(normLower)
-        ) {
-          projectId = detectPersonalProjectId();
+        if (matched) projectId = matched.id;
+        else if (/(đi chợ|đám cưới|sinh nhật|giỗ|khám bệnh|cá nhân|gia đình)/i.test(lower)) {
+          const personal = state.projects.find(p => p.id === 'p_canhan');
+          if (personal) projectId = personal.id;
         }
       }
 
       const scheduledTime = extractScheduledTime(rawText);
       const remindBefore = extractRemindBefore(rawText);
 
-      let timeHint = '';
-      if (/\bsáng\b/i.test(lower)) timeHint = 'Sáng';
-      else if (/\btrưa\b/i.test(lower)) timeHint = 'Trưa';
-      else if (/\bchiều\b/i.test(lower)) timeHint = 'Chiều';
-      else if (/\btối\b/i.test(lower)) timeHint = 'Tối';
-
       let scheduledDate = null;
       if (/ngày mốt|\bmốt\b/i.test(lower)) scheduledDate = addDaysISO(baseToday, 2);
       else if (/(ngày mai|\bmai\b)/i.test(lower)) scheduledDate = addDaysISO(baseToday, 1);
       else if (/hôm nay/i.test(lower)) scheduledDate = baseToday;
-      else {
-        const wdMap = [
-          { re: /chủ nhật|cn/i, wd: 0 },
-          { re: /thứ\s*2|thứ hai/i, wd: 1 },
-          { re: /thứ\s*3|thứ ba/i, wd: 2 },
-          { re: /thứ\s*4|thứ tư/i, wd: 3 },
-          { re: /thứ\s*5|thứ năm/i, wd: 4 },
-          { re: /thứ\s*6|thứ sáu/i, wd: 5 },
-          { re: /thứ\s*7|thứ bảy/i, wd: 6 }
-        ];
-        const foundWd = wdMap.find(item => item.re.test(lower));
-        if (foundWd) {
-          const curWd = new Date().getDay();
-          let delta = (foundWd.wd - curWd + 7) % 7;
-          if (delta === 0) delta = 7;
-          scheduledDate = addDaysISO(baseToday, delta);
-        }
-      }
 
       let deadlineDate = null;
-      const relDeadlineMatch = lower.match(/(\d+)\s*ngày\s*(nữa|sau)?\s*(?:bàn giao|xong|hoàn thành|hạn|deadline|nộp|giao)?/i);
+      const relDeadlineMatch = lower.match(/(\d+)\s*ngày\s*(nữa|sau)?\s*(?:bàn giao|xong|hạn|deadline|nộp|giao)?/i);
       if (relDeadlineMatch) {
-        const daysAfter = parseInt(relDeadlineMatch[1], 10);
-        deadlineDate = addDaysISO(scheduledDate || baseToday, daysAfter);
+        deadlineDate = addDaysISO(scheduledDate || baseToday, parseInt(relDeadlineMatch[1], 10));
       } else {
         const explicitDate = resolveExplicitDate(lower, baseToday);
         if (explicitDate) {
@@ -1617,29 +1000,29 @@
         }
       }
 
-      if (!scheduledDate) scheduledDate = baseToday;
-
-      return { title: rawText.trim(), projectId, urgency, scheduledDate, scheduledTime, remindBefore, deadlineDate, timeHint };
+      return {
+        title: rawText.trim(),
+        projectId,
+        urgency,
+        scheduledDate: scheduledDate || baseToday,
+        scheduledTime,
+        remindBefore,
+        deadlineDate
+      };
     }
 
     function syncChatProjectSelect() {
       const sel = document.getElementById('chat-project-select');
       const cur = sel.value;
-      sel.innerHTML = `<option value="AUTO">🤖 Tự nhận công trình</option>` +
-        state.projects.map(p => `<option value="${escapeHTML(p.id)}">${p.evaluable === false ? '🌿' : '🏗️'} ${escapeHTML(p.name)}</option>`).join('');
+      sel.innerHTML = `<option value="AUTO">Tự nhận</option>` +
+        state.projects.map(p => `<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)}</option>`).join('');
       if (cur && (cur === 'AUTO' || state.projects.some(p => String(p.id) === String(cur)))) sel.value = cur;
     }
 
     window.cycleChatRemindBefore = function () {
       const order = [0, 15, 30];
-      const nextIdx = (order.indexOf(chatSelectedRemindBefore) + 1) % order.length;
-      chatSelectedRemindBefore = order[nextIdx];
-      updateChatRemindChipUI();
-    };
-
-    function updateChatRemindChipUI() {
+      chatSelectedRemindBefore = order[(order.indexOf(chatSelectedRemindBefore) + 1) % order.length];
       const btn = document.getElementById('btn-chip-remind');
-      if (!btn) return;
       if (chatSelectedRemindBefore === 15) {
         btn.textContent = '⏰ Báo: Trước 15p';
         btn.className = 'text-xs px-2.5 py-1.5 rounded-lg border border-sky-500 bg-sky-50 text-sky-800 font-semibold shrink-0 transition';
@@ -1650,80 +1033,51 @@
         btn.textContent = '⏰ Báo: Đúng giờ';
         btn.className = 'text-xs px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 font-medium shrink-0 transition';
       }
-    }
+    };
 
     window.toggleChatUrgency = function (mode) {
-      chatSelectedUrgency = (chatSelectedUrgency === mode) ? 'auto' : mode;
-      const btnUrg = document.getElementById('btn-chip-urgent');
-      const btnLat = document.getElementById('btn-chip-later');
-      btnUrg.className = chatSelectedUrgency === 'urgent'
+      chatSelectedUrgency = chatSelectedUrgency === mode ? 'auto' : mode;
+      document.getElementById('btn-chip-urgent').className = chatSelectedUrgency === 'urgent'
         ? 'text-xs px-2.5 py-1.5 rounded-lg border border-rose-500 bg-rose-50 text-rose-700 font-semibold shrink-0 transition'
         : 'text-xs px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 font-medium shrink-0 transition';
-      btnLat.className = chatSelectedUrgency === 'later'
+      document.getElementById('btn-chip-later').className = chatSelectedUrgency === 'later'
         ? 'text-xs px-2.5 py-1.5 rounded-lg border border-amber-500 bg-amber-50 text-amber-700 font-semibold shrink-0 transition'
         : 'text-xs px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 font-medium shrink-0 transition';
     };
 
-    function scrollChatBottom() {
-      const box = document.getElementById('chat-messages');
-      if (box) box.scrollTop = box.scrollHeight;
-    }
-
     function renderChatHistory() {
       const box = document.getElementById('chat-messages');
-      const intro = box.firstElementChild ? box.firstElementChild.outerHTML : '';
-      const html = state.chatLogs.map(log => {
-        const rawItems = Array.isArray(log.items) ? log.items : [];
-        const badges = rawItems.map(it => {
-          const liveTask = it.id ? (state.tasks.find(t => t.id === it.id) || it) : it;
-          const proj = getProject(liveTask.projectId);
-          const rb = Number(liveTask.remindBefore || 0);
-          const timeBadge = liveTask.scheduledTime
-            ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">🕒 ${escapeHTML(liveTask.scheduledTime)}${rb > 0 ? ` (Báo trước ${rb}p)` : ''}</span>`
-            : '';
-          const noScoreBadge = proj.evaluable === false
-            ? `<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200">Không chấm điểm</span>`
-            : '';
-          const priBadge = liveTask.priorityNow
-            ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300">⭐ Ưu tiên</span>`
-            : '';
-          const urgTag = liveTask.urgency === 'urgent'
-            ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">🔥 Gấp</span>`
-            : liveTask.urgency === 'later'
-              ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">⏳ Làm sau</span>`
-              : `<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-gray-100 text-gray-600">Bình thường</span>`;
-          const editBtn = liveTask.id && state.tasks.some(t => t.id === liveTask.id)
-            ? `<button type="button" onclick="openEditTaskModal('${liveTask.id}')" class="shrink-0 text-[11px] font-semibold text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2 py-0.5 rounded-lg transition">✏️ Sửa</button>`
-            : '';
-
-          return `
-            <div class="flex items-start justify-between gap-2 pt-1.5 mt-1.5 border-t border-gray-100 first:border-0 first:pt-0 first:mt-0">
-              <div class="text-[11px] text-gray-700 space-y-1 min-w-0">
-                <div class="font-medium text-gray-900 break-words">• ${escapeHTML(liveTask.title)}</div>
-                <div class="flex flex-wrap items-center gap-1">
-                  <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded text-white" style="background:${proj.color}">${escapeHTML(proj.name)}</span>
-                  ${timeBadge}
-                  ${noScoreBadge}
-                  ${priBadge}
-                  ${urgTag}
-                  <span class="text-[10px] text-gray-500">📅 ${formatVNDate(liveTask.scheduledDate)}${liveTask.deadlineDate ? ` • ⏰ ${formatVNDate(liveTask.deadlineDate)}` : ''}</span>
-                </div>
+      if (!box || !box.firstElementChild) return;
+      const intro = box.firstElementChild.outerHTML;
+      const html = state.chatLogs.slice(-40).map(log => {
+        const items = (log.items || []).map(it => {
+          const t = state.tasks.find(x => x.id === it.id) || it;
+          const p = getProject(t.projectId);
+          const rb = Number(t.remindBefore || 0);
+          return `<div class="flex items-start justify-between gap-2 pt-1.5 mt-1.5 border-t border-gray-100 first:border-0 first:pt-0 first:mt-0">
+            <div class="text-[11px] text-gray-700 space-y-0.5 min-w-0">
+              <div class="font-medium text-gray-900 break-words">• ${escapeHTML(t.title)}</div>
+              <div class="text-[10px] text-gray-500 flex flex-wrap items-center gap-1">
+                <span class="font-semibold" style="color:${escapeHTML(p.color)}">${escapeHTML(p.name)}</span>
+                <span>• ${formatVNDate(t.scheduledDate)}</span>
+                ${t.scheduledTime ? `<span>• <b>${escapeHTML(t.scheduledTime)}</b>${rb ? ` (-${rb}p)` : ''}</span>` : ''}
+                ${t.deadlineDate ? `<span class="text-rose-600">• Hạn ${formatVNDate(t.deadlineDate)}</span>` : ''}
+                ${t.urgency === 'urgent' ? `<span class="text-rose-700 font-semibold">• 🔥 Gấp</span>` : (t.urgency === 'later' ? `<span class="text-amber-700">• ⏳ Sau</span>` : '')}
               </div>
-              ${editBtn}
             </div>
-          `;
+            ${t.id && state.tasks.some(x => x.id === t.id)
+              ? `<button type="button" onclick="openEditTaskModal('${t.id}')" class="shrink-0 text-[11px] font-semibold text-blue-600 bg-blue-50 hover:bg-blue-100 px-2 py-0.5 rounded-lg">Sửa</button>`
+              : ''}
+          </div>`;
         }).join('');
         return `
           <div class="flex justify-end">
             <div class="bg-blue-600 text-white rounded-2xl rounded-br-sm px-3.5 py-2 text-sm max-w-[85%]">
               <div>${escapeHTML(log.userText)}</div>
-              <div class="text-[10px] text-blue-100 mt-1 text-right">${escapeHTML(log.time || '')}</div>
+              <div class="text-[10px] text-blue-100 mt-0.5 text-right">${escapeHTML(log.time || '')}</div>
             </div>
           </div>
-          <div class="bg-white border border-gray-200 rounded-2xl rounded-bl-sm p-3 text-xs space-y-1.5 max-w-[94%] shadow-2xs">
-            <div class="font-semibold text-emerald-700">✓ Đã lưu ${rawItems.length || 1} việc</div>
-            ${badges}
-          </div>
+          <div class="bg-white border border-gray-200 rounded-2xl rounded-bl-sm p-3 text-xs max-w-[94%] shadow-2xs">${items}</div>
         `;
       }).join('');
       box.innerHTML = intro + html;
@@ -1750,12 +1104,9 @@
           scheduledTime: parsed.scheduledTime,
           remindBefore: parsed.remindBefore,
           deadlineDate: parsed.deadlineDate,
-          originalDeadline: parsed.deadlineDate,
           postponeCount: 0,
           completedAt: null,
-          timeHint: parsed.timeHint,
-          done: false,
-          createdAt: Date.now()
+          done: false
         };
         state.tasks.unshift(newTask);
         return newTask;
@@ -1766,23 +1117,80 @@
       if (chatSelectedUrgency !== 'auto') toggleChatUrgency(chatSelectedUrgency);
       if (chatSelectedRemindBefore !== 0) {
         chatSelectedRemindBefore = 0;
-        updateChatRemindChipUI();
+        document.getElementById('btn-chip-remind').textContent = '⏰ Báo: Đúng giờ';
+        document.getElementById('btn-chip-remind').className = 'text-xs px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 font-medium shrink-0 transition';
       }
       saveData(true);
       renderChatHistory();
       scrollChatBottom();
+      showToast(`Đã lưu ${createdItems.length} việc`);
       checkDueAlarmsNow();
     };
 
-    // ==================== PRIORITY (MAX 3) & FILTERS ====================
-    window.togglePriorityTask = function (id, silent = false) {
+    let recognition = null;
+    let isListening = false;
+    window.toggleVoiceInput = function () {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) return showToast('Trình duyệt không hỗ trợ giọng nói');
+      if (isListening && recognition) { recognition.stop(); return; }
+
+      recognition = new SpeechRec();
+      recognition.lang = 'vi-VN';
+      recognition.interimResults = true;
+      const btn = document.getElementById('btn-voice');
+      const statusEl = document.getElementById('voice-status');
+      const inputEl = document.getElementById('chat-input');
+      const baseText = inputEl.value.trim();
+
+      recognition.onstart = () => {
+        isListening = true;
+        btn.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-700');
+        statusEl.classList.remove('hidden');
+      };
+      recognition.onresult = (event) => {
+        let spoken = '';
+        for (let i = 0; i < event.results.length; i++) {
+          spoken += (spoken ? ' ' : '') + (event.results[i][0].transcript || '').trim();
+        }
+        if (spoken) inputEl.value = baseText ? `${baseText}; ${spoken}` : spoken;
+      };
+      recognition.onend = () => {
+        isListening = false;
+        btn.classList.remove('bg-rose-100', 'border-rose-400', 'text-rose-700');
+        statusEl.classList.add('hidden');
+      };
+      recognition.start();
+    };
+
+    // ==================== SỔ VIỆC & NHẮC NHỞ ====================
+    window.setProjectFilter = function (projId) { filterProjectId = projId || 'ALL'; renderTasksList(); };
+    window.setDayFilter = function (mode) {
+      filterDay = mode;
+      document.querySelectorAll('.dfilter-btn').forEach(b => {
+        b.className = b.dataset.dfilter === mode
+          ? 'dfilter-btn shrink-0 px-3 py-1 rounded-lg font-medium bg-blue-600 text-white'
+          : 'dfilter-btn shrink-0 px-3 py-1 rounded-lg font-medium bg-white border border-gray-200 text-gray-700';
+      });
+      renderTasksList();
+    };
+    window.setTaskUrgencyFilter = function (u) {
+      filterUrgency = u;
+      document.querySelectorAll('.ufilter-btn').forEach(b => {
+        const active = b.dataset.ufilter === u;
+        b.className = u === 'priority'
+          ? (active ? 'ufilter-btn bg-amber-500 text-white py-1.5 rounded-lg shadow-2xs font-semibold' : 'ufilter-btn text-amber-700 py-1.5 rounded-lg font-semibold')
+          : (active ? 'ufilter-btn bg-white text-gray-900 py-1.5 rounded-lg shadow-2xs font-semibold' : 'ufilter-btn text-gray-600 py-1.5 rounded-lg');
+      });
+      renderTasksList();
+    };
+
+    window.togglePriorityTask = function (id) {
       const t = state.tasks.find(x => x.id === id);
-      if (!t) return false;
+      if (!t) return;
       if (!t.priorityNow) {
-        const activePriCount = state.tasks.filter(x => !x.done && Boolean(x.priorityNow)).length;
+        const activePriCount = state.tasks.filter(x => !x.done && x.priorityNow).length;
         if (activePriCount >= MAX_PRIORITY_TASKS) {
-          alert(`Chỉ được chọn tối đa ${MAX_PRIORITY_TASKS} việc ưu tiên làm ngay. Hãy bỏ chọn ⭐ ở 1 việc khác trước.`);
-          return false;
+          return showToast(`Tối đa ${MAX_PRIORITY_TASKS} việc ưu tiên làm ngay`);
         }
         t.priorityNow = true;
         t.done = false;
@@ -1791,61 +1199,40 @@
         t.priorityNow = false;
       }
       saveData(true);
-      if (!silent) refreshAllViews();
-      return true;
+      refreshAllViews();
     };
 
-    window.setProjectFilter = function (projId) {
-      filterProjectId = projId || 'ALL';
-      renderTasksList();
-    };
-
-    window.setDayFilter = function (mode) {
-      filterDay = mode;
-      document.querySelectorAll('.dfilter-btn').forEach(b => {
-        const active = b.dataset.dfilter === mode;
-        b.className = active
-          ? 'dfilter-btn shrink-0 px-3 py-1 rounded-lg font-medium bg-blue-600 text-white'
-          : 'dfilter-btn shrink-0 px-3 py-1 rounded-lg font-medium bg-white border border-gray-200 text-gray-700';
-      });
-      renderTasksList();
-    };
-
-    window.setTaskUrgencyFilter = function (u) {
-      filterUrgency = u;
-      document.querySelectorAll('.ufilter-btn').forEach(b => {
-        const active = b.dataset.ufilter === u;
-        if (u === 'priority') {
-          b.className = active
-            ? 'ufilter-btn bg-amber-500 text-white py-1.5 rounded-lg shadow-2xs font-semibold'
-            : 'ufilter-btn text-amber-700 py-1.5 rounded-lg font-semibold';
-        } else {
-          b.className = active
-            ? 'ufilter-btn bg-white text-gray-900 py-1.5 rounded-lg shadow-2xs font-semibold'
-            : 'ufilter-btn text-gray-600 py-1.5 rounded-lg';
-        }
-      });
-      renderTasksList();
-    };
-
-    window.toggleTaskDone = function (id) {
+    window.toggleTaskDone = function (id, keepView = false) {
       const t = state.tasks.find(x => x.id === id);
       if (!t) return;
       t.done = !t.done;
-      if (t.done) {
-        t.priorityNow = false;
-        t.completedAt = todayISO();
-      } else {
-        t.completedAt = null;
-      }
+      if (t.done) { t.priorityNow = false; t.completedAt = todayISO(); }
+      else t.completedAt = null;
       saveData(true);
-      renderTasksList();
+      if (!keepView) refreshAllViews();
     };
 
     window.deleteTask = function (id) {
       state.tasks = state.tasks.filter(x => x.id !== id);
       saveData(true);
       refreshAllViews();
+      showToast('Đã xóa công việc');
+    };
+
+    window.reopenTasksDoneToday = function () {
+      const nowISO = todayISO();
+      let restored = 0;
+      for (const t of state.tasks) {
+        if (t.done && (!t.completedAt || t.completedAt === nowISO)) {
+          t.done = false;
+          t.completedAt = null;
+          restored++;
+        }
+      }
+      if (!restored) return showToast('Không có việc hoàn thành hôm nay');
+      saveData(true);
+      refreshAllViews();
+      showToast(`Đã mở lại ${restored} công việc`);
     };
 
     window.openEditTaskModal = function (id) {
@@ -1860,40 +1247,25 @@
       document.getElementById('edit-task-deadline').value = t.deadlineDate || '';
       document.getElementById('edit-task-priority').checked = Boolean(t.priorityNow);
       const sel = document.getElementById('edit-task-project');
-      sel.innerHTML = state.projects.map(p => `<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)}${p.evaluable === false ? ' (Không chấm điểm)' : ''}</option>`).join('');
+      sel.innerHTML = state.projects.map(p => `<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)}</option>`).join('');
       sel.value = t.projectId;
-      const m = document.getElementById('edit-task-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    };
-
-    window.closeEditTaskModal = function () {
-      const m = document.getElementById('edit-task-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
+      openModal('edit-task-modal');
     };
 
     window.saveEditedTask = function () {
       const id = document.getElementById('edit-task-id').value;
       const t = state.tasks.find(x => x.id === id);
       if (!t) return;
-
       const wantPriority = document.getElementById('edit-task-priority').checked;
       if (wantPriority && !t.priorityNow) {
-        const activePriCount = state.tasks.filter(x => x.id !== id && !x.done && Boolean(x.priorityNow)).length;
+        const activePriCount = state.tasks.filter(x => x.id !== id && !x.done && x.priorityNow).length;
         if (activePriCount >= MAX_PRIORITY_TASKS) {
-          alert(`Chỉ được chọn tối đa ${MAX_PRIORITY_TASKS} việc ưu tiên làm ngay.`);
-          return;
+          return showToast(`Tối đa ${MAX_PRIORITY_TASKS} việc ưu tiên làm ngay`);
         }
       }
-
-      const prevDeadline = t.deadlineDate || null;
       const nextDeadline = document.getElementById('edit-task-deadline').value || null;
-      if (prevDeadline && nextDeadline && nextDeadline > prevDeadline) {
+      if (t.deadlineDate && nextDeadline && nextDeadline > t.deadlineDate) {
         t.postponeCount = Number(t.postponeCount || 0) + 1;
-      }
-      if (!t.originalDeadline && nextDeadline) {
-        t.originalDeadline = nextDeadline;
       }
 
       t.title = document.getElementById('edit-task-title').value.trim() || t.title;
@@ -1904,25 +1276,50 @@
       t.remindBefore = Number(document.getElementById('edit-task-remind-before').value || 0);
       t.deadlineDate = nextDeadline;
       t.priorityNow = wantPriority;
-      if (t.priorityNow) {
-        t.done = false;
-        t.completedAt = null;
-      }
+      if (t.priorityNow) { t.done = false; t.completedAt = null; }
 
       saveData(true);
-      closeEditTaskModal();
+      window.closeModal('edit-task-modal');
       refreshAllViews();
+      showToast('Đã lưu thay đổi');
       checkDueAlarmsNow();
     };
 
+    function renderReminders() {
+      const { priorityNow, doNow, dueSoon } = getReminderLists();
+      document.getElementById('rem-pri-count').textContent = `${priorityNow.length}/${MAX_PRIORITY_TASKS}`;
+      document.getElementById('rem-now-count').textContent = doNow.length;
+      document.getElementById('rem-due-count').textContent = dueSoon.length;
+
+      const fmtItem = (t) => {
+        const p = getProject(t.projectId);
+        return `<div class="p-2 rounded-xl bg-white border border-gray-100 flex items-center justify-between gap-2 text-xs">
+          <div class="min-w-0">
+            <div class="font-medium text-gray-900 truncate">${escapeHTML(t.title)}</div>
+            <div class="text-[10px] text-gray-500 truncate">${escapeHTML(p.name)}${t.scheduledTime ? ` • ${escapeHTML(t.scheduledTime)}` : ''}${t.deadlineDate ? ` • Hạn ${formatVNDate(t.deadlineDate)}` : ''}</div>
+          </div>
+          <button type="button" onclick="toggleTaskDone('${t.id}');renderReminders();renderTasksList();" class="px-2 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-medium shrink-0">Xong</button>
+        </div>`;
+      };
+
+      document.getElementById('rem-pri-list').innerHTML = priorityNow.length
+        ? priorityNow.map(fmtItem).join('')
+        : `<div class="text-[11px] text-amber-800/70">Chưa chọn (bấm ⭐ ở danh sách dưới).</div>`;
+      document.getElementById('rem-now-list').innerHTML = doNow.length
+        ? doNow.map(fmtItem).join('')
+        : `<div class="text-[11px] text-rose-800/70">Không có việc gấp hoặc hôm nay.</div>`;
+      document.getElementById('rem-due-list').innerHTML = dueSoon.length
+        ? dueSoon.map(fmtItem).join('')
+        : `<div class="text-[11px] text-orange-800/70">Không có việc sắp hết hạn.</div>`;
+    }
+
     window.renderTasksList = function () {
       const pf = document.getElementById('tasks-project-filters');
-      const allActive = filterProjectId === 'ALL';
       pf.innerHTML =
-        `<button type="button" data-proj-id="ALL" onclick="setProjectFilter('ALL')" class="shrink-0 px-3 py-1 rounded-full text-xs font-medium transition ${allActive ? 'bg-gray-900 text-white' : 'bg-white border border-gray-200 text-gray-700'}">Tất cả</button>` +
+        `<button type="button" onclick="setProjectFilter('ALL')" class="shrink-0 px-3 py-1 rounded-full text-xs font-medium ${filterProjectId === 'ALL' ? 'bg-gray-900 text-white' : 'bg-white border border-gray-200 text-gray-700'}">Tất cả</button>` +
         state.projects.map(p => {
           const isSelected = String(filterProjectId) === String(p.id);
-          return `<button type="button" data-proj-id="${escapeHTML(p.id)}" onclick="setProjectFilter('${escapeHTML(p.id)}')" class="shrink-0 px-3 py-1 rounded-full text-xs font-medium transition ${isSelected ? 'text-white shadow-2xs' : 'bg-white border border-gray-200 text-gray-700'}" style="${isSelected ? `background:${escapeHTML(p.color)}` : ''}">${escapeHTML(p.name)}</button>`;
+          return `<button type="button" onclick="setProjectFilter('${escapeHTML(p.id)}')" class="shrink-0 px-3 py-1 rounded-full text-xs font-medium ${isSelected ? 'text-white shadow-2xs' : 'bg-white border border-gray-200 text-gray-700'}" style="${isSelected ? `background:${escapeHTML(p.color)}` : ''}">${escapeHTML(p.name)}</button>`;
         }).join('');
 
       const showDone = document.getElementById('show-done-checkbox').checked;
@@ -1931,8 +1328,7 @@
       const specDate = document.getElementById('filter-specific-date').value;
 
       const doneTodayCount = state.tasks.filter(t => t.done && (!t.completedAt || t.completedAt === nowISO)).length;
-      const reopenBtn = document.getElementById('btn-reopen-today');
-      if (reopenBtn) reopenBtn.classList.toggle('hidden', doneTodayCount === 0);
+      document.getElementById('btn-reopen-today').classList.toggle('hidden', doneTodayCount === 0);
 
       const filtered = state.tasks.filter(t => {
         if (!showDone && t.done) return false;
@@ -1944,63 +1340,38 @@
         if (filterDay === 'DEADLINE' && !t.deadlineDate) return false;
         if (filterDay === 'DATE' && specDate && t.scheduledDate !== specDate && t.deadlineDate !== specDate) return false;
         return true;
-      });
-
-      const list = [...filtered].sort((a, b) => {
-        const pa = (!a.done && a.priorityNow) ? 1 : 0;
-        const pb = (!b.done && b.priorityNow) ? 1 : 0;
-        return pb - pa;
-      });
+      }).sort((a, b) => ((!b.done && b.priorityNow) ? 1 : 0) - ((!a.done && a.priorityNow) ? 1 : 0));
 
       const priCount = state.tasks.filter(x => !x.done && x.priorityNow).length;
       document.getElementById('tasks-summary-text').textContent =
-        `${list.filter(x => !x.done).length} việc chưa xong • ⭐ Ưu tiên: ${priCount}/${MAX_PRIORITY_TASKS}`;
+        `${filtered.filter(x => !x.done).length} việc chưa xong • ⭐ ${priCount}/${MAX_PRIORITY_TASKS}`;
 
       const container = document.getElementById('tasks-list-container');
-      if (list.length === 0) {
-        container.innerHTML = `<div class="bg-white border border-gray-200 rounded-2xl p-6 text-center text-xs text-gray-400">Không có công việc phù hợp.${doneTodayCount > 0 && !showDone ? ` (Đang ẩn ${doneTodayCount} việc đã xong hôm nay)` : ''}</div>`;
+      if (!filtered.length) {
+        container.innerHTML = `<div class="bg-white border border-gray-200 rounded-2xl p-6 text-center text-xs text-gray-400">Không có công việc phù hợp.</div>`;
         return;
       }
 
-      container.innerHTML = list.map(t => {
+      container.innerHTML = filtered.map(t => {
         const proj = getProject(t.projectId);
         const isPri = !t.done && Boolean(t.priorityNow);
         const rb = Number(t.remindBefore || 0);
-        const timeTag = t.scheduledTime
-          ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">🕒 ${escapeHTML(t.scheduledTime)}${rb > 0 ? ` • Báo -${rb}p` : ''}</span>`
-          : '';
-        const noScoreTag = proj.evaluable === false
-          ? `<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200">Không chấm điểm</span>`
-          : '';
-        const priBadge = isPri
-          ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">⭐ Ưu tiên làm ngay</span>`
-          : '';
-        const urgBadge = t.urgency === 'urgent'
-          ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">🔥 Gấp</span>`
-          : t.urgency === 'later'
-            ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">⏳ Làm sau</span>`
-            : '';
-        const postBadge = Number(t.postponeCount || 0) > 0 && proj.evaluable !== false
-          ? `<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-orange-50 text-orange-700 border border-orange-200">Dời hạn ${t.postponeCount}x</span>`
-          : '';
         return `
           <div class="bg-white border ${isPri ? 'border-amber-300 ring-1 ring-amber-200' : 'border-gray-200'} rounded-2xl p-3 flex items-start gap-2.5 shadow-2xs">
             <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTaskDone('${t.id}')" class="mt-1 w-4 h-4 rounded accent-blue-600 cursor-pointer" />
             <div class="flex-1 min-w-0">
               <div class="text-sm font-medium ${t.done ? 'line-through text-gray-400' : 'text-gray-900'}">${escapeHTML(t.title)}</div>
-              <div class="flex flex-wrap items-center gap-1.5 mt-1.5 text-[11px] text-gray-500">
+              <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] text-gray-500">
                 <button type="button" onclick="setProjectFilter('${escapeHTML(proj.id)}')" class="font-semibold hover:underline" style="color:${escapeHTML(proj.color)}">#${escapeHTML(proj.name)}</button>
-                ${timeTag}
-                ${noScoreTag}
-                ${priBadge}
-                ${urgBadge}
-                ${postBadge}
-                <span>📅 ${formatVNDate(t.scheduledDate)}</span>
-                ${t.deadlineDate ? `<span class="text-rose-600 font-medium">⏰ Hạn ${formatVNDate(t.deadlineDate)}</span>` : ''}
+                ${t.scheduledTime ? `<span class="font-semibold text-sky-700">🕒 ${escapeHTML(t.scheduledTime)}${rb ? ` (-${rb}p)` : ''}</span>` : ''}
+                ${isPri ? `<span class="font-semibold text-amber-700">• ⭐ Ưu tiên</span>` : ''}
+                ${t.urgency === 'urgent' ? `<span class="font-semibold text-rose-700">• 🔥 Gấp</span>` : (t.urgency === 'later' ? `<span class="text-amber-700">• ⏳ Làm sau</span>` : '')}
+                <span>• 📅 ${formatVNDate(t.scheduledDate)}</span>
+                ${t.deadlineDate ? `<span class="text-rose-600 font-medium">• Hạn ${formatVNDate(t.deadlineDate)}</span>` : ''}
               </div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
-              <button type="button" onclick="togglePriorityTask('${t.id}')" title="Chọn ưu tiên làm ngay (tối đa 3 việc)" class="text-xs px-2 py-1 rounded-lg border transition ${isPri ? 'bg-amber-100 border-amber-300 text-amber-800 font-semibold' : 'bg-white border-gray-200 text-gray-500 hover:bg-amber-50'}">⭐</button>
+              <button type="button" onclick="togglePriorityTask('${t.id}')" class="text-xs px-2 py-1 rounded-lg border ${isPri ? 'bg-amber-100 border-amber-300 text-amber-800 font-semibold' : 'bg-white border-gray-200 text-gray-400'}">⭐</button>
               <button type="button" onclick="openEditTaskModal('${t.id}')" class="text-xs px-2 py-1 rounded-lg bg-gray-100 hover:bg-gray-200">Sửa</button>
               <button type="button" onclick="deleteTask('${t.id}')" class="text-xs px-2 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100">Xóa</button>
             </div>
@@ -2009,42 +1380,20 @@
       }).join('');
     };
 
-    function renderReminders() {
-      const { priorityNow, doNow, dueSoon } = getReminderLists();
-      const active = state.tasks.filter(t => !t.done);
-      document.getElementById('rem-pri-count').textContent = `${priorityNow.length}/${MAX_PRIORITY_TASKS} việc`;
-      document.getElementById('rem-now-count').textContent = `${doNow.length} việc`;
-      document.getElementById('rem-due-count').textContent = `${dueSoon.length} việc`;
-
-      const fmtItem = (t) => {
-        const p = getProject(t.projectId);
-        const rb = Number(t.remindBefore || 0);
-        return `<div class="p-2.5 rounded-xl bg-gray-50 border border-gray-100 flex items-center justify-between gap-2 text-xs">
-          <div>
-            <div class="font-medium text-gray-900">${escapeHTML(t.title)}</div>
-            <div class="text-[11px] text-gray-500">${escapeHTML(p.name)} • Làm ${formatVNDate(t.scheduledDate)}${t.scheduledTime ? ` lúc <b>${escapeHTML(t.scheduledTime)}</b>${rb > 0 ? ` (Báo trước ${rb}p)` : ''}` : ''}${t.deadlineDate ? ` • Hạn ${formatVNDate(t.deadlineDate)}` : ''}</div>
-          </div>
-          <button onclick="toggleTaskDone('${t.id}');renderReminders();" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-medium shrink-0">Xong</button>
-        </div>`;
-      };
-
-      document.getElementById('rem-pri-list').innerHTML = priorityNow.length ? priorityNow.map(fmtItem).join('') : `<div class="text-xs text-gray-400">Chưa chọn việc ưu tiên làm ngay (bấm ⭐ ở Sổ việc).</div>`;
-      document.getElementById('rem-now-list').innerHTML = doNow.length ? doNow.map(fmtItem).join('') : `<div class="text-xs text-gray-400">Không có việc gấp hoặc lịch hôm nay.</div>`;
-      document.getElementById('rem-due-list').innerHTML = dueSoon.length ? dueSoon.map(fmtItem).join('') : `<div class="text-xs text-gray-400">Không có việc sắp hết hạn.</div>`;
-      document.getElementById('rem-upcoming-list').innerHTML = active.length ? active.slice(0, 10).map(fmtItem).join('') : `<div class="text-xs text-gray-400">Chưa có lịch việc.</div>`;
-    }
-
+    // ==================== CÔNG TRÌNH ====================
     window.addProject = function () {
       const inp = document.getElementById('new-project-name');
-      const col = document.getElementById('new-project-color').value;
-      const evaluable = document.getElementById('new-project-evaluable').checked;
       const name = inp.value.trim();
       if (!name) return;
-      state.projects.push({ id: 'p_' + Date.now(), name, color: col, evaluable });
+      state.projects.push({
+        id: 'p_' + Date.now(),
+        name,
+        color: document.getElementById('new-project-color').value || '#2563EB'
+      });
       inp.value = '';
-      document.getElementById('new-project-evaluable').checked = true;
       saveData(true);
       refreshAllViews();
+      showToast('Đã thêm công trình');
     };
 
     window.openEditProjectModal = function (id) {
@@ -2053,16 +1402,7 @@
       document.getElementById('edit-proj-id').value = p.id;
       document.getElementById('edit-proj-name').value = p.name;
       document.getElementById('edit-proj-color').value = p.color || '#2563EB';
-      document.getElementById('edit-proj-evaluable').checked = p.evaluable !== false;
-      const m = document.getElementById('edit-project-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    };
-
-    window.closeEditProjectModal = function () {
-      const m = document.getElementById('edit-project-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
+      openModal('edit-project-modal');
     };
 
     window.saveEditedProject = function () {
@@ -2071,243 +1411,153 @@
       if (!p) return;
       p.name = document.getElementById('edit-proj-name').value.trim() || p.name;
       p.color = document.getElementById('edit-proj-color').value;
-      p.evaluable = document.getElementById('edit-proj-evaluable').checked;
       saveData(true);
-      closeEditProjectModal();
+      window.closeModal('edit-project-modal');
       refreshAllViews();
+      showToast('Đã cập nhật công trình');
     };
 
     window.deleteProject = function (id) {
-      if (state.projects.length <= 1) return alert('Cần giữ lại ít nhất 1 công trình hoặc hạng mục.');
-      const fallbackId = state.projects.find(p => String(p.id) !== String(id)).id;
-      state.tasks.forEach(t => { if (String(t.projectId) === String(id)) t.projectId = fallbackId; });
+      if (state.projects.length <= 1) return showToast('Cần giữ lại ít nhất 1 hạng mục');
+      const fallback = state.projects.find(p => String(p.id) !== String(id)).id;
+      state.tasks.forEach(t => { if (String(t.projectId) === String(id)) t.projectId = fallback; });
       state.projects = state.projects.filter(p => String(p.id) !== String(id));
       if (String(filterProjectId) === String(id)) filterProjectId = 'ALL';
       saveData(true);
       refreshAllViews();
+      showToast('Đã xóa hạng mục');
     };
 
     function renderProjectsList() {
-      const box = document.getElementById('projects-list-container');
-      box.innerHTML = state.projects.map(p => {
+      document.getElementById('projects-list-container').innerHTML = state.projects.map(p => {
         const cnt = state.tasks.filter(t => String(t.projectId) === String(p.id) && !t.done).length;
-        const evalChip = p.evaluable !== false
-          ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Có tính điểm</span>`
-          : `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-200">Không tính điểm</span>`;
         return `
           <div class="bg-white border border-gray-200 rounded-2xl p-3.5 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
               <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background:${escapeHTML(p.color)}"></span>
               <div class="min-w-0">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="text-sm font-semibold text-gray-900 truncate">${escapeHTML(p.name)}</span>
-                  ${evalChip}
-                </div>
+                <div class="text-sm font-semibold text-gray-900 truncate">${escapeHTML(p.name)}</div>
                 <div class="text-[11px] text-gray-500">${cnt} việc đang làm</div>
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="openEditProjectModal('${escapeHTML(p.id)}')" class="text-xs px-2.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200">Sửa</button>
-              <button onclick="deleteProject('${escapeHTML(p.id)}')" class="text-xs px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100">Xóa</button>
+              <button type="button" onclick="openEditProjectModal('${escapeHTML(p.id)}')" class="text-xs px-2.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200">Sửa</button>
+              <button type="button" onclick="deleteProject('${escapeHTML(p.id)}')" class="text-xs px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100">Xóa</button>
             </div>
           </div>
         `;
       }).join('');
     }
+
+    // ==================== TỔNG QUAN & XUẤT DỮ LIỆU ====================
+    function getPeriodRange(periodKey) {
+      const now = new Date();
+      const nowISO = toISODate(now);
+      if (periodKey === 'WEEK') {
+        const diff = now.getDay() === 0 ? -6 : 1 - now.getDay();
+        const startISO = addDaysISO(nowISO, diff);
+        return { key: 'WEEK', name: 'Tuần này', startISO, endISO: addDaysISO(startISO, 6), label: `Tuần (${formatVNDate(startISO)} - ${formatVNDate(addDaysISO(startISO, 6))})` };
+      }
+      if (periodKey === 'MONTH') {
+        const startISO = toISODate(new Date(now.getFullYear(), now.getMonth(), 1));
+        const endISO = toISODate(new Date(now.getFullYear(), now.getMonth() + 1, 0));
+        return { key: 'MONTH', name: 'Tháng này', startISO, endISO, label: `Tháng ${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}` };
+      }
+      return { key: 'DAY', name: 'Hôm nay', startISO: nowISO, endISO: nowISO, label: `Hôm nay (${formatVNDate(nowISO)})` };
+    }
+
+    function getTasksInPeriod(range) {
+      const nowISO = todayISO();
+      const inRange = (d) => d && d >= range.startISO && d <= range.endISO;
+      return state.tasks.filter(t =>
+        inRange(t.completedAt) || inRange(t.scheduledDate) || inRange(t.deadlineDate) ||
+        (!t.done && range.key === 'DAY' && ((t.deadlineDate && t.deadlineDate < nowISO) || (t.scheduledDate && t.scheduledDate < nowISO)))
+      );
+    }
+
+    window.setReportPeriod = function (periodKey) {
+      reportPeriod = periodKey || 'DAY';
+      document.querySelectorAll('.period-btn').forEach(btn => {
+        btn.className = btn.dataset.period === reportPeriod
+          ? 'period-btn bg-white text-blue-700 py-1.5 rounded-lg shadow-2xs'
+          : 'period-btn text-gray-600 py-1.5 rounded-lg';
+      });
+      renderSummary();
+    };
 
     function renderSummary() {
       const range = getPeriodRange(reportPeriod);
       const periodTasks = getTasksInPeriod(range);
-      const ev = calculatePersonalEvaluation(periodTasks);
       const nowISO = todayISO();
 
       const doneTodayCount = state.tasks.filter(t => t.done && (!t.completedAt || t.completedAt === nowISO)).length;
-      const sumReopenBtn = document.getElementById('btn-summary-reopen');
-      if (sumReopenBtn) sumReopenBtn.classList.toggle('hidden', doneTodayCount === 0);
+      document.getElementById('btn-summary-reopen').classList.toggle('hidden', doneTodayCount === 0);
 
       document.getElementById('period-range-label').textContent = range.label;
-      document.getElementById('eval-period-title').textContent = range.label;
-      document.getElementById('proj-stat-period-label').textContent = range.name;
+      const doneCount = periodTasks.filter(t => t.done).length;
+      const urgentCount = periodTasks.filter(t => !t.done && (t.urgency === 'urgent' || t.priorityNow || (t.deadlineDate && t.deadlineDate < nowISO))).length;
 
-      document.getElementById('eval-stars-text').textContent = `${ev.stars.toFixed(1)} ⭐`;
-      const badge = document.getElementById('eval-rank-badge');
-      badge.textContent = ev.rankLabel;
-      badge.className = `text-xs font-semibold px-2.5 py-0.5 rounded-full border ${ev.rankClass}`;
-      document.getElementById('eval-total-score').textContent = `${ev.totalScore}/100`;
-      document.getElementById('eval-ontime-score').textContent = `${ev.ontimeScore}/45`;
-      document.getElementById('eval-postpone-score').textContent = `${ev.postponeScore}/25`;
-      document.getElementById('eval-discipline-score').textContent = `${ev.disciplineScore}/30`;
-
-      document.getElementById('eval-metrics-line').textContent =
-        `Công việc/dự án xong: ${ev.doneCount}/${ev.totalCount} • Trễ/quá hạn: ${ev.lateOrOverdueCount} • Dời hạn: ${ev.postponeCountTotal}x${ev.excludedCount > 0 ? ` • Bỏ qua ${ev.excludedCount} việc cá nhân` : ''}`;
-
-      document.getElementById('eval-feedback-list').innerHTML = ev.feedback
-        .map(line => `<div class="text-xs text-gray-700">${escapeHTML(line)}</div>`)
-        .join('');
-
-      const histBox = document.getElementById('eval-history-list');
-      const logs = Array.isArray(state.reviewLogs) ? state.reviewLogs : [];
-      histBox.innerHTML = logs.length
-        ? `<div class="text-[11px] font-semibold text-gray-500 pt-1">Lịch sử chốt điểm gần đây:</div>` +
-          logs.slice(0, 5).map(r => `
-            <div class="flex items-center justify-between text-[11px] bg-gray-50 border border-gray-100 rounded-lg px-2.5 py-1.5">
-              <span class="text-gray-600">${escapeHTML(r.periodName || 'Kỳ')} • ${escapeHTML(r.date)} (${escapeHTML(r.time || '')}) • Xong ${r.doneCount}/${r.totalCount}</span>
-              <span class="font-semibold text-amber-600">${Number(r.stars).toFixed(1)} ⭐ (${r.totalScore}đ)</span>
-            </div>
-          `).join('')
-        : '';
-
-      const urgentOrOpen = periodTasks.filter(t => !t.done && (t.urgency === 'urgent' || t.priorityNow || (t.deadlineDate && t.deadlineDate < nowISO))).length;
-      const allDoneInPeriod = periodTasks.filter(t => t.done).length;
       document.getElementById('sum-period-total').textContent = periodTasks.length;
-      document.getElementById('sum-done').textContent = allDoneInPeriod;
-      document.getElementById('sum-urgent').textContent = urgentOrOpen;
+      document.getElementById('sum-done').textContent = doneCount;
+      document.getElementById('sum-urgent').textContent = urgentCount;
 
-      const sortedPeriodTasks = [...periodTasks].sort((a, b) => Number(b.done) - Number(a.done));
-      document.getElementById('period-tasks-count').textContent = `${sortedPeriodTasks.length} việc`;
-      const periodListEl = document.getElementById('period-tasks-list');
-      if (!sortedPeriodTasks.length) {
-        periodListEl.innerHTML = `<div class="text-xs text-gray-400 text-center py-4">Không có công việc nào trong ${escapeHTML(range.name.toLowerCase())}.</div>`;
-      } else {
-        periodListEl.innerHTML = sortedPeriodTasks.map(t => {
-          const p = getProject(t.projectId);
-          const noScoreBadge = p.evaluable === false
-            ? `<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200">Không chấm điểm</span>`
-            : '';
-          const statusChip = t.done
-            ? `<button type="button" onclick="toggleTaskDone('${t.id}');renderSummary();" title="Bấm để mở lại việc này" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 hover:bg-amber-50 text-emerald-700 hover:text-amber-800 border border-emerald-200 transition">✓ Đã xong${t.completedAt ? ` (${formatVNDate(t.completedAt)})` : ''} ↺</button>`
-            : `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Đang làm</span>`;
-          return `
-            <div class="p-2.5 rounded-xl bg-gray-50 border border-gray-100 flex items-start justify-between gap-2 text-xs">
+      const sorted = [...periodTasks].sort((a, b) => Number(b.done) - Number(a.done));
+      document.getElementById('period-tasks-count').textContent = `${sorted.length} việc`;
+      document.getElementById('period-tasks-list').innerHTML = sorted.length
+        ? sorted.map(t => {
+            const p = getProject(t.projectId);
+            return `<div class="p-2.5 rounded-xl bg-gray-50 border border-gray-100 flex items-start justify-between gap-2 text-xs">
               <div class="min-w-0">
-                <div class="font-medium ${t.done ? 'text-gray-800' : 'text-gray-900'} break-words">${escapeHTML(t.title)}</div>
-                <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-gray-500 mt-0.5">
-                  <span>${escapeHTML(p.name)}</span>
-                  ${t.scheduledTime ? `<span>• 🕒 ${escapeHTML(t.scheduledTime)}</span>` : ''}
-                  ${noScoreBadge}
-                  ${t.deadlineDate ? `<span>• Hạn ${formatVNDate(t.deadlineDate)}</span>` : ''}
-                </div>
+                <div class="font-medium text-gray-900 break-words">${escapeHTML(t.title)}</div>
+                <div class="text-[11px] text-gray-500">${escapeHTML(p.name)}${t.scheduledDate ? ` • ${formatVNDate(t.scheduledDate)}` : ''}${t.scheduledTime ? ` ${escapeHTML(t.scheduledTime)}` : ''}${t.deadlineDate ? ` • Hạn ${formatVNDate(t.deadlineDate)}` : ''}</div>
               </div>
-              <div class="shrink-0">${statusChip}</div>
-            </div>
-          `;
-        }).join('');
-      }
+              <button type="button" onclick="toggleTaskDone('${t.id}');renderSummary();" class="shrink-0 px-2 py-1 rounded-lg font-medium ${t.done ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700'}">${t.done ? '✓ Xong' : 'Xong'}</button>
+            </div>`;
+          }).join('')
+        : '<div class="text-xs text-gray-400 text-center py-4">Không có công việc trong kỳ này.</div>';
 
       document.getElementById('summary-by-project').innerHTML = state.projects.map(p => {
-        const pTasks = periodTasks.filter(t => String(t.projectId) === String(p.id));
-        const total = pTasks.length;
-        const pDone = pTasks.filter(t => t.done).length;
-        const modeTag = p.evaluable === false
-          ? `<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-purple-50 text-purple-700">Không chấm điểm</span>`
-          : `<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-blue-50 text-blue-700">Có chấm điểm</span>`;
-        return `<div class="flex items-center justify-between gap-2 text-xs py-1.5 border-b border-gray-100 last:border-0">
-          <div class="flex items-center gap-1.5 min-w-0">
-            <span class="font-medium text-gray-800 truncate">${escapeHTML(p.name)}</span>
-            ${modeTag}
-          </div>
-          <span class="text-gray-500 shrink-0">Xong ${pDone}/${total}</span>
+        const list = periodTasks.filter(t => String(t.projectId) === String(p.id));
+        const done = list.filter(t => t.done).length;
+        return `<div class="flex items-center justify-between gap-2 text-xs py-2 border-b border-gray-100 last:border-0">
+          <span class="font-medium text-gray-800">${escapeHTML(p.name)}</span>
+          <span class="text-gray-500">${done}/${list.length} hoàn thành</span>
         </div>`;
       }).join('');
     }
 
-    // ==================== EXPORT EXCEL THEO KỲ (.XLS BẢNG HTML) ====================
     window.exportExcel = function () {
-      const exportDate = todayISO();
       const range = getPeriodRange(reportPeriod);
-      const periodTasks = getTasksInPeriod(range);
-      const ev = calculatePersonalEvaluation(periodTasks);
-      const totalTasks = periodTasks.length;
-      const doneTasks = periodTasks.filter(t => t.done).length;
-      const openTasks = totalTasks - doneTasks;
-      const priTasks = periodTasks.filter(t => !t.done && t.priorityNow).length;
-
-      const urgLabel = (u) => u === 'urgent' ? 'Gấp' : (u === 'later' ? 'Làm sau' : 'Bình thường');
-      const urgStyle = (u) => u === 'urgent'
-        ? 'background:#FEE2E2;color:#991B1B;font-weight:bold;'
-        : (u === 'later' ? 'background:#FEF3C7;color:#92400E;' : 'background:#F1F5F9;color:#334155;');
-
-      const rowsHTML = periodTasks.map((t, idx) => {
+      const list = getTasksInPeriod(range);
+      const rows = list.map((t, i) => {
         const p = getProject(t.projectId);
-        const rowBg = idx % 2 === 0 ? '#FFFFFF' : '#F8FAFC';
-        const statusText = t.done ? 'Đã xong' : (t.priorityNow ? '⭐ Ưu tiên làm ngay' : 'Đang làm');
-        const statusStyle = t.done
-          ? 'background:#DCFCE7;color:#166534;font-weight:bold;'
-          : (t.priorityNow ? 'background:#FEF08A;color:#854D0E;font-weight:bold;' : 'background:#EFF6FF;color:#1D4ED8;');
-        const evalText = p.evaluable === false ? 'Không chấm điểm' : 'Có chấm điểm';
-        const rb = Number(t.remindBefore || 0);
-        const schedDisplay = `${t.scheduledDate || ''}${t.scheduledTime ? ' ' + t.scheduledTime + (rb > 0 ? ` (-${rb}p)` : '') : ''}`;
-
-        return `
-          <tr style="background:${rowBg};">
-            <td style="border:1px solid #CBD5E1;padding:8px;text-align:center;">${idx + 1}</td>
-            <td style="border:1px solid #CBD5E1;padding:8px;font-weight:600;color:#0F172A;">${escapeHTML(p.name)}</td>
-            <td style="border:1px solid #CBD5E1;padding:8px;color:#1E293B;">${escapeHTML(t.title)}</td>
-            <td style="border:1px solid #CBD5E1;padding:8px;text-align:center;font-size:11px;">${evalText}</td>
-            <td style="border:1px solid #CBD5E1;padding:8px;text-align:center;${urgStyle(t.urgency)}">${urgLabel(t.urgency)}</td>
-            <td style="border:1px solid #CBD5E1;padding:8px;text-align:center;">${escapeHTML(schedDisplay)}</td>
-            <td style="border:1px solid #CBD5E1;padding:8px;text-align:center;color:#B91C1C;font-weight:600;">${escapeHTML(t.deadlineDate || '-')}</td>
-            <td style="border:1px solid #CBD5E1;padding:8px;text-align:center;">${Number(t.postponeCount || 0)}</td>
-            <td style="border:1px solid #CBD5E1;padding:8px;text-align:center;${statusStyle}">${statusText}</td>
-          </tr>
-        `;
+        return `<tr>
+          <td>${i + 1}</td>
+          <td>${escapeHTML(p.name)}</td>
+          <td>${escapeHTML(t.title)}</td>
+          <td>${t.urgency === 'urgent' ? 'Gấp' : (t.urgency === 'later' ? 'Làm sau' : 'Bình thường')}</td>
+          <td>${t.scheduledDate || ''}${t.scheduledTime ? ' ' + t.scheduledTime : ''}</td>
+          <td>${t.deadlineDate || ''}</td>
+          <td>${t.done ? 'Đã xong' : 'Đang làm'}</td>
+        </tr>`;
       }).join('');
 
-      const htmlDoc = `
-        <html xmlns:o="urn:schemas-microsoft-com:office:office"
-              xmlns:x="urn:schemas-microsoft-com:office:excel"
-              xmlns="http://www.w3.org/TR/REC-html40">
-        <head>
-          <meta charset="UTF-8" />
-          <style>
-            body { font-family: Arial, sans-serif; color: #0F172A; }
-            table { border-collapse: collapse; width: 100%; }
-          </style>
-        </head>
-        <body>
-          <table>
-            <tr>
-              <td colspan="9" style="background:#1D4ED8;color:#FFFFFF;font-size:16px;font-weight:bold;padding:12px;text-align:center;">
-                BÁO CÁO HIỆU QUẢ CÔNG VIỆC / DỰ ÁN — ${escapeHTML(range.label.toUpperCase())}
-              </td>
-            </tr>
-            <tr>
-              <td colspan="9" style="background:#EFF6FF;color:#1E3A8A;font-size:11px;padding:8px;border:1px solid #BFDBFE;">
-                <b>Điểm công việc/dự án:</b> ${ev.stars.toFixed(1)} Sao (${ev.totalScore}/100 điểm — ${escapeHTML(ev.rankLabel)}) &nbsp;|&nbsp;
-                <b>Tổng việc trong kỳ:</b> ${totalTasks} &nbsp;|&nbsp;
-                <b>Đang làm:</b> ${openTasks} &nbsp;|&nbsp;
-                <b>Đã xong:</b> ${doneTasks} &nbsp;|&nbsp;
-                <b>⭐ Ưu tiên:</b> ${priTasks}/${MAX_PRIORITY_TASKS}
-              </td>
-            </tr>
-            <tr style="background:#0F172A;color:#FFFFFF;font-size:12px;">
-              <th style="border:1px solid #334155;padding:9px;width:48px;">STT</th>
-              <th style="border:1px solid #334155;padding:9px;width:180px;">Công trình / Hạng mục</th>
-              <th style="border:1px solid #334155;padding:9px;width:300px;">Nội dung công việc</th>
-              <th style="border:1px solid #334155;padding:9px;width:115px;">Phân loại điểm</th>
-              <th style="border:1px solid #334155;padding:9px;width:95px;">Mức độ</th>
-              <th style="border:1px solid #334155;padding:9px;width:140px;">Ngày & Giờ hẹn</th>
-              <th style="border:1px solid #334155;padding:9px;width:105px;">Hạn chót</th>
-              <th style="border:1px solid #334155;padding:9px;width:80px;">Dời hạn</th>
-              <th style="border:1px solid #334155;padding:9px;width:135px;">Trạng thái</th>
-            </tr>
-            ${rowsHTML || `<tr><td colspan="9" style="border:1px solid #CBD5E1;padding:14px;text-align:center;color:#64748B;">Không có dữ liệu công việc trong kỳ này</td></tr>`}
-          </table>
-        </body>
-        </html>
-      `;
-
-      const blob = new Blob(['\uFEFF' + htmlDoc], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+      const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8" /></head><body>
+        <table border="1" style="border-collapse:collapse">
+          <tr><th colspan="7">BÁO CÁO CÔNG VIỆC — ${escapeHTML(range.label)}</th></tr>
+          <tr><th>STT</th><th>Công trình</th><th>Nội dung</th><th>Mức độ</th><th>Ngày/Giờ hẹn</th><th>Hạn chót</th><th>Trạng thái</th></tr>
+          ${rows}
+        </table>
+      </body></html>`;
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `Bao-cao-${range.key.toLowerCase()}-${exportDate}.xls`;
+      a.href = URL.createObjectURL(new Blob(['\uFEFF' + html], { type: 'application/vnd.ms-excel;charset=utf-8;' }));
+      a.download = `Bao-cao-${range.key.toLowerCase()}-${todayISO()}.xls`;
       a.click();
     };
 
     window.exportJSON = function () {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
       a.download = `backup-cong-viec-${todayISO()}.json`;
       a.click();
     };
@@ -2322,19 +1572,17 @@
           if (Array.isArray(parsed.projects)) state.projects = normalizeProjectsList(parsed.projects);
           if (Array.isArray(parsed.tasks)) state.tasks = parsed.tasks.map(normalizeTaskItem);
           if (Array.isArray(parsed.chatLogs)) state.chatLogs = parsed.chatLogs;
-          if (Array.isArray(parsed.reviewLogs)) state.reviewLogs = parsed.reviewLogs;
           saveData(true);
           refreshAllViews();
-          alert('Khôi phục dữ liệu thành công.');
+          showToast('Khôi phục dữ liệu thành công');
         } catch {
-          alert('File không hợp lệ.');
+          showToast('File không hợp lệ');
         }
       };
       reader.readAsText(file);
     };
 
     loadData();
-    setupInlineNotificationWorker();
     updateNotificationPermissionUI();
     syncChatProjectSelect();
     renderChatHistory();
