@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="MY-TAG" />
-  <title>MY-TAG — Quản lý công việc V3.1</title>
+  <title>MY-TAG — Quản lý công việc V3.2</title>
 
   <link id="dynamic-icon" rel="icon" type="image/svg+xml" />
   <link id="dynamic-apple-icon" rel="apple-touch-icon" />
@@ -93,7 +93,7 @@
       <div class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0">CV</div>
       <div class="flex items-center gap-1.5 min-w-0">
         <h1 id="header-title" class="font-bold text-sm sm:text-base tracking-tight truncate">THÊM VIỆC</h1>
-        <span class="text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200 px-1.5 py-0.5 rounded-md shrink-0">V3.1</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200 px-1.5 py-0.5 rounded-md shrink-0">V3.2</span>
       </div>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
@@ -110,7 +110,7 @@
   <!-- TOAST NHẮC NHANH -->
   <div id="mini-toast" class="hidden fixed top-14 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs font-medium px-3.5 py-2 rounded-xl shadow-lg z-50 max-w-[92vw] truncate"></div>
 
-  <!-- THẺ THÔNG BÁO NỔI PHONG CÁCH ỨNG DỤNG (APP HEADS-UP CARD) -->
+  <!-- THẺ THÔNG BÁO NỔI PHONG CÁCH ỨNG DỤNG -->
   <div id="inapp-alarm-banner" class="hidden fixed top-14 left-3 right-3 max-w-xl mx-auto bg-slate-900/95 backdrop-blur-md text-white border border-slate-700 rounded-2xl p-3 items-center justify-between gap-2.5 z-40 shadow-2xl">
     <div class="flex items-center gap-2.5 min-w-0">
       <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center font-bold text-sm shrink-0 shadow-inner">
@@ -143,8 +143,8 @@
       <div id="chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-3 min-h-0">
         <div class="bg-white border border-gray-200 rounded-2xl rounded-tl-sm p-3.5 text-sm shadow-2xs max-w-[92%]">
           <div class="flex items-center justify-between gap-2 mb-1">
-            <p class="font-semibold text-gray-900">MY-TAG V3.1 — Quản lý việc gọn nhẹ</p>
-            <span class="text-[10px] font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">V3.1</span>
+            <p class="font-semibold text-gray-900">MY-TAG V3.2 — Quản lý việc gọn nhẹ</p>
+            <span class="text-[10px] font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">V3.2</span>
           </div>
           <p class="text-xs text-gray-600">Ghi việc nhanh, tách nhiều việc bằng dấu <code class="bg-gray-100 px-1 rounded">;</code>, theo dõi hạn và đồng bộ đa thiết bị.</p>
           <p class="text-[11px] text-gray-400 mt-2">Ví dụ: <em>14h gọi nhà cung cấp; mai 9h họp Công trình 1 nhắc trước 15 phút.</em></p>
@@ -258,6 +258,7 @@
         </div>
       </div>
 
+      <p class="text-[11px] text-gray-500 px-1">💡 Chạm vào tên công trình bất kỳ bên dưới để xem danh sách công việc đang làm của công trình đó.</p>
       <div class="space-y-2.5" id="projects-list-container"></div>
     </div>
 
@@ -314,7 +315,7 @@
         </div>
       </div>
 
-      <div class="text-center text-[11px] text-gray-400">MY-TAG V3.1</div>
+      <div class="text-center text-[11px] text-gray-400">MY-TAG V3.2</div>
     </div>
 
   </main>
@@ -327,8 +328,37 @@
     <button type="button" onclick="switchTab('summary')" data-nav="summary" class="nav-tab flex flex-col items-center justify-center py-1.5 text-[11px] font-medium text-gray-500 border-t-2 border-transparent"><span>Tổng quan</span></button>
   </nav>
 
+  <!-- MODAL XEM CHI TIẾT CÔNG VIỆC CỦA CÔNG TRÌNH -->
+  <div id="project-tasks-modal" class="fixed inset-0 z-50 bg-black/45 hidden items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target===this) closeModal('project-tasks-modal')">
+    <div class="bg-white rounded-t-2xl sm:rounded-2xl max-w-lg w-full max-h-[85dvh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-4 py-3.5 border-b border-gray-200 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="ptm-color-dot" class="w-3.5 h-3.5 rounded-full shrink-0"></span>
+          <div class="min-w-0">
+            <h3 id="ptm-title" class="font-bold text-sm sm:text-base text-gray-900 truncate">Tên công trình</h3>
+            <p id="ptm-subtitle" class="text-[11px] text-gray-500">0 việc đang làm</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="ptm-goto-filter-btn" class="text-[11px] font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 px-2.5 py-1.5 rounded-lg transition">Mở ở Sổ việc</button>
+          <button type="button" onclick="closeModal('project-tasks-modal')" class="text-xs font-medium text-gray-600 bg-gray-100 hover:bg-gray-200 px-2.5 py-1.5 rounded-lg">Đóng</button>
+        </div>
+      </div>
+
+      <div class="px-4 py-2 bg-gray-50 border-b border-gray-200 flex items-center justify-between gap-2 shrink-0">
+        <span class="text-xs font-medium text-gray-600">Danh sách công việc</span>
+        <label class="flex items-center gap-1.5 text-xs text-gray-600 cursor-pointer">
+          <input type="checkbox" id="ptm-show-done" onchange="renderProjectTasksModalBody()" class="rounded accent-blue-600" />
+          <span>Hiện cả việc đã xong</span>
+        </label>
+      </div>
+
+      <div id="ptm-list-body" class="p-3.5 space-y-2.5 overflow-y-auto flex-1 min-h-0"></div>
+    </div>
+  </div>
+
   <!-- MODAL SỬA CÔNG TRÌNH -->
-  <div id="edit-project-modal" class="fixed inset-0 z-50 bg-black/40 hidden items-center justify-center p-4">
+  <div id="edit-project-modal" class="fixed inset-0 z-50 bg-black/40 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal('edit-project-modal')">
     <div class="bg-white rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-xl">
       <h3 class="font-semibold text-base">Chỉnh sửa công trình / hạng mục</h3>
       <input type="hidden" id="edit-proj-id" />
@@ -350,7 +380,7 @@
   </div>
 
   <!-- MODAL SỬA CÔNG VIỆC -->
-  <div id="edit-task-modal" class="fixed inset-0 z-50 bg-black/40 hidden items-center justify-center p-4">
+  <div id="edit-task-modal" class="fixed inset-0 z-50 bg-black/40 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal('edit-task-modal')">
     <div class="bg-white rounded-2xl max-w-sm w-full p-5 space-y-3.5 shadow-xl">
       <h3 class="font-semibold text-base">Chỉnh sửa công việc</h3>
       <input type="hidden" id="edit-task-id" />
@@ -413,10 +443,10 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
-    const APP_VERSION = '3.1';
-    const STORAGE_KEY = 'mytag_tasks_v310';
-    const NOTIFIED_STORAGE_KEY = 'mytag_notified_alarms_v310';
-    const CLIENT_ID_KEY = 'mytag_client_id_v310';
+    const APP_VERSION = '3.2';
+    const STORAGE_KEY = 'mytag_tasks_v320';
+    const NOTIFIED_STORAGE_KEY = 'mytag_notified_alarms_v320';
+    const CLIENT_ID_KEY = 'mytag_client_id_v320';
     const MAX_PRIORITY_TASKS = 3;
 
     const CLIENT_ID = (() => {
@@ -464,6 +494,7 @@
     let filterUrgency = 'ALL';
     let filterDay = 'ALL';
     let reportPeriod = 'DAY';
+    let activeProjectModalId = null;
     let dbRef = null;
     let isRemoteUpdating = false;
     let toastTimer = null;
@@ -490,6 +521,7 @@
       if (!m) return;
       m.classList.add('hidden');
       m.classList.remove('flex');
+      if (id === 'project-tasks-modal') activeProjectModalId = null;
     };
 
     function escapeHTML(str) {
@@ -574,6 +606,7 @@
     function loadData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem('mytag_tasks_v310')
           || localStorage.getItem('mytag_tasks_v300')
           || localStorage.getItem('congtrinh_chat_tasks_v212');
         if (raw) {
@@ -898,6 +931,7 @@
       }
       if (!document.getElementById('view-projects').classList.contains('hidden')) renderProjectsList();
       if (!document.getElementById('view-summary').classList.contains('hidden')) renderSummary();
+      if (activeProjectModalId) renderProjectTasksModalBody();
     }
 
     function scrollChatBottom() {
@@ -1313,6 +1347,33 @@
         : `<div class="text-[11px] text-orange-800/70">Không có việc sắp hết hạn.</div>`;
     }
 
+    function renderTaskCardHTML(t, showProjectLink = true) {
+      const proj = getProject(t.projectId);
+      const isPri = !t.done && Boolean(t.priorityNow);
+      const rb = Number(t.remindBefore || 0);
+      return `
+        <div class="bg-white border ${isPri ? 'border-amber-300 ring-1 ring-amber-200' : 'border-gray-200'} rounded-2xl p-3 flex items-start gap-2.5 shadow-2xs">
+          <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTaskDone('${t.id}')" class="mt-1 w-4 h-4 rounded accent-blue-600 cursor-pointer" />
+          <div class="flex-1 min-w-0">
+            <div class="text-sm font-medium ${t.done ? 'line-through text-gray-400' : 'text-gray-900'} break-words">${escapeHTML(t.title)}</div>
+            <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] text-gray-500">
+              ${showProjectLink ? `<button type="button" onclick="setProjectFilter('${escapeHTML(proj.id)}')" class="font-semibold hover:underline" style="color:${escapeHTML(proj.color)}">#${escapeHTML(proj.name)}</button>` : ''}
+              ${t.scheduledTime ? `<span class="font-semibold text-sky-700">🕒 ${escapeHTML(t.scheduledTime)}${rb ? ` (-${rb}p)` : ''}</span>` : ''}
+              ${isPri ? `<span class="font-semibold text-amber-700">• ⭐ Ưu tiên</span>` : ''}
+              ${t.urgency === 'urgent' ? `<span class="font-semibold text-rose-700">• 🔥 Gấp</span>` : (t.urgency === 'later' ? `<span class="text-amber-700">• ⏳ Làm sau</span>` : '')}
+              <span>• 📅 ${formatVNDate(t.scheduledDate)}</span>
+              ${t.deadlineDate ? `<span class="text-rose-600 font-medium">• Hạn ${formatVNDate(t.deadlineDate)}</span>` : ''}
+            </div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="togglePriorityTask('${t.id}')" class="text-xs px-2 py-1 rounded-lg border ${isPri ? 'bg-amber-100 border-amber-300 text-amber-800 font-semibold' : 'bg-white border-gray-200 text-gray-400'}">⭐</button>
+            <button type="button" onclick="openEditTaskModal('${t.id}')" class="text-xs px-2 py-1 rounded-lg bg-gray-100 hover:bg-gray-200">Sửa</button>
+            <button type="button" onclick="deleteTask('${t.id}')" class="text-xs px-2 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100">Xóa</button>
+          </div>
+        </div>
+      `;
+    }
+
     window.renderTasksList = function () {
       const pf = document.getElementById('tasks-project-filters');
       pf.innerHTML =
@@ -1352,35 +1413,54 @@
         return;
       }
 
-      container.innerHTML = filtered.map(t => {
-        const proj = getProject(t.projectId);
-        const isPri = !t.done && Boolean(t.priorityNow);
-        const rb = Number(t.remindBefore || 0);
-        return `
-          <div class="bg-white border ${isPri ? 'border-amber-300 ring-1 ring-amber-200' : 'border-gray-200'} rounded-2xl p-3 flex items-start gap-2.5 shadow-2xs">
-            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTaskDone('${t.id}')" class="mt-1 w-4 h-4 rounded accent-blue-600 cursor-pointer" />
-            <div class="flex-1 min-w-0">
-              <div class="text-sm font-medium ${t.done ? 'line-through text-gray-400' : 'text-gray-900'}">${escapeHTML(t.title)}</div>
-              <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] text-gray-500">
-                <button type="button" onclick="setProjectFilter('${escapeHTML(proj.id)}')" class="font-semibold hover:underline" style="color:${escapeHTML(proj.color)}">#${escapeHTML(proj.name)}</button>
-                ${t.scheduledTime ? `<span class="font-semibold text-sky-700">🕒 ${escapeHTML(t.scheduledTime)}${rb ? ` (-${rb}p)` : ''}</span>` : ''}
-                ${isPri ? `<span class="font-semibold text-amber-700">• ⭐ Ưu tiên</span>` : ''}
-                ${t.urgency === 'urgent' ? `<span class="font-semibold text-rose-700">• 🔥 Gấp</span>` : (t.urgency === 'later' ? `<span class="text-amber-700">• ⏳ Làm sau</span>` : '')}
-                <span>• 📅 ${formatVNDate(t.scheduledDate)}</span>
-                ${t.deadlineDate ? `<span class="text-rose-600 font-medium">• Hạn ${formatVNDate(t.deadlineDate)}</span>` : ''}
-              </div>
-            </div>
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" onclick="togglePriorityTask('${t.id}')" class="text-xs px-2 py-1 rounded-lg border ${isPri ? 'bg-amber-100 border-amber-300 text-amber-800 font-semibold' : 'bg-white border-gray-200 text-gray-400'}">⭐</button>
-              <button type="button" onclick="openEditTaskModal('${t.id}')" class="text-xs px-2 py-1 rounded-lg bg-gray-100 hover:bg-gray-200">Sửa</button>
-              <button type="button" onclick="deleteTask('${t.id}')" class="text-xs px-2 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100">Xóa</button>
-            </div>
-          </div>
-        `;
-      }).join('');
+      container.innerHTML = filtered.map(t => renderTaskCardHTML(t, true)).join('');
     };
 
-    // ==================== CÔNG TRÌNH ====================
+    // ==================== CÔNG TRÌNH & XEM CHI TIẾT VIỆC THEO CÔNG TRÌNH ====================
+    window.openProjectTasksModal = function (projId) {
+      const p = state.projects.find(x => String(x.id) === String(projId));
+      if (!p) return;
+      activeProjectModalId = p.id;
+      document.getElementById('ptm-show-done').checked = false;
+      document.getElementById('ptm-color-dot').style.background = p.color || '#2563EB';
+      document.getElementById('ptm-title').textContent = p.name;
+      document.getElementById('ptm-goto-filter-btn').onclick = () => {
+        window.closeModal('project-tasks-modal');
+        filterProjectId = p.id;
+        filterDay = 'ALL';
+        filterUrgency = 'ALL';
+        switchTab('tasks');
+      };
+      renderProjectTasksModalBody();
+      openModal('project-tasks-modal');
+    };
+
+    window.renderProjectTasksModalBody = function () {
+      if (!activeProjectModalId) return;
+      const p = state.projects.find(x => String(x.id) === String(activeProjectModalId));
+      if (!p) return;
+      const showDone = document.getElementById('ptm-show-done').checked;
+      const allProjTasks = state.tasks.filter(t => String(t.projectId) === String(p.id));
+      const openTasks = allProjTasks.filter(t => !t.done);
+      const doneTasks = allProjTasks.filter(t => t.done);
+
+      document.getElementById('ptm-subtitle').textContent =
+        `${openTasks.length} việc cần làm` + (doneTasks.length ? ` • ${doneTasks.length} đã xong` : '');
+
+      const visibleTasks = (showDone ? allProjTasks : openTasks)
+        .sort((a, b) => Number(a.done) - Number(b.done) || ((!b.done && b.priorityNow) ? 1 : 0) - ((!a.done && a.priorityNow) ? 1 : 0));
+
+      const body = document.getElementById('ptm-list-body');
+      if (!visibleTasks.length) {
+        body.innerHTML = `<div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 text-center text-xs text-gray-500">
+          ${doneTasks.length > 0 ? 'Công trình này đã hoàn thành hết việc cần làm.' : 'Chưa có công việc nào trong công trình này.'}
+        </div>`;
+        return;
+      }
+
+      body.innerHTML = visibleTasks.map(t => renderTaskCardHTML(t, false)).join('');
+    };
+
     window.addProject = function () {
       const inp = document.getElementById('new-project-name');
       const name = inp.value.trim();
@@ -1430,16 +1510,21 @@
 
     function renderProjectsList() {
       document.getElementById('projects-list-container').innerHTML = state.projects.map(p => {
-        const cnt = state.tasks.filter(t => String(t.projectId) === String(p.id) && !t.done).length;
+        const openList = state.tasks.filter(t => String(t.projectId) === String(p.id) && !t.done);
+        const cnt = openList.length;
+        const preview = openList.slice(0, 2).map(t => escapeHTML(t.title)).join(' • ');
         return `
-          <div class="bg-white border border-gray-200 rounded-2xl p-3.5 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5 min-w-0">
+          <div class="bg-white border border-gray-200 hover:border-blue-300 rounded-2xl p-3.5 flex items-center justify-between gap-2 transition">
+            <button type="button" onclick="openProjectTasksModal('${escapeHTML(p.id)}')" class="flex items-center gap-2.5 min-w-0 flex-1 text-left group">
               <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background:${escapeHTML(p.color)}"></span>
-              <div class="min-w-0">
-                <div class="text-sm font-semibold text-gray-900 truncate">${escapeHTML(p.name)}</div>
-                <div class="text-[11px] text-gray-500">${cnt} việc đang làm</div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-sm font-semibold text-gray-900 group-hover:text-blue-700 truncate">${escapeHTML(p.name)}</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${cnt > 0 ? 'bg-blue-50 text-blue-700' : 'bg-gray-100 text-gray-500'}">${cnt} việc cần làm ›</span>
+                </div>
+                ${preview ? `<div class="text-[11px] text-gray-500 truncate mt-0.5">${preview}${cnt > 2 ? ` (+${cnt - 2} việc nữa)` : ''}</div>` : `<div class="text-[11px] text-gray-400 mt-0.5">Không còn việc tồn đọng</div>`}
               </div>
-            </div>
+            </button>
             <div class="flex items-center gap-1.5 shrink-0">
               <button type="button" onclick="openEditProjectModal('${escapeHTML(p.id)}')" class="text-xs px-2.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200">Sửa</button>
               <button type="button" onclick="deleteProject('${escapeHTML(p.id)}')" class="text-xs px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100">Xóa</button>
@@ -1519,10 +1604,10 @@
       document.getElementById('summary-by-project').innerHTML = state.projects.map(p => {
         const list = periodTasks.filter(t => String(t.projectId) === String(p.id));
         const done = list.filter(t => t.done).length;
-        return `<div class="flex items-center justify-between gap-2 text-xs py-2 border-b border-gray-100 last:border-0">
+        return `<button type="button" onclick="openProjectTasksModal('${escapeHTML(p.id)}')" class="w-full flex items-center justify-between gap-2 text-xs py-2 border-b border-gray-100 last:border-0 hover:bg-gray-50 rounded-lg px-1 transition">
           <span class="font-medium text-gray-800">${escapeHTML(p.name)}</span>
-          <span class="text-gray-500">${done}/${list.length} hoàn thành</span>
-        </div>`;
+          <span class="text-blue-700 font-medium">${done}/${list.length} hoàn thành ›</span>
+        </button>`;
       }).join('');
     }
 
